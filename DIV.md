@@ -2,7 +2,7 @@
 
 **A Stateless Protocol Primitive for Non-Repudiable Action Authorization in Autonomous and High-Risk Infrastructure.**
 
-*Open Specification · DIV 1.1.1 · Edition 1.2.0 · 19 October 2026*
+*Open Specification · DIV 1.2.0 · Edition 1.3.0 · 26 October 2026*
 
 This source edition defines payload versions 1 and 2.
 
@@ -224,6 +224,7 @@ The `requester` object binds who requested the action:
 |---|---|---|---|
 | did | string | REQUIRED | Decentralized identifier of the requesting principal. |
 | attestation | object \| null | REQUIRED | Third-party workload attestation, or the literal `null` when the requester is unattested. The `null` is signed and load-bearing: it distinguishes an attested workload from a bare credential holder. |
+| credentialIssuerDid | string | OPTIONAL | DID of a different human who issued the current credential for this requester. This is issuer attribution, not a signature by the requester. Omitted historical fields remain omitted. |
 
 When present, `attestation` MUST contain exactly:
 
@@ -233,9 +234,44 @@ When present, `attestation` MUST contain exactly:
 | issuer | string | REQUIRED | Trust root that vouched for the workload. |
 | subject | string | REQUIRED | Attested workload identity. |
 
+### 4.3.1a Credential issuer attribution
+
+When `credentialIssuerDid` is present it MUST be a non-empty DID string. An implementation MUST NOT
+infer it from an unsigned envelope, display label, account email, or tenant-selected request body.
+The Issuing Service derives it from the authenticated credential's issuance record. It is covered
+by every approval signature together with the requester DID. When `requesterCannotApprove` is true,
+neither the requester nor this issuer may count toward quorum. Absence on an older payload does not
+establish that the credential was self-issued.
+
 ### 4.3.2 Requirement Object
 
 The `requirement` object binds the approval policy that was in force when the challenge was issued. It MUST be frozen at issuance and MUST NOT be recomputed at verification time.
+
+An OPTIONAL `excludedSignerDids` array binds additional identities that MUST NOT count toward quorum,
+including human controllers of a requesting machine when independent approval is required. It is
+serialized as a sorted unique set in UTF-16 code-unit order. Absence MUST remain omission; an
+explicit empty array remains present and is distinguishable from absence. A non-empty exclusion
+set requires DID-attributed approver trust; key-only trust cannot enforce identity exclusions.
+Every listed identity is excluded even if `requesterCannotApprove` is false.
+
+For these optional fields a valid DID value starts with `did:` and has a non-empty remainder,
+contains no U+0000–U+0020 or U+007F, is well-formed Unicode and encodes to at most 4096 UTF-8 bytes.
+Malformed optional fields MUST be refused, not dropped. This bounded metadata rule does not
+retroactively impose a new DID grammar on historical fields.
+
+An independent-approval Issuing Service freezes all known human owners and current credential
+issuers of the machine into the exclusion set. It MUST also reject newly controlling humans at
+signing and consumption; removing a controller does not remove that identity from the frozen set.
+A Relying Party MUST derive the required controller set from its own trusted context and require
+the signed set to cover it. The signers' own exclusion claim cannot prove completeness. A caller
+policy's explicit empty exclusion floor still requires the signed field to be present. New fields
+are included only when present, preserving historical canonical bytes and verification semantics.
+A legacy requester-only receipt MUST NOT be advertised as proving exclusion of machine controllers.
+
+Independent approval is a policy choice. A rule with `requesterCannotApprove: false` and no explicit
+exclusions may count the requester's own valid signature: solo operators can approve deployments
+without claiming independent review. No brand, domain, tenant or administrator bypass is implied.
+
 
 | Field | Type | Requirement | Description |
 |---|---|---|---|
@@ -244,6 +280,7 @@ The `requirement` object binds the approval policy that was in force when the ch
 | allowedAaguids | array of string | REQUIRED | Authenticator models the policy admitted, as AAGUIDs. MUST be sorted ascending; the empty array means unrestricted. |
 | requesterCannotApprove | boolean | REQUIRED | Whether four-eyes / separation of duties was demanded, i.e. the approver MUST NOT be the requester. |
 | signerClass | string | REQUIRED | The class of signer the policy requires. `"human"` is the only value this version defines. Verifiers MUST reject a payload whose `signerClass` is absent or is a value they do not recognize (§5-step-3a). |
+| excludedSignerDids | array of string | OPTIONAL | Identities whose signatures MUST NOT count toward `requiredApprovals`, whatever `requesterCannotApprove` says (§5-step-7), including any witness under a key the anchor maps to one of them (§4.4.6). A sorted unique set of DIDs (UTF-16 code-unit order); a malformed entry MUST be refused. Serialized only when present: absence is omission, and an explicit `[]` is present and distinct from absence (§5-step-3d). A non-empty value requires an identity-associating anchor (§5-step-3b). |
 
 **Signer-class registry.** This version defines exactly one signer class:
 
@@ -292,20 +329,21 @@ Without `requirement` in the signed bytes, a receipt from a 3-of-3 hardware-pinn
 
 **The signed requirement is the signers' own statement.** Signing makes the requirement tamper-evident to third parties; it does not make it binding on the signers. Whoever composes the payload chooses its `requirement`, so a single Approver — including one who is also the requester — can compose `requiredApprovals: 1, requesterCannotApprove: false` for an action the Relying Party's policy gates at 3-of-3 with four-eyes, sign it alone, and produce an envelope that satisfies §5 steps 1–7 against the signed value. A compromised Issuing Service can do the same by freezing a weaker requirement at issuance. Verifying the signed requirement proves that the quorum *the signers stated* was met, never that the Relying Party's own policy was. A Relying Party that holds that policy MUST compare the two (§5 step 3d).
 
-**Offline checkability differs per field.** A Relying Party MUST NOT assume all five are equally enforceable from a Proof Envelope alone:
+**Offline checkability differs per field.** A Relying Party MUST NOT assume the five required fields and the optional `excludedSignerDids` are equally enforceable from a Proof Envelope alone:
 
 | Field | Offline verifiable? | Why |
 |---|---|---|
 | requiredApprovals | Fully | Count distinct approver identities among the valid witnesses (not signature entries — §4.4.2), which requires an identity-associating trust anchor (§4.4.6). |
-| requesterCannotApprove | Fully, under an identity-associating anchor only | Compare each witness identity against `requester.did`. Under a key-set anchor (§4.4.6) the witness identity IS the key and `signerDid` is an unverified string, so the comparison has nothing to compare: the rule is not verifiable at all and the envelope MUST be rejected (§5 step 3b). |
+| requesterCannotApprove | Fully, under an identity-associating anchor only | Compare each witness identity against `requester.did` and a signed `requester.credentialIssuerDid`. Under a key-set anchor (§4.4.6) the witness identity IS the key and `signerDid` is an unverified string, so the comparison has nothing to compare: the rule is not verifiable at all and the envelope MUST be rejected (§5 step 3b). |
 | requireHardwareKey | Partially | An assertion proves a WebAuthn credential signed, not that the authenticator carries verified manufacturer attestation — that check is made once, at registration time, against the attestation object an assertion does not carry. It does carry the signed Backup Eligible / Backup State flags, and a witness with either set MUST NOT count (§4.4.5 rule 6); the flags clear is the authenticator's own claim, not attestation. |
+| excludedSignerDids | Fully, under an identity-associating anchor only | Compare each witness identity against the listed DIDs, and refuse a witness under a key the anchor maps to a listed DID (§4.4.6). Like `requesterCannotApprove`, a non-empty value MUST be rejected under a key-set anchor (§5 step 3b). Whether the list is *complete* is not checkable from the envelope: the Relying Party supplies the required set as its step-3d floor. |
 | allowedAaguids | Not at all | The AAGUID appears in registration data, never in an assertion. What a verifier CAN refuse is what could never satisfy it: a non-empty allowlist is treated exactly like `requireHardwareKey` — a bare-key (ES256) witness MUST NOT count, and an offline proof MUST be rejected (§5a.3). |
 | signerClass | Partially | For a WebAuthn witness, the UV flag (§4.4.5) is cryptographic evidence a user-verification ceremony — a human gesture — occurred at signing. A bare-key (ES256) witness carries no signer-class evidence at all: there the class rests on the issuing service's signing-time enforcement, or, for an offline proof (§5a), on the delegation ceremony that named the operators. What a verifier MUST enforce unconditionally is the registry rule: reject absent or unrecognized values. |
 
 A Relying Party that requires enforcement of `requireHardwareKey` or `allowedAaguids` MUST obtain it from enrollment records, not from the envelope. Where no enrollment record is available — an offline proof above all — such a requirement MUST be treated as unsatisfied rather than as satisfied by default. A Relying Party MUST NOT reject an ES256 witness merely because `signerClass` is `"human"` — humans legitimately sign with bare keys (§5a); a deployment wanting cryptographic proof of the ceremony pins `requireHardwareKey`.
 
 **The signed requirement is a projection, not the whole policy.** A deployment MAY enforce
-additional approval-policy dimensions beyond the five signed fields — the reference gateway, for
+additional approval-policy dimensions beyond the signed requirement fields — the reference gateway, for
 example, also enforces a named eligible-approver list and requester-attestation constraints
 (`approverDids`, `requireAttestedRequester`, `allowedIssuers`) when granting an approval. Such
 fields are deliberately NOT part of the signed `requirement`: they are enforced online by the
@@ -724,6 +762,25 @@ Therefore a deployment MUST NOT use a key-set anchor when `requiredApprovals` > 
 
 **One key, one approver.** An identity-associating anchor can itself map one key to two identities — an export error, or one person enrolled under two identifiers. Counting distinct identities alone would then let that key's holder satisfy a 2-of-N quorum alone. A verifier MUST count distinct identities AND distinct keys: once a key has been counted for one identity, a witness verifying under the same key for a different identity MUST NOT count. Key equality MUST compare the cryptographic public-key value, not the received encoding: equivalent supported representations (for example, P-256 COSE_Key and SPKI) count as one key. Encoding a key differently MUST NOT increase the quorum.
 
+**Excluded identities' keys count for no one.** The same rule closes the alias route around an
+exclusion. Let the *excluded identities* be every DID in the signed `excludedSignerDids` and, when
+`requesterCannotApprove` is true, `requester.did` and any signed `requester.credentialIssuerDid`
+(§5 step 7). Before counting any witness, a verifier using an identity-associating anchor MUST
+resolve, through that anchor's key resolution, the keys the anchor maps to each excluded identity,
+and MUST treat each such key (compared by public-key value, as above) as already counted for that
+excluded identity. A witness that verifies under such a key therefore MUST NOT count, whatever
+`signerDid` it claims: an excluded controller cannot have a second, eligible identity mapped to the
+same key and approve through it. Eligibility is unchanged — it remains the anchor's DID list; the
+resolver MAY answer for an excluded identity that is not itself eligible, and doing so never makes it
+eligible. An excluded identity for which the resolver returns no keys contributes none; in
+particular a self-certifying excluded DID (identity-committing mode, below) with no explicit resolver
+mapping contributes none, because the commitment cannot be inverted to a key. A resolver failure
+(an error or exception, as distinct from an answer of no keys) while resolving an excluded identity
+MUST cause the envelope to be rejected: the verifier cannot know which keys it would have had to
+refuse, so it MUST NOT continue as if the identity held none. A Relying Party that needs the alias rule to hold MUST therefore give its resolver the keys of every
+identity it requires excluded. This seeding runs only under an identity-associating anchor; a key-set
+anchor has already been rejected by §5 step 3b whenever an exclusion applies.
+
 - **Identity-committing anchor (self-certifying identifiers). Support is OPTIONAL.** The pinned identifier itself commits to a key — e.g. `did:intyga:key:<base64url(sha256(key bytes))>` — so the anchor entry needs no key material at all: the verifier accepts the envelope-carried key exactly when it hashes to the pinned identifier. This does not conflict with §5 step 3's prohibition on trusting envelope-carried keys, because the *commitment* is resolved from the Relying Party's own configuration; the envelope merely transports bytes that are checked against it. **Precedence:** an anchor that additionally maps keys to such an identity takes precedence over the commitment — the explicit mapping must be able to both extend the identity to later-enrolled credentials and *narrow* it away from a revoked one, neither of which a commitment-always-wins rule can express. A single-key commitment cannot rotate; identities expected to hold several credentials over time SHOULD use a stable identifier under an identity-associating anchor instead.
 
 Delegations (§5a.5) name approver identities in `delegatedTo`, so they need an identity-associating anchor and MUST be refused under a key-set anchor.
@@ -743,7 +800,7 @@ The verification procedure is:
    execution MUST provide its independently trusted expected tenant and MUST reject a version 1 proof.
 3. Resolve the trusted Approver public key(s) according to local policy. The key MUST come from the Relying Party's own key management; a key read from the envelope proves only that the envelope is internally consistent. (An identity-committing anchor — §4.4.6, OPTIONAL — satisfies this rule by pinning a key *commitment* in the Relying Party's own configuration: the envelope-carried key is accepted only when it matches that commitment.) When `requirement.requiredApprovals` is greater than 1, the trust anchor MUST associate keys with identities (§4.4.6) — a key-set anchor cannot express the distinct-identity rule of §4.4.2.
    - **3a.** Validate `requirement.signerClass` against the registry of §4.3.2, reading the `requirement` from the envelope's `canonicalPayload` (an issuance-frozen field — §4.4.1; a forged value fails the byte comparison in step 6): reject the envelope if the field is absent or carries a value this verifier does not recognize. An unrecognized class MUST NOT be treated as human-equivalent — future signer classes become acceptable only when a verifier is explicitly taught their semantics, never by default.
-   - **3b.** If `requirement.requiredApprovals` is greater than 1, **or** `requirement.requesterCannotApprove` is true, the anchor MUST be identity-associating (§4.4.6); reject the envelope otherwise. For `requesterCannotApprove` the reason is that separation of duties is a statement about *identities*: under a key-set anchor each key is its own identity and the envelope's `signerDid` is attacker-controlled, so "this signer is not the requester" cannot be established. Reject at this step rather than at step 7 — the failure is that the Relying Party's anchor is the wrong shape for the signed policy, not that a quorum came up short, and reporting it as a shortfall sends an operator looking for missing approvals that were never the problem.
+   - **3b.** If `requirement.requiredApprovals` is greater than 1, **or** `requirement.requesterCannotApprove` is true, **or** `requirement.excludedSignerDids` is present and non-empty, the anchor MUST be identity-associating (§4.4.6); reject the envelope otherwise (key-only trust cannot enforce an identity exclusion). An explicit empty `excludedSignerDids` alone does not require one. For `requesterCannotApprove` and `excludedSignerDids` the reason is that separation of duties is a statement about *identities*: under a key-set anchor each key is its own identity and the envelope's `signerDid` is attacker-controlled, so "this signer is not the requester" cannot be established. Reject at this step rather than at step 7 — the failure is that the Relying Party's anchor is the wrong shape for the signed policy, not that a quorum came up short, and reporting it as a shortfall sends an operator looking for missing approvals that were never the problem.
    - **3c.** Validate `evidence`, reading it from the envelope's `canonicalPayload` (an
      issuance-frozen field — §4.4.1; a forged value fails the byte comparison in step 6): reject the
      envelope if the key is absent, and reject it if the value is anything other than `null`. A
@@ -754,7 +811,14 @@ The verification procedure is:
    - **3d.** If the Relying Party holds a local approval policy for the action, it MUST compare the
      signed `requirement` (read from `canonicalPayload`, as in 3a) against it and reject any weaker
      value: a `requiredApprovals` below the policy's, `requesterCannotApprove` false where the policy
-     sets it, or `requireHardwareKey` false where the policy sets it. An equal or stricter signed value
+     sets it, or `requireHardwareKey` false where the policy sets it. **Exclusion floor:** when the
+     policy carries `excludedSignerDids` — including an explicit empty array — the signed
+     `requirement` MUST carry `excludedSignerDids` and it MUST contain every DID in the policy's set;
+     an absent or malformed signed field, or one missing any policy DID, is weaker and MUST be
+     rejected. Additional signed DIDs are stricter and pass. A policy that omits the field imposes no
+     exclusion floor. A malformed policy exclusion set MUST be rejected rather than treated as
+     absent. The Relying Party derives the policy set from its own trusted context (for example a
+     Trust Bundle's `requesterControllers`, §5a.4), never from the receipt. An equal or stricter signed value
      passes, and steps 3b and 7 then enforce the *signed* value. The signed requirement alone bounds
      only what the signers stated (§4.3.2): without this step, one Approver can author and satisfy a
      quorum of one. Reject here, before any signature is counted — the failure is a policy
@@ -765,7 +829,7 @@ The verification procedure is:
 4. Construct the expected Intent Payload from local runtime execution parameters.
 5. Serialize the expected payload using RFC8785 JCS.
 6. Verify each witness signature against the canonical bytes.
-7. Validate the approval requirement: count **distinct** approver identities with a valid signature. If `requirement.requesterCannotApprove` is true, a signature from `requester.did` MUST NOT be counted toward `requiredApprovals`; its presence does not by itself invalidate the envelope. (This step is reached only under an identity-associating anchor — step 3b rejects a key-set anchor outright when this rule is set, because there the comparison is not expressible.) Reject unless the remaining count is at least `requirement.requiredApprovals`. A `requiredApprovals` that is absent, non-integral or below 1 MUST have been rejected before this step (§4.3.2): "at least 0" is true with nothing counted, so an implementation that reaches here with a 0 accepts an envelope carrying no valid witness signature.
+7. Validate the approval requirement: count **distinct** approver identities with a valid signature. If `requirement.requesterCannotApprove` is true, a signature whose identity is `requester.did` or, when present, `requester.credentialIssuerDid` MUST NOT be counted toward `requiredApprovals`. Independently of `requesterCannotApprove`, a signature whose identity is any DID in `requirement.excludedSignerDids` MUST NOT be counted, and neither may a witness under a key the anchor maps to any of these excluded identities (§4.4.6). An excluded signature's presence does not by itself invalidate the envelope. (This step is reached only under an identity-associating anchor whenever an exclusion applies — step 3b rejects a key-set anchor outright when `requesterCannotApprove` is set or `excludedSignerDids` is non-empty, because there the comparison is not expressible.) Reject unless the remaining count is at least `requirement.requiredApprovals`. A `requiredApprovals` that is absent, non-integral or below 1 MUST have been rejected before this step (§4.3.2): "at least 0" is true with nothing counted, so an implementation that reaches here with a 0 accepts an envelope carrying no valid witness signature.
 8. Validate Target binding.
 9. Validate expiration.
 10. Validate nonce freshness.
@@ -857,7 +921,7 @@ payload with the offline canonicalization, and MUST additionally:
    SHOULD refuse to create an offline challenge, or declare an offline runbook, under such a rule.
 5. **Enforce every other invariant unchanged** — Target Isolation (§3 Invariant 5), parameter binding
    (§3 Invariant 1), local payload reconstruction (§3 Invariant 2), the signed approval requirement
-   including `requesterCannotApprove` (§4.3.2), the §5-step-3d comparison against the Relying
+   including `requesterCannotApprove` and `excludedSignerDids` (§4.3.2), the §5-step-3d comparison against the Relying
    Party's policy — normally the Trust Bundle rule for the action (§5a.4) — and expiry (§6.2).
 
 The approval requirement bound into an Offline Intent Payload MUST be obtained from an authority
@@ -881,10 +945,47 @@ A Trust Bundle MUST carry, at minimum:
 | `tenantId` | REQUIRED | Nonempty opaque tenant identifier, authenticated by the bundle signature. Used unchanged in every new offline challenge and expected receipt (§4.3.7). |
 | `webauthn` | OPTIONAL | `{ "origin": string, "rpId": string }`, both nonempty. Signed WebAuthn verification pins for ordinary/delegation witnesses; never inferred from a receipt. |
 | `approvers` | REQUIRED | Approver identities and the public keys bound to each. |
-| `policy` | REQUIRED | The tenant baseline and exact action-ID requirements, including eligible Approver identities. |
+| `policy` | REQUIRED | The tenant baseline and exact action-ID requirements, including eligible Approver identities. An entry MAY carry `excludedSignerDids`, a set of DIDs valid under §4.3.2; a malformed set MUST refuse the bundle. |
 | `unmatchedActionPolicy` | REQUIRED | `DENY` or `BASELINE`, covered by the bundle signature. |
 | `issuedAt` | REQUIRED | RFC3339 UTC timestamp of export. |
 | `expiresAt` | REQUIRED | RFC3339 UTC timestamp after which the bundle MUST be refused. |
+| `requesterControllers` | OPTIONAL | Object mapping a requester DID to the set of human controller DIDs that MUST be excluded when it requests an independent approval. |
+| `controllerKeys` | OPTIONAL | Object mapping a DID to the public keys bound to it, as key facts for exclusions only. |
+
+**Controller-bound independent approval.** `requesterControllers` and `controllerKeys` are covered by
+the bundle signature like every other field. A bundle in which either is present but malformed — not
+an object, a key that is not a valid DID (§4.3.2), a `requesterControllers` value that is not an array
+of valid DIDs, or a `controllerKeys` value that is not an array of non-empty key strings — MUST be
+refused as a whole, not used with the field dropped.
+
+- *`requesterControllers`.* A known requester with no controllers beyond itself has an explicit
+  empty entry, so an absent entry means "unknown", never "none". When the selected rule sets
+  `requesterCannotApprove`, the requirement for a new Offline Intent Payload MUST include in
+  `excludedSignerDids` the union of the rule's own `excludedSignerDids` and the requester's
+  `requesterControllers` entry, sorted and deduplicated; if the requester is not known, or the map or
+  the entry is absent or malformed, resolution MUST refuse and the bundle must be refreshed from
+  trusted provenance — falling back to a requester-only exclusion, or to the rule's own exclusions
+  alone, is not conformant. A rule without
+  `requesterCannotApprove` uses only its own `excludedSignerDids` (when present). The Relying Party
+  MUST rederive this same requirement — the §5-step-3d floor, exclusion set included — from the
+  authenticated bundle and the independently known requester whenever it verifies collected
+  signatures, redeems a nonce, or selects a Delegation (§5a.6); it MUST NOT read it back from the
+  challenge, the receipt or a pending reconciliation record, none of which is a source of policy
+  authority.
+- *`controllerKeys`.* Key facts serve only §4.4.6's excluded-key rule. When building an anchor for a
+  verification, an implementation MAY add the `controllerKeys` entry of each identity excluded in
+  that verification (the rule's and controller exclusions; under `requesterCannotApprove`, the
+  requester and any signed `credentialIssuerDid`) to the keys its resolver returns for that
+  identity, and the reference SDK does exactly that. It MUST NOT merge entries for any other DID,
+  MUST NOT add any `controllerKeys` DID to the eligible-DID set, and MUST NOT add a `controllerKeys`
+  key to an eligible, non-excluded Approver's keys: a controller key fact can make a witness count
+  for no one, never make one count. A DID that appears only in `controllerKeys` is not an Approver.
+
+Reconciliation (§5a.7) MAY compare a reported approval with the approval service's current
+authoritative policy and controller state, but MUST NOT claim historical controller completeness for
+it without retained trusted evidence of the controller set at challenge time. A Trust Bundle cannot
+learn of a control transfer made after its export; only its expiry, and any maximum age the
+deployment enforces, bound that staleness.
 
 A Trust Bundle MUST be integrity-protected by a signature the Relying Party can verify without
 network access, using key material pinned at export time. A Relying Party MUST refuse an expired
@@ -949,7 +1050,10 @@ would be exactly the pre-signed bearer capability §5a.1 rejects.
 
 The `requirement` in a Delegation Payload describes the quorum that signed the **Delegation** and
 MUST be at least as strict as the ordinary requirement for the delegated action. Delegating authority
-is never the cheaper path.
+is never the cheaper path. In particular, when the ordinary requirement carries `excludedSignerDids`
+(including the controller exclusions of §5a.4, and including an explicit empty set), the sealing
+requirement MUST carry `excludedSignerDids` containing every one of those DIDs; a Delegation sealed
+without them MUST NOT be used, even if its quorum is sufficient.
 
 ## 5a.6 Delegation Verification
 
@@ -965,7 +1069,15 @@ A Relying Party using a Delegation MUST:
    auto-approval opt-in.
    The ordinary Approver set and minimum sealing requirement are those of the action being executed,
    resolved from the Trust Bundle's policy, and the signed sealing `requirement` MUST be compared
-   against that minimum under §5 step 3d. When the Offline Intent Proof is then verified under the
+   against that minimum under §5 step 3d. The minimum is rederived from the Trust Bundle for the
+   requester of the incident (§5a.4), so it includes the rule's `excludedSignerDids` and, under
+   `requesterCannotApprove`, that requester's `requesterControllers` entry; the sealing requirement
+   MUST cover that exclusion set (§5a.5), MUST NOT have a lower `requiredApprovals`, MUST NOT drop
+   `requireHardwareKey` or `requesterCannotApprove`, and, when the ordinary `allowedAaguids` is
+   non-empty, MUST carry a non-empty `allowedAaguids` that is a subset of it. Counting the sealing
+   witnesses applies §5 step 7 and the §4.4.6 excluded-key rule to the same excluded identities —
+   under `requesterCannotApprove` including the Delegation's own `requester.did` and signed
+   `credentialIssuerDid` — so a controller cannot seal a Delegation for its own machine. When the Offline Intent Proof is then verified under the
    Delegation, the same ordinary rule is the step-3d policy for it: `delegatedQuorum` is already at
    least as strict (§5a.5). A cached successful verification does not extend the
    Delegation's life: its expiry MUST be checked again at approval use time under §6.2. Trust Bundle

@@ -2,7 +2,7 @@
 
 **A Stateless Protocol Primitive for Asynchronous Witness Audit, Merkle Inclusion Proofs, and Gapless Completeness in Irreversible Infrastructure.**
 
-*Open Specification · DEWP 1.1.0 · Edition 1.2.0 · 19 October 2026*
+*Open Specification · DEWP 1.1.1 · Edition 1.3.0 · 26 October 2026*
 
 ---
 
@@ -568,6 +568,11 @@ first three mean the bundle does not carry the whole account, and the last two m
 source signed a contradiction that the status could not count — an executing party that chose a
 short window, or a bundle handed over without the anchors that place a key in time, must not clear a
 policy that requires confirmation. An
+entry in the covered bundle range that is COMMITMENT_ONLY MUST also fail this acceptance policy:
+its hidden event type or content may affect the Execution Status fold, including by carrying a
+contradiction. A valid commitment and inclusion proof do not establish that all execution-relevant
+evidence is visible. This refusal applies even when every visible nonce is `confirmed`; without the
+optional acceptance policy, commitment-only inclusion verification retains its §7.1 assurance. An
 approval that was never dispatched — never consumed, or a ceremony the producer applies itself — is
 `not_reported` and fails that policy too; a caller applying it to a bundle containing such approvals
 must expect that.
@@ -1405,7 +1410,7 @@ Requires implementation of **DEWP Core** plus:
 ### 9.3 Execution Evidence (optional, version 1.1)
 An Extended implementation MAY additionally claim Execution Evidence conformance, which requires:
 - Recognition of Evidence Records and the §4.7.3 statement check, with evidence-source trust separate from approver trust (§4.7.5) in both the statement check and the §4.6.1 signature check.
-- The §4.7.4 Execution Status for every nonce in an Evidence Bundle — Approval Records included — with a caller-supplied evaluation time, skew allowance and maximum evidence window; the §4.7.4 findings (dispatch conflict, late contradiction, untrusted contradiction, window capped, source continuity); evidence-source key validity intervals checked at the anchored time (§4.7.5); and an optional caller policy requiring every nonce to be `confirmed`.
+- The §4.7.4 Execution Status for every nonce in an Evidence Bundle — Approval Records included — with a caller-supplied evaluation time, skew allowance and maximum evidence window; the §4.7.4 findings (dispatch conflict, late contradiction, untrusted contradiction, window capped, source continuity); evidence-source key validity intervals checked at the anchored time (§4.7.5); and an optional caller policy requiring every nonce to be `confirmed` and refusing any COMMITMENT_ONLY entry in the covered bundle range.
 - The §4.7.7 parsing procedure wherever §4.7 parses a signed payload, so that no two verifiers classify the same bytes differently.
 - The `executionEvidence` cases of `verifier-parity-vectors.json` (§10).
 
