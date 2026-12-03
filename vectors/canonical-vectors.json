@@ -301,6 +301,32 @@
         "expiresAt": "2999-01-01T00:00:00.000Z"
       },
       "expected": "{\"actionType\":\"admin.rotate-personal-key\",\"display\":\"Rotate an administrator-issued personal key\",\"evidence\":null,\"expiresAt\":\"2999-01-01T00:00:00.000Z\",\"nonce\":\"55555555-6666-4000-8000-777777777777\",\"params\":{\"keyId\":\"key-123\"},\"requester\":{\"attestation\":null,\"credentialIssuerDid\":\"did:intyga:operator-admin\",\"did\":\"did:intyga:operator-subject\"},\"requirement\":{\"allowedAaguids\":[],\"excludedSignerDids\":[\"did:intyga:operator-admin\",\"did:intyga:operator-subject\"],\"requesterCannotApprove\":true,\"requireHardwareKey\":false,\"requiredApprovals\":1,\"signerClass\":\"human\"},\"target\":\"prod-admin-api\",\"type\":\"div-intent-verification\",\"v\":1}"
+    },
+    {
+      "input": {
+        "target": "prod-deploy",
+        "nonce": "66666666-7777-4000-8000-888888888888",
+        "actionType": "deploy.production",
+        "actionDescription": "Deploy release 2026.10.31 to production",
+        "params": {
+          "ref": "2026.10.31",
+          "region": "eu-north-1"
+        },
+        "requester": {
+          "did": "did:intyga:agent:ci",
+          "attestation": null
+        },
+        "requirement": {
+          "requiredApprovals": 1,
+          "requireHardwareKey": false,
+          "allowedAaguids": [],
+          "requesterCannotApprove": true,
+          "requireEnrolledDevice": true,
+          "signerClass": "human"
+        },
+        "expiresAt": "2999-01-01T00:00:00.000Z"
+      },
+      "expected": "{\"actionType\":\"deploy.production\",\"display\":\"Deploy release 2026.10.31 to production\",\"evidence\":null,\"expiresAt\":\"2999-01-01T00:00:00.000Z\",\"nonce\":\"66666666-7777-4000-8000-888888888888\",\"params\":{\"ref\":\"2026.10.31\",\"region\":\"eu-north-1\"},\"requester\":{\"attestation\":null,\"did\":\"did:intyga:agent:ci\"},\"requirement\":{\"allowedAaguids\":[],\"requesterCannotApprove\":true,\"requireEnrolledDevice\":true,\"requireHardwareKey\":false,\"requiredApprovals\":1,\"signerClass\":\"human\"},\"target\":\"prod-deploy\",\"type\":\"div-intent-verification\",\"v\":1}"
     }
   ],
   "agentIntentPayloads": [

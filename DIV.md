@@ -2,7 +2,7 @@
 
 **A Stateless Protocol Primitive for Non-Repudiable Action Authorization in Autonomous and High-Risk Infrastructure.**
 
-*Open Specification · DIV 1.2.0 · Edition 1.3.0 · 26 October 2026*
+*Open Specification · DIV 1.3.0 · Edition 1.4.0 · 6 November 2026*
 
 This source edition defines payload versions 1 and 2.
 
@@ -281,6 +281,7 @@ without claiming independent review. No brand, domain, tenant or administrator b
 | requesterCannotApprove | boolean | REQUIRED | Whether four-eyes / separation of duties was demanded, i.e. the approver MUST NOT be the requester. |
 | signerClass | string | REQUIRED | The class of signer the policy requires. `"human"` is the only value this version defines. Verifiers MUST reject a payload whose `signerClass` is absent or is a value they do not recognize (§5-step-3a). |
 | excludedSignerDids | array of string | OPTIONAL | Identities whose signatures MUST NOT count toward `requiredApprovals`, whatever `requesterCannotApprove` says (§5-step-7), including any witness under a key the anchor maps to one of them (§4.4.6). A sorted unique set of DIDs (UTF-16 code-unit order); a malformed entry MUST be refused. Serialized only when present: absence is omission, and an explicit `[]` is present and distinct from absence (§5-step-3d). A non-empty value requires an identity-associating anchor (§5-step-3b). |
+| requireEnrolledDevice | boolean | OPTIONAL | Whether the policy demanded that every counted witness come from an **enrolled approver device** key (see "Enrolled approver devices" below). Serialized only when required, and then only as the literal `true`: absence means not required, and a present value other than `true` (including `false` and `null`) MUST be refused, so one policy has exactly one encoding. Defined only for `div-intent-verification` payloads, and MUST NOT be combined with `requireHardwareKey: true` or a non-empty `allowedAaguids`. |
 
 **Signer-class registry.** This version defines exactly one signer class:
 
@@ -339,6 +340,7 @@ Without `requirement` in the signed bytes, a receipt from a 3-of-3 hardware-pinn
 | excludedSignerDids | Fully, under an identity-associating anchor only | Compare each witness identity against the listed DIDs, and refuse a witness under a key the anchor maps to a listed DID (§4.4.6). Like `requesterCannotApprove`, a non-empty value MUST be rejected under a key-set anchor (§5 step 3b). Whether the list is *complete* is not checkable from the envelope: the Relying Party supplies the required set as its step-3d floor. |
 | allowedAaguids | Not at all | The AAGUID appears in registration data, never in an assertion. What a verifier CAN refuse is what could never satisfy it: a non-empty allowlist is treated exactly like `requireHardwareKey` — a bare-key (ES256) witness MUST NOT count, and an offline proof MUST be rejected (§5a.3). |
 | signerClass | Partially | For a WebAuthn witness, the UV flag (§4.4.5) is cryptographic evidence a user-verification ceremony — a human gesture — occurred at signing. A bare-key (ES256) witness carries no signer-class evidence at all: there the class rests on the issuing service's signing-time enforcement, or, for an offline proof (§5a), on the delegation ceremony that named the operators. What a verifier MUST enforce unconditionally is the registry rule: reject absent or unrecognized values. |
+| requireEnrolledDevice | Partially, against the Relying Party's own enrollment records | The envelope proves only that an `ES256` witness verified under a key. Whether that key is an enrolled approver device key (generated non-exportable on the device, attested at enrollment, biometric-gated) is an enrollment fact the envelope cannot carry. The Relying Party supplies its own list of enrolled device keys, and a witness under any other key MUST NOT count (§5 step 7). Without such a list the requirement is unsatisfied, never satisfied by default. |
 
 A Relying Party that requires enforcement of `requireHardwareKey` or `allowedAaguids` MUST obtain it from enrollment records, not from the envelope. Where no enrollment record is available — an offline proof above all — such a requirement MUST be treated as unsatisfied rather than as satisfied by default. A Relying Party MUST NOT reject an ES256 witness merely because `signerClass` is `"human"` — humans legitimately sign with bare keys (§5a); a deployment wanting cryptographic proof of the ceremony pins `requireHardwareKey`.
 
@@ -351,6 +353,41 @@ issuing service at approval time and are therefore invisible to offline verifica
 Party MUST NOT read the signed `requirement` as the complete policy in force — it is the
 offline-checkable projection of it, chosen so that every signed field is one an approver's
 signature can meaningfully attest to.
+
+**Enrolled approver devices (`requireEnrolledDevice`).** Some actions need the approval to come from
+a device other than the one that made the request, with a display that the requesting machine does
+not control. A browser passkey cannot show that: a synced passkey can live on the requesting machine
+itself, and a security key plugged into that machine signs whatever its browser displays. This field
+lets the policy require an **enrolled approver device**: a person's own device holding a
+non-exportable P-256 signing key that the Issuing Service bound to that person through an enrollment
+artefact naming them, after verifying a platform attestation of the key and of the approving
+application, with use of the key gated on the person's biometric. The approval itself is an ordinary
+`ES256` witness over `canonicalPayload` (§4.4.2); nothing about the envelope or the witness changes.
+
+- *What the field states.* That the policy demanded such a device. It does not identify which
+  device signed, and it does not carry the enrollment attestation. Those are enrollment records,
+  exactly as the authenticator model is for `allowedAaguids`.
+- *What a verifier checks.* Under a signed `requireEnrolledDevice`, a witness counts only when its
+  `sigAlg` is `ES256` and the trusted key it verified under is in the Relying Party's own list of
+  enrolled device keys (the Relying Party's enrollment record, for example a console trust-anchor
+  export). A `WEBAUTHN` witness never counts. A verifier with no such list MUST reject the envelope
+  rather than count nothing silently or count everything.
+- *Combinations.* A device key is not a WebAuthn credential and carries no manufacturer attestation
+  in the §4.3.2 hardware sense, so `requireEnrolledDevice` together with `requireHardwareKey: true`
+  or a non-empty `allowedAaguids` can be satisfied by no witness. An Issuing Service MUST NOT freeze
+  that combination, and a verifier MUST reject a payload carrying it.
+- *Scope.* The field is defined for `div-intent-verification` only. An offline intent (§5a) cannot
+  satisfy it, because the offline signing surface holds a bare offline key, not an enrolled device
+  key. Delegations (§5a.5) and agent authorities (§5b) do not carry it in this version. A verifier
+  MUST reject any of those payload kinds carrying the field, and an Issuing Service whose governing
+  rule demands an enrolled device MUST refuse to open those ceremonies rather than drop the field.
+- *What it does not establish.* An enrolled device is designed to raise the cost of a compromised
+  requesting machine: the attacker must also control a second, attested device and the person's
+  biometric. It is not a trusted display. Mainstream mobile platforms render the approving
+  application's screen with the application's own code, and a fully compromised approver device can
+  show one thing and sign another. Deriving the displayed, signed and executed bytes from one
+  canonical serialization (§4.4.1), and showing the verification code (§4.4.4), remain the controls
+  against a misleading display.
 
 ### 4.3.3 Denial Payload — the decision is signed
 
@@ -825,11 +862,19 @@ The verification procedure is:
      downgrade, not a shortfall. A local policy the verifier cannot read (for example a quorum below
      1) MUST be rejected rather than treated as absent. `allowedAaguids` is outside this comparison;
      a deployment restricting authenticator models expresses that as `requireHardwareKey` here and
-     enforces the model list from enrollment records (§4.3.2).
+     enforces the model list from enrollment records (§4.3.2). `requireEnrolledDevice` absent where
+     the policy sets it is likewise weaker and MUST be rejected.
+   - **3e.** Validate `requirement.requireEnrolledDevice` (§4.3.2), reading it from
+     `canonicalPayload` as in 3a, in this order: reject a present value other than `true`; reject a
+     present value in any payload other than `div-intent-verification`; reject a present value
+     combined with `requireHardwareKey: true` or a non-empty `allowedAaguids`. Then, when the field is
+     present, reject the envelope unless the Relying Party supplies a non-empty list of enrolled
+     device keys from its own enrollment records. Steps 3e's structural checks precede 3d's
+     comparison; the enrolled-device-list check follows it and step 3b.
 4. Construct the expected Intent Payload from local runtime execution parameters.
 5. Serialize the expected payload using RFC8785 JCS.
 6. Verify each witness signature against the canonical bytes.
-7. Validate the approval requirement: count **distinct** approver identities with a valid signature. If `requirement.requesterCannotApprove` is true, a signature whose identity is `requester.did` or, when present, `requester.credentialIssuerDid` MUST NOT be counted toward `requiredApprovals`. Independently of `requesterCannotApprove`, a signature whose identity is any DID in `requirement.excludedSignerDids` MUST NOT be counted, and neither may a witness under a key the anchor maps to any of these excluded identities (§4.4.6). An excluded signature's presence does not by itself invalidate the envelope. (This step is reached only under an identity-associating anchor whenever an exclusion applies — step 3b rejects a key-set anchor outright when `requesterCannotApprove` is set or `excludedSignerDids` is non-empty, because there the comparison is not expressible.) Reject unless the remaining count is at least `requirement.requiredApprovals`. A `requiredApprovals` that is absent, non-integral or below 1 MUST have been rejected before this step (§4.3.2): "at least 0" is true with nothing counted, so an implementation that reaches here with a 0 accepts an envelope carrying no valid witness signature.
+7. Validate the approval requirement: count **distinct** approver identities with a valid signature. If `requirement.requesterCannotApprove` is true, a signature whose identity is `requester.did` or, when present, `requester.credentialIssuerDid` MUST NOT be counted toward `requiredApprovals`. Independently of `requesterCannotApprove`, a signature whose identity is any DID in `requirement.excludedSignerDids` MUST NOT be counted, and neither may a witness under a key the anchor maps to any of these excluded identities (§4.4.6). An excluded signature's presence does not by itself invalidate the envelope. (This step is reached only under an identity-associating anchor whenever an exclusion applies — step 3b rejects a key-set anchor outright when `requesterCannotApprove` is set or `excludedSignerDids` is non-empty, because there the comparison is not expressible.) Reject unless the remaining count is at least `requirement.requiredApprovals`. A `requiredApprovals` that is absent, non-integral or below 1 MUST have been rejected before this step (§4.3.2): "at least 0" is true with nothing counted, so an implementation that reaches here with a 0 accepts an envelope carrying no valid witness signature. Under a signed `requireEnrolledDevice`, a witness also MUST NOT be counted unless its `sigAlg` is `ES256` and the trusted key it verified under is one of the Relying Party's enrolled device keys (step 3e), compared by public key, not by encoding.
 8. Validate Target binding.
 9. Validate expiration.
 10. Validate nonce freshness.
@@ -919,6 +964,10 @@ payload with the offline canonicalization, and MUST additionally:
    satisfied offline — an offline witness is a bare key, which has no authenticator model at all — and
    accepting the proof anyway would silently downgrade the policy the Approver attested to. A producer
    SHOULD refuse to create an offline challenge, or declare an offline runbook, under such a rule.
+   An offline payload carrying `requireEnrolledDevice` is rejected by §5 step 3e for the same reason:
+   the offline signing surface holds an offline key, never an enrolled approver device key, so the
+   requirement cannot be met out of band. A producer MUST refuse to create an offline challenge under
+   a rule that sets it (§5a.4).
 5. **Enforce every other invariant unchanged** — Target Isolation (§3 Invariant 5), parameter binding
    (§3 Invariant 1), local payload reconstruction (§3 Invariant 2), the signed approval requirement
    including `requesterCannotApprove` and `excludedSignerDids` (§4.3.2), the §5-step-3d comparison against the Relying
@@ -941,11 +990,11 @@ A Trust Bundle MUST carry, at minimum:
 | Field | Requirement | Description |
 |---|---|---|
 | `type` | REQUIRED | MUST equal `div-trust-bundle-v1` for the first public exact action policy profile. The internal tenant policy migration number is separate. |
-| `v` | REQUIRED | MUST equal `1` for this profile. Unknown versions MUST be refused. |
+| `v` | REQUIRED | `1`, or `2` when any `policy` entry carries `requireEnrolledDevice`. Unknown versions MUST be refused. Version 2 differs from version 1 only by admitting that entry field; an issuer MUST emit version 1 when no entry carries it, so a bundle whose policy an older implementation cannot represent is refused by it rather than read as weaker. |
 | `tenantId` | REQUIRED | Nonempty opaque tenant identifier, authenticated by the bundle signature. Used unchanged in every new offline challenge and expected receipt (§4.3.7). |
 | `webauthn` | OPTIONAL | `{ "origin": string, "rpId": string }`, both nonempty. Signed WebAuthn verification pins for ordinary/delegation witnesses; never inferred from a receipt. |
 | `approvers` | REQUIRED | Approver identities and the public keys bound to each. |
-| `policy` | REQUIRED | The tenant baseline and exact action-ID requirements, including eligible Approver identities. An entry MAY carry `excludedSignerDids`, a set of DIDs valid under §4.3.2; a malformed set MUST refuse the bundle. |
+| `policy` | REQUIRED | The tenant baseline and exact action-ID requirements, including eligible Approver identities. An entry MAY carry `excludedSignerDids`, a set of DIDs valid under §4.3.2; a malformed set MUST refuse the bundle. In a version 2 bundle an entry MAY carry `requireEnrolledDevice: true`; any other value, or the field in a version 1 bundle, MUST refuse the bundle. No offline challenge can be created under an entry that sets it (§5a.3 step 4), and a Relying Party deriving its §5-step-3d policy from the bundle carries the field into that comparison. |
 | `unmatchedActionPolicy` | REQUIRED | `DENY` or `BASELINE`, covered by the bundle signature. |
 | `issuedAt` | REQUIRED | RFC3339 UTC timestamp of export. |
 | `expiresAt` | REQUIRED | RFC3339 UTC timestamp after which the bundle MUST be refused. |
@@ -1440,10 +1489,10 @@ port that verifies WebAuthn witnesses. **These files are the normative source**,
 drifts from them fails visibly rather than at a relying party's site. `canonical-vectors.json` is
 consumed by the TypeScript canonical implementation and verifier and by the Go, Rust, Python and
 Java ports. `webauthn-vector.json` is *produced* by the TypeScript implementation and consumed by
-the Go, Rust, Java and Python ports; the reference TypeScript verifier implements §4.4.5 but pins it
-with its own fixtures rather than this file — which is how the §4.4.2 encoding it defines came to be
-tightened in TypeScript and ship unmirrored in three ports. A TypeScript consumer for the shared
-WebAuthn vector is a known gap, not an exemption.
+all five ports, the reference TypeScript verifier included (`packages/verify/src/webauthn-vector.test.ts`).
+The reference once pinned §4.4.5 only with its own fixtures — which is how the §4.4.2 encoding it
+defines came to be tightened in TypeScript and ship unmirrored in three ports — so the shared file is
+consumed there too, and a tightening that is not in the vector now fails in the port that made it.
 
 `tenant-binding-vectors.json` is also normative. It pins v2 canonical bytes and executable
 verification results for all five payload kinds, including fractional parameters, requester and

@@ -1612,6 +1612,219 @@
       "asOf": "2026-10-06T12:00:00.123Z",
       "ok": false,
       "reason": "trust bundle payload is not JSON"
+    },
+    {
+      "name": "bundle-v2-enrolled-device-accepted",
+      "why": "version 2 admits requireEnrolledDevice: true (DIV §5a.4)",
+      "jws": "eyJhbGciOiJSUzI1NiIsImtpZCI6ImludHlnYS1rZXktMSIsInR5cCI6IkpXVCJ9.eyJ2IjoyLCJ0eXBlIjoiZGl2LXRydXN0LWJ1bmRsZS12MSIsInRlbmFudElkIjoiMTExMTExMTEtMTExMS00MTExLTgxMTEtMTExMTExMTExMTExIiwiYXBwcm92ZXJzIjpbeyJkaWQiOiJkaWQ6aW50eWdhOmFsaWNlIiwicHVibGljS2V5cyI6WyJNRmt3RXdZSEtvWkl6ajBDQVFZSUtvWkl6ajBEQVFjRFFnQUVuWUtTeFZsbmphUEw4TGgrMC9iVS94c3B0VG1XUEFqTTB4cE82MXUwUTJYYzhKUzZPcWVwdEpxa1JnUXZhN2J6T0Q1UXlhQ1FtdFpxTGV0WUxxSnBNdz09IiwicFFFQ0F5WWdBU0ZZSUoyQ2tzVlpaNDJqeS9DNGZ0UDIxUDhiS2JVNWxqd0l6Tk1hVHV0YnRFTmxJbGdnM1BDVXVqcW5xYlNhcEVZRUwydTI4emcrVU1tZ2tKcldhaTNyV0M2aWFUTT0iXSwib2ZmbGluZVB1YmxpY0tleXMiOlsiTUZrd0V3WUhLb1pJemowQ0FRWUlLb1pJemowREFRY0RRZ0FFU2dmQUw3OTk2bjg1UjM1V0tya2JQeEhJck9tVW5PV0VHenA5SHBHcGt1aXcxcjNwemtPSkJkWXMvTE5BQjIwV3BnRU1iVGRlSWVKRGp5bFZRRTgzd1E9PSJdfSx7ImRpZCI6ImRpZDppbnR5Z2E6Ym9iIiwicHVibGljS2V5cyI6WyJNRmt3RXdZSEtvWkl6ajBDQVFZSUtvWkl6ajBEQVFjRFFnQUV4UWxFS2V4WDV5M2xKTXVDbm9saVhSeHV6d2JQd0hlK20vMUpWU0wzc05HTFFQZWRUZDlxcUFOMlJzNWZnZlRickEzQytTNlplUEtkWGRpcG9MN2dPUT09IiwicFFFQ0F5WWdBU0ZZSU1VSlJDbnNWK2N0NVNUTGdwNkpZbDBjYnM4R3o4QjN2cHY5U1ZVaTk3RFJJbGdnaTBEM25VM2ZhcWdEZGtiT1g0SDAyNndOd3ZrdW1YanluVjNZcWFDKzREaz0iXSwib2ZmbGluZVB1YmxpY0tleXMiOlsiTUZrd0V3WUhLb1pJemowQ0FRWUlLb1pJemowREFRY0RRZ0FFbFhRMDF2VTd1V1pxWDlLNjZIVDVXTThieEpNdjNaN3YzeEhOamRGNm5OUXFaSXVIanZLZXlyQlVqd0x6NGtDY2Q0Z2Q4ZnFJSkdTbGtmWXVXc0JOSmc9PSJdfSx7ImRpZCI6ImRpZDppbnR5Z2E6Y2Fyb2wiLCJwdWJsaWNLZXlzIjpbIk1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEUWdBRVViVzBkMmFmWjJMKzFWelh4ZC9VYk54d0kyZDNWQ29qbFZCTlZZVGNYYjdCZHhWR0htSVJPOThCaWVlMUxxY1doRERua1ZDaW81bE5EM04wR3BzZEZnPT0iXX0seyJkaWQiOiJkaWQ6aW50eWdhOmRhdmUiLCJwdWJsaWNLZXlzIjpbIk1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEUWdBRVEydm1hYzlUcVovblNmSEFFVVdiY1JCQVhPOFAwR25McDJWRGtqdnlINk5YbUVBNzJ4RU8wSXE0Qm5hSWxyU09nUFRpK0t1eWZHd0NoYWNXVzVITkhnPT0iXX1dLCJwb2xpY3kiOlt7InNpZ25lckNsYXNzIjoiaHVtYW4iLCJyZXF1aXJlZEFwcHJvdmFscyI6MSwicmVxdWlyZUhhcmR3YXJlS2V5IjpmYWxzZSwiYWxsb3dlZEFhZ3VpZHMiOltdLCJyZXF1ZXN0ZXJDYW5ub3RBcHByb3ZlIjpmYWxzZSwicmVxdWlyZUF0dGVzdGVkUmVxdWVzdGVyIjpmYWxzZSwiYWxsb3dlZElzc3VlcnMiOltdLCJlc2NhbGF0aW9uQXBwcm92ZXJEaWRzIjpbXSwiZXNjYWxhdGVBZnRlclNlY29uZHMiOm51bGwsImF1dG9BcHByb3ZlUmVxdWVzdGVyRGlkIjpudWxsLCJhdXRvQXBwcm92ZURheU9mV2VlayI6bnVsbCwiYXV0b0FwcHJvdmVXaW5kb3dTdGFydCI6bnVsbCwiYXV0b0FwcHJvdmVXaW5kb3dFbmQiOm51bGwsImFjdGlvblBhdHRlcm4iOiIqIiwiYXBwcm92ZXJEaWRzIjpbImRpZDppbnR5Z2E6YWxpY2UiLCJkaWQ6aW50eWdhOmJvYiIsImRpZDppbnR5Z2E6Y2Fyb2wiXX0seyJzaWduZXJDbGFzcyI6Imh1bWFuIiwicmVxdWlyZWRBcHByb3ZhbHMiOjIsInJlcXVpcmVIYXJkd2FyZUtleSI6ZmFsc2UsImFsbG93ZWRBYWd1aWRzIjpbXSwicmVxdWVzdGVyQ2Fubm90QXBwcm92ZSI6ZmFsc2UsInJlcXVpcmVBdHRlc3RlZFJlcXVlc3RlciI6ZmFsc2UsImFsbG93ZWRJc3N1ZXJzIjpbXSwiZXNjYWxhdGlvbkFwcHJvdmVyRGlkcyI6W10sImVzY2FsYXRlQWZ0ZXJTZWNvbmRzIjpudWxsLCJhdXRvQXBwcm92ZVJlcXVlc3RlckRpZCI6bnVsbCwiYXV0b0FwcHJvdmVEYXlPZldlZWsiOm51bGwsImF1dG9BcHByb3ZlV2luZG93U3RhcnQiOm51bGwsImF1dG9BcHByb3ZlV2luZG93RW5kIjpudWxsLCJhY3Rpb25QYXR0ZXJuIjoiZGIucmVzdGFydCIsImFwcHJvdmVyRGlkcyI6WyJkaWQ6aW50eWdhOmFsaWNlIiwiZGlkOmludHlnYTpib2IiXX0seyJzaWduZXJDbGFzcyI6Imh1bWFuIiwicmVxdWlyZWRBcHByb3ZhbHMiOjEsInJlcXVpcmVIYXJkd2FyZUtleSI6ZmFsc2UsImFsbG93ZWRBYWd1aWRzIjpbXSwicmVxdWVzdGVyQ2Fubm90QXBwcm92ZSI6dHJ1ZSwicmVxdWlyZUF0dGVzdGVkUmVxdWVzdGVyIjpmYWxzZSwiYWxsb3dlZElzc3VlcnMiOltdLCJlc2NhbGF0aW9uQXBwcm92ZXJEaWRzIjpbXSwiZXNjYWxhdGVBZnRlclNlY29uZHMiOm51bGwsImF1dG9BcHByb3ZlUmVxdWVzdGVyRGlkIjpudWxsLCJhdXRvQXBwcm92ZURheU9mV2VlayI6bnVsbCwiYXV0b0FwcHJvdmVXaW5kb3dTdGFydCI6bnVsbCwiYXV0b0FwcHJvdmVXaW5kb3dFbmQiOm51bGwsImFjdGlvblBhdHRlcm4iOiJhZG1pbi5pc3N1ZS1wZXJzb25hbC1rZXkiLCJhcHByb3ZlckRpZHMiOlsiZGlkOmludHlnYTphbGljZSIsImRpZDppbnR5Z2E6Ym9iIl19LHsic2lnbmVyQ2xhc3MiOiJodW1hbiIsInJlcXVpcmVkQXBwcm92YWxzIjoxLCJyZXF1aXJlSGFyZHdhcmVLZXkiOnRydWUsImFsbG93ZWRBYWd1aWRzIjpbXSwicmVxdWVzdGVyQ2Fubm90QXBwcm92ZSI6ZmFsc2UsInJlcXVpcmVBdHRlc3RlZFJlcXVlc3RlciI6ZmFsc2UsImFsbG93ZWRJc3N1ZXJzIjpbXSwiZXNjYWxhdGlvbkFwcHJvdmVyRGlkcyI6W10sImVzY2FsYXRlQWZ0ZXJTZWNvbmRzIjpudWxsLCJhdXRvQXBwcm92ZVJlcXVlc3RlckRpZCI6bnVsbCwiYXV0b0FwcHJvdmVEYXlPZldlZWsiOm51bGwsImF1dG9BcHByb3ZlV2luZG93U3RhcnQiOm51bGwsImF1dG9BcHByb3ZlV2luZG93RW5kIjpudWxsLCJhY3Rpb25QYXR0ZXJuIjoid2lyZS50cmFuc2ZlciIsImFwcHJvdmVyRGlkcyI6WyJkaWQ6aW50eWdhOmFsaWNlIiwiZGlkOmludHlnYTpib2IiLCJkaWQ6aW50eWdhOmNhcm9sIl19LHsic2lnbmVyQ2xhc3MiOiJodW1hbiIsInJlcXVpcmVkQXBwcm92YWxzIjoxLCJyZXF1aXJlSGFyZHdhcmVLZXkiOmZhbHNlLCJhbGxvd2VkQWFndWlkcyI6W10sInJlcXVlc3RlckNhbm5vdEFwcHJvdmUiOmZhbHNlLCJyZXF1aXJlQXR0ZXN0ZWRSZXF1ZXN0ZXIiOmZhbHNlLCJhbGxvd2VkSXNzdWVycyI6W10sImVzY2FsYXRpb25BcHByb3ZlckRpZHMiOltdLCJlc2NhbGF0ZUFmdGVyU2Vjb25kcyI6bnVsbCwiYXV0b0FwcHJvdmVSZXF1ZXN0ZXJEaWQiOm51bGwsImF1dG9BcHByb3ZlRGF5T2ZXZWVrIjpudWxsLCJhdXRvQXBwcm92ZVdpbmRvd1N0YXJ0IjpudWxsLCJhdXRvQXBwcm92ZVdpbmRvd0VuZCI6bnVsbCwiYWN0aW9uUGF0dGVybiI6ImRlcGxveS5wcm9kdWN0aW9uIiwiYXBwcm92ZXJEaWRzIjpbImRpZDppbnR5Z2E6YWxpY2UiLCJkaWQ6aW50eWdhOmJvYiJdLCJyZXF1aXJlRW5yb2xsZWREZXZpY2UiOnRydWV9XSwicmVxdWVzdGVyQ29udHJvbGxlcnMiOnsiZGlkOmludHlnYTphbGljZSI6W10sImRpZDppbnR5Z2E6Ym9iIjpbXSwiZGlkOmludHlnYTpjYXJvbCI6W10sImRpZDppbnR5Z2E6ZGF2ZSI6W10sImRpZDppbnR5Z2E6bWFsbG9yeSI6W10sImRpZDppbnR5Z2E6c2VydmljZTpvbmNhbGwiOlsiZGlkOmludHlnYTphbGljZSJdLCJkaWQ6aW50eWdhOnNlcnZpY2U6b3RoZXIiOltdfSwidW5tYXRjaGVkQWN0aW9uUG9saWN5IjoiQkFTRUxJTkUiLCJpc3N1ZWRBdCI6IjIwMjYtMTAtMDVUMTI6MDA6MDAuMTIzWiIsImV4cGlyZXNBdCI6IjIwMjYtMTEtMDRUMTI6MDA6MDAuMTIzWiIsIndlYmF1dGhuIjp7Im9yaWdpbiI6Imh0dHBzOi8vYXBwcm92ZS5pbnR5Z2EudGVzdCIsInJwSWQiOiJhcHByb3ZlLmludHlnYS50ZXN0In19.fC81rpBPnWkdloeg3lsqgUAjOXFSMFXosFeS2YItayfW-L6R1cNIiznzqMJ-B5bwBgA79t1Zi4pybRSRrBMJBhhcAim0b8Nz7e9yE0hiwGvoBFz0XyWZ0R11eKyBJ8wUOW7lMZe59qfA2Gwz3PXiCAaq_Wq-26l4Jzz4Q9dMein55SmiXkkCsfqkt4KeVJt2clQlG4j8Q5SJPLUuU2dj4jWS1U5qFt9V4tOyOevcsauMngqqoeNy7AkZmRJ9_I-MUENggM0tWufPe8k2sO5Kv-EpD3RlBgUFCp_PKn856h9ZRJUwmskV_rkQ3XuP24GOtWSgQw9LEBFh0bGOkCRKZg",
+      "gatewayJwk": {
+        "kty": "RSA",
+        "n": "tVzgAliZh7HK8RdOzlzmCzd2gmuN8ntrN8XnMB-nL4P2c8Jxi-teLSG9nmz7CvCwR05ly1TZk4ERzx10TY74i6X7UatUujIB2WAMEZda9qToy5e0alDdibRKYakeboHTGlA_1d3CwXVXU-DNf8sMI3VtuCUw_lIoheFYAzWPcGhL5UHdiTR_0cs_MnAkm5StNZEardgDIZXmSXqIXl5-bZOP-kjMlCL9JabEfGDfJgmh_YSqIBm6bbCKokRigEuIPPDdSSdfNz4oqRRVKhNo4uf3aqf98O64z5aF0LhfTnL3DSPj8l6EZD6hdf5KZOHbd0fsuTzi5uwfwBDqCv661w",
+        "e": "AQAB"
+      },
+      "asOf": "2026-10-06T12:00:00.123Z",
+      "ok": true,
+      "bundle": {
+        "v": 2,
+        "type": "div-trust-bundle-v1",
+        "tenantId": "11111111-1111-4111-8111-111111111111",
+        "approvers": [
+          {
+            "did": "did:intyga:alice",
+            "publicKeys": [
+              "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEnYKSxVlnjaPL8Lh+0/bU/xsptTmWPAjM0xpO61u0Q2Xc8JS6OqeptJqkRgQva7bzOD5QyaCQmtZqLetYLqJpMw==",
+              "pQECAyYgASFYIJ2CksVZZ42jy/C4ftP21P8bKbU5ljwIzNMaTutbtENlIlgg3PCUujqnqbSapEYEL2u28zg+UMmgkJrWai3rWC6iaTM="
+            ],
+            "offlinePublicKeys": [
+              "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAESgfAL7996n85R35WKrkbPxHIrOmUnOWEGzp9HpGpkuiw1r3pzkOJBdYs/LNAB20WpgEMbTdeIeJDjylVQE83wQ=="
+            ]
+          },
+          {
+            "did": "did:intyga:bob",
+            "publicKeys": [
+              "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAExQlEKexX5y3lJMuCnoliXRxuzwbPwHe+m/1JVSL3sNGLQPedTd9qqAN2Rs5fgfTbrA3C+S6ZePKdXdipoL7gOQ==",
+              "pQECAyYgASFYIMUJRCnsV+ct5STLgp6JYl0cbs8Gz8B3vpv9SVUi97DRIlggi0D3nU3faqgDdkbOX4H026wNwvkumXjynV3YqaC+4Dk="
+            ],
+            "offlinePublicKeys": [
+              "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAElXQ01vU7uWZqX9K66HT5WM8bxJMv3Z7v3xHNjdF6nNQqZIuHjvKeyrBUjwLz4kCcd4gd8fqIJGSlkfYuWsBNJg=="
+            ]
+          },
+          {
+            "did": "did:intyga:carol",
+            "publicKeys": [
+              "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEUbW0d2afZ2L+1VzXxd/UbNxwI2d3VCojlVBNVYTcXb7BdxVGHmIRO98Biee1LqcWhDDnkVCio5lND3N0GpsdFg=="
+            ]
+          },
+          {
+            "did": "did:intyga:dave",
+            "publicKeys": [
+              "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEQ2vmac9TqZ/nSfHAEUWbcRBAXO8P0GnLp2VDkjvyH6NXmEA72xEO0Iq4BnaIlrSOgPTi+KuyfGwChacWW5HNHg=="
+            ]
+          }
+        ],
+        "policy": [
+          {
+            "signerClass": "human",
+            "requiredApprovals": 1,
+            "requireHardwareKey": false,
+            "allowedAaguids": [],
+            "requesterCannotApprove": false,
+            "requireAttestedRequester": false,
+            "allowedIssuers": [],
+            "escalationApproverDids": [],
+            "escalateAfterSeconds": null,
+            "autoApproveRequesterDid": null,
+            "autoApproveDayOfWeek": null,
+            "autoApproveWindowStart": null,
+            "autoApproveWindowEnd": null,
+            "actionPattern": "*",
+            "approverDids": [
+              "did:intyga:alice",
+              "did:intyga:bob",
+              "did:intyga:carol"
+            ]
+          },
+          {
+            "signerClass": "human",
+            "requiredApprovals": 2,
+            "requireHardwareKey": false,
+            "allowedAaguids": [],
+            "requesterCannotApprove": false,
+            "requireAttestedRequester": false,
+            "allowedIssuers": [],
+            "escalationApproverDids": [],
+            "escalateAfterSeconds": null,
+            "autoApproveRequesterDid": null,
+            "autoApproveDayOfWeek": null,
+            "autoApproveWindowStart": null,
+            "autoApproveWindowEnd": null,
+            "actionPattern": "db.restart",
+            "approverDids": [
+              "did:intyga:alice",
+              "did:intyga:bob"
+            ]
+          },
+          {
+            "signerClass": "human",
+            "requiredApprovals": 1,
+            "requireHardwareKey": false,
+            "allowedAaguids": [],
+            "requesterCannotApprove": true,
+            "requireAttestedRequester": false,
+            "allowedIssuers": [],
+            "escalationApproverDids": [],
+            "escalateAfterSeconds": null,
+            "autoApproveRequesterDid": null,
+            "autoApproveDayOfWeek": null,
+            "autoApproveWindowStart": null,
+            "autoApproveWindowEnd": null,
+            "actionPattern": "admin.issue-personal-key",
+            "approverDids": [
+              "did:intyga:alice",
+              "did:intyga:bob"
+            ]
+          },
+          {
+            "signerClass": "human",
+            "requiredApprovals": 1,
+            "requireHardwareKey": true,
+            "allowedAaguids": [],
+            "requesterCannotApprove": false,
+            "requireAttestedRequester": false,
+            "allowedIssuers": [],
+            "escalationApproverDids": [],
+            "escalateAfterSeconds": null,
+            "autoApproveRequesterDid": null,
+            "autoApproveDayOfWeek": null,
+            "autoApproveWindowStart": null,
+            "autoApproveWindowEnd": null,
+            "actionPattern": "wire.transfer",
+            "approverDids": [
+              "did:intyga:alice",
+              "did:intyga:bob",
+              "did:intyga:carol"
+            ]
+          },
+          {
+            "signerClass": "human",
+            "requiredApprovals": 1,
+            "requireHardwareKey": false,
+            "allowedAaguids": [],
+            "requesterCannotApprove": false,
+            "requireAttestedRequester": false,
+            "allowedIssuers": [],
+            "escalationApproverDids": [],
+            "escalateAfterSeconds": null,
+            "autoApproveRequesterDid": null,
+            "autoApproveDayOfWeek": null,
+            "autoApproveWindowStart": null,
+            "autoApproveWindowEnd": null,
+            "actionPattern": "deploy.production",
+            "approverDids": [
+              "did:intyga:alice",
+              "did:intyga:bob"
+            ],
+            "requireEnrolledDevice": true
+          }
+        ],
+        "requesterControllers": {
+          "did:intyga:alice": [],
+          "did:intyga:bob": [],
+          "did:intyga:carol": [],
+          "did:intyga:dave": [],
+          "did:intyga:mallory": [],
+          "did:intyga:service:oncall": [
+            "did:intyga:alice"
+          ],
+          "did:intyga:service:other": []
+        },
+        "unmatchedActionPolicy": "BASELINE",
+        "issuedAt": "2026-10-05T12:00:00.123Z",
+        "expiresAt": "2026-11-04T12:00:00.123Z",
+        "webauthn": {
+          "origin": "https://approve.intyga.test",
+          "rpId": "approve.intyga.test"
+        }
+      }
+    },
+    {
+      "name": "bundle-v1-enrolled-device-refused",
+      "why": "a version 1 bundle never carries requireEnrolledDevice, so an older reader cannot read it as weaker",
+      "jws": "eyJhbGciOiJSUzI1NiIsImtpZCI6ImludHlnYS1rZXktMSIsInR5cCI6IkpXVCJ9.eyJ2IjoxLCJ0eXBlIjoiZGl2LXRydXN0LWJ1bmRsZS12MSIsInRlbmFudElkIjoiMTExMTExMTEtMTExMS00MTExLTgxMTEtMTExMTExMTExMTExIiwiYXBwcm92ZXJzIjpbeyJkaWQiOiJkaWQ6aW50eWdhOmFsaWNlIiwicHVibGljS2V5cyI6WyJNRmt3RXdZSEtvWkl6ajBDQVFZSUtvWkl6ajBEQVFjRFFnQUVuWUtTeFZsbmphUEw4TGgrMC9iVS94c3B0VG1XUEFqTTB4cE82MXUwUTJYYzhKUzZPcWVwdEpxa1JnUXZhN2J6T0Q1UXlhQ1FtdFpxTGV0WUxxSnBNdz09IiwicFFFQ0F5WWdBU0ZZSUoyQ2tzVlpaNDJqeS9DNGZ0UDIxUDhiS2JVNWxqd0l6Tk1hVHV0YnRFTmxJbGdnM1BDVXVqcW5xYlNhcEVZRUwydTI4emcrVU1tZ2tKcldhaTNyV0M2aWFUTT0iXSwib2ZmbGluZVB1YmxpY0tleXMiOlsiTUZrd0V3WUhLb1pJemowQ0FRWUlLb1pJemowREFRY0RRZ0FFU2dmQUw3OTk2bjg1UjM1V0tya2JQeEhJck9tVW5PV0VHenA5SHBHcGt1aXcxcjNwemtPSkJkWXMvTE5BQjIwV3BnRU1iVGRlSWVKRGp5bFZRRTgzd1E9PSJdfSx7ImRpZCI6ImRpZDppbnR5Z2E6Ym9iIiwicHVibGljS2V5cyI6WyJNRmt3RXdZSEtvWkl6ajBDQVFZSUtvWkl6ajBEQVFjRFFnQUV4UWxFS2V4WDV5M2xKTXVDbm9saVhSeHV6d2JQd0hlK20vMUpWU0wzc05HTFFQZWRUZDlxcUFOMlJzNWZnZlRickEzQytTNlplUEtkWGRpcG9MN2dPUT09IiwicFFFQ0F5WWdBU0ZZSU1VSlJDbnNWK2N0NVNUTGdwNkpZbDBjYnM4R3o4QjN2cHY5U1ZVaTk3RFJJbGdnaTBEM25VM2ZhcWdEZGtiT1g0SDAyNndOd3ZrdW1YanluVjNZcWFDKzREaz0iXSwib2ZmbGluZVB1YmxpY0tleXMiOlsiTUZrd0V3WUhLb1pJemowQ0FRWUlLb1pJemowREFRY0RRZ0FFbFhRMDF2VTd1V1pxWDlLNjZIVDVXTThieEpNdjNaN3YzeEhOamRGNm5OUXFaSXVIanZLZXlyQlVqd0x6NGtDY2Q0Z2Q4ZnFJSkdTbGtmWXVXc0JOSmc9PSJdfSx7ImRpZCI6ImRpZDppbnR5Z2E6Y2Fyb2wiLCJwdWJsaWNLZXlzIjpbIk1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEUWdBRVViVzBkMmFmWjJMKzFWelh4ZC9VYk54d0kyZDNWQ29qbFZCTlZZVGNYYjdCZHhWR0htSVJPOThCaWVlMUxxY1doRERua1ZDaW81bE5EM04wR3BzZEZnPT0iXX0seyJkaWQiOiJkaWQ6aW50eWdhOmRhdmUiLCJwdWJsaWNLZXlzIjpbIk1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEUWdBRVEydm1hYzlUcVovblNmSEFFVVdiY1JCQVhPOFAwR25McDJWRGtqdnlINk5YbUVBNzJ4RU8wSXE0Qm5hSWxyU09nUFRpK0t1eWZHd0NoYWNXVzVITkhnPT0iXX1dLCJwb2xpY3kiOlt7InNpZ25lckNsYXNzIjoiaHVtYW4iLCJyZXF1aXJlZEFwcHJvdmFscyI6MSwicmVxdWlyZUhhcmR3YXJlS2V5IjpmYWxzZSwiYWxsb3dlZEFhZ3VpZHMiOltdLCJyZXF1ZXN0ZXJDYW5ub3RBcHByb3ZlIjpmYWxzZSwicmVxdWlyZUF0dGVzdGVkUmVxdWVzdGVyIjpmYWxzZSwiYWxsb3dlZElzc3VlcnMiOltdLCJlc2NhbGF0aW9uQXBwcm92ZXJEaWRzIjpbXSwiZXNjYWxhdGVBZnRlclNlY29uZHMiOm51bGwsImF1dG9BcHByb3ZlUmVxdWVzdGVyRGlkIjpudWxsLCJhdXRvQXBwcm92ZURheU9mV2VlayI6bnVsbCwiYXV0b0FwcHJvdmVXaW5kb3dTdGFydCI6bnVsbCwiYXV0b0FwcHJvdmVXaW5kb3dFbmQiOm51bGwsImFjdGlvblBhdHRlcm4iOiIqIiwiYXBwcm92ZXJEaWRzIjpbImRpZDppbnR5Z2E6YWxpY2UiLCJkaWQ6aW50eWdhOmJvYiIsImRpZDppbnR5Z2E6Y2Fyb2wiXX0seyJzaWduZXJDbGFzcyI6Imh1bWFuIiwicmVxdWlyZWRBcHByb3ZhbHMiOjIsInJlcXVpcmVIYXJkd2FyZUtleSI6ZmFsc2UsImFsbG93ZWRBYWd1aWRzIjpbXSwicmVxdWVzdGVyQ2Fubm90QXBwcm92ZSI6ZmFsc2UsInJlcXVpcmVBdHRlc3RlZFJlcXVlc3RlciI6ZmFsc2UsImFsbG93ZWRJc3N1ZXJzIjpbXSwiZXNjYWxhdGlvbkFwcHJvdmVyRGlkcyI6W10sImVzY2FsYXRlQWZ0ZXJTZWNvbmRzIjpudWxsLCJhdXRvQXBwcm92ZVJlcXVlc3RlckRpZCI6bnVsbCwiYXV0b0FwcHJvdmVEYXlPZldlZWsiOm51bGwsImF1dG9BcHByb3ZlV2luZG93U3RhcnQiOm51bGwsImF1dG9BcHByb3ZlV2luZG93RW5kIjpudWxsLCJhY3Rpb25QYXR0ZXJuIjoiZGIucmVzdGFydCIsImFwcHJvdmVyRGlkcyI6WyJkaWQ6aW50eWdhOmFsaWNlIiwiZGlkOmludHlnYTpib2IiXX0seyJzaWduZXJDbGFzcyI6Imh1bWFuIiwicmVxdWlyZWRBcHByb3ZhbHMiOjEsInJlcXVpcmVIYXJkd2FyZUtleSI6ZmFsc2UsImFsbG93ZWRBYWd1aWRzIjpbXSwicmVxdWVzdGVyQ2Fubm90QXBwcm92ZSI6dHJ1ZSwicmVxdWlyZUF0dGVzdGVkUmVxdWVzdGVyIjpmYWxzZSwiYWxsb3dlZElzc3VlcnMiOltdLCJlc2NhbGF0aW9uQXBwcm92ZXJEaWRzIjpbXSwiZXNjYWxhdGVBZnRlclNlY29uZHMiOm51bGwsImF1dG9BcHByb3ZlUmVxdWVzdGVyRGlkIjpudWxsLCJhdXRvQXBwcm92ZURheU9mV2VlayI6bnVsbCwiYXV0b0FwcHJvdmVXaW5kb3dTdGFydCI6bnVsbCwiYXV0b0FwcHJvdmVXaW5kb3dFbmQiOm51bGwsImFjdGlvblBhdHRlcm4iOiJhZG1pbi5pc3N1ZS1wZXJzb25hbC1rZXkiLCJhcHByb3ZlckRpZHMiOlsiZGlkOmludHlnYTphbGljZSIsImRpZDppbnR5Z2E6Ym9iIl19LHsic2lnbmVyQ2xhc3MiOiJodW1hbiIsInJlcXVpcmVkQXBwcm92YWxzIjoxLCJyZXF1aXJlSGFyZHdhcmVLZXkiOnRydWUsImFsbG93ZWRBYWd1aWRzIjpbXSwicmVxdWVzdGVyQ2Fubm90QXBwcm92ZSI6ZmFsc2UsInJlcXVpcmVBdHRlc3RlZFJlcXVlc3RlciI6ZmFsc2UsImFsbG93ZWRJc3N1ZXJzIjpbXSwiZXNjYWxhdGlvbkFwcHJvdmVyRGlkcyI6W10sImVzY2FsYXRlQWZ0ZXJTZWNvbmRzIjpudWxsLCJhdXRvQXBwcm92ZVJlcXVlc3RlckRpZCI6bnVsbCwiYXV0b0FwcHJvdmVEYXlPZldlZWsiOm51bGwsImF1dG9BcHByb3ZlV2luZG93U3RhcnQiOm51bGwsImF1dG9BcHByb3ZlV2luZG93RW5kIjpudWxsLCJhY3Rpb25QYXR0ZXJuIjoid2lyZS50cmFuc2ZlciIsImFwcHJvdmVyRGlkcyI6WyJkaWQ6aW50eWdhOmFsaWNlIiwiZGlkOmludHlnYTpib2IiLCJkaWQ6aW50eWdhOmNhcm9sIl19LHsic2lnbmVyQ2xhc3MiOiJodW1hbiIsInJlcXVpcmVkQXBwcm92YWxzIjoxLCJyZXF1aXJlSGFyZHdhcmVLZXkiOmZhbHNlLCJhbGxvd2VkQWFndWlkcyI6W10sInJlcXVlc3RlckNhbm5vdEFwcHJvdmUiOmZhbHNlLCJyZXF1aXJlQXR0ZXN0ZWRSZXF1ZXN0ZXIiOmZhbHNlLCJhbGxvd2VkSXNzdWVycyI6W10sImVzY2FsYXRpb25BcHByb3ZlckRpZHMiOltdLCJlc2NhbGF0ZUFmdGVyU2Vjb25kcyI6bnVsbCwiYXV0b0FwcHJvdmVSZXF1ZXN0ZXJEaWQiOm51bGwsImF1dG9BcHByb3ZlRGF5T2ZXZWVrIjpudWxsLCJhdXRvQXBwcm92ZVdpbmRvd1N0YXJ0IjpudWxsLCJhdXRvQXBwcm92ZVdpbmRvd0VuZCI6bnVsbCwiYWN0aW9uUGF0dGVybiI6ImRlcGxveS5wcm9kdWN0aW9uIiwiYXBwcm92ZXJEaWRzIjpbImRpZDppbnR5Z2E6YWxpY2UiLCJkaWQ6aW50eWdhOmJvYiJdLCJyZXF1aXJlRW5yb2xsZWREZXZpY2UiOnRydWV9XSwicmVxdWVzdGVyQ29udHJvbGxlcnMiOnsiZGlkOmludHlnYTphbGljZSI6W10sImRpZDppbnR5Z2E6Ym9iIjpbXSwiZGlkOmludHlnYTpjYXJvbCI6W10sImRpZDppbnR5Z2E6ZGF2ZSI6W10sImRpZDppbnR5Z2E6bWFsbG9yeSI6W10sImRpZDppbnR5Z2E6c2VydmljZTpvbmNhbGwiOlsiZGlkOmludHlnYTphbGljZSJdLCJkaWQ6aW50eWdhOnNlcnZpY2U6b3RoZXIiOltdfSwidW5tYXRjaGVkQWN0aW9uUG9saWN5IjoiQkFTRUxJTkUiLCJpc3N1ZWRBdCI6IjIwMjYtMTAtMDVUMTI6MDA6MDAuMTIzWiIsImV4cGlyZXNBdCI6IjIwMjYtMTEtMDRUMTI6MDA6MDAuMTIzWiIsIndlYmF1dGhuIjp7Im9yaWdpbiI6Imh0dHBzOi8vYXBwcm92ZS5pbnR5Z2EudGVzdCIsInJwSWQiOiJhcHByb3ZlLmludHlnYS50ZXN0In19.FiBQ_Vedko-4hyT0tq8arg2KoKFvviIwNPUOx3lvqihYLrPZJ2L98q36ZxyWWZoJalsuFe_UplgBJfbJjBRbr_vLXdhbgCMrVs-Nrxlv0QLXQYuKH6IBDpJbIPstW0hkDQxX7b43yCYfIodU5X1GIeaTk0dQLJSxfkZZpl4P03VhxuGDsN6XwAc7rBlR-nf9XzDxCLpJ-YMP_XDicoB49iRMtGt0HvSqjcWxxm1yR6WnofoTeNrh3nWM6s3EDoO_gJuXHgrWlARiDPHUrQYtsfHqmmVmbLeA_L_uwMan36NcMQR5sey7sstx3G55rIbt0Tn9xx2laLTjdt9Vk_yhqw",
+      "gatewayJwk": {
+        "kty": "RSA",
+        "n": "tVzgAliZh7HK8RdOzlzmCzd2gmuN8ntrN8XnMB-nL4P2c8Jxi-teLSG9nmz7CvCwR05ly1TZk4ERzx10TY74i6X7UatUujIB2WAMEZda9qToy5e0alDdibRKYakeboHTGlA_1d3CwXVXU-DNf8sMI3VtuCUw_lIoheFYAzWPcGhL5UHdiTR_0cs_MnAkm5StNZEardgDIZXmSXqIXl5-bZOP-kjMlCL9JabEfGDfJgmh_YSqIBm6bbCKokRigEuIPPDdSSdfNz4oqRRVKhNo4uf3aqf98O64z5aF0LhfTnL3DSPj8l6EZD6hdf5KZOHbd0fsuTzi5uwfwBDqCv661w",
+        "e": "AQAB"
+      },
+      "asOf": "2026-10-06T12:00:00.123Z",
+      "ok": false,
+      "reason": "trust bundle carries invalid or incomplete policy"
+    },
+    {
+      "name": "bundle-v2-enrolled-device-false-refused",
+      "why": "the entry field is only ever true",
+      "jws": "eyJhbGciOiJSUzI1NiIsImtpZCI6ImludHlnYS1rZXktMSIsInR5cCI6IkpXVCJ9.eyJ2IjoyLCJ0eXBlIjoiZGl2LXRydXN0LWJ1bmRsZS12MSIsInRlbmFudElkIjoiMTExMTExMTEtMTExMS00MTExLTgxMTEtMTExMTExMTExMTExIiwiYXBwcm92ZXJzIjpbeyJkaWQiOiJkaWQ6aW50eWdhOmFsaWNlIiwicHVibGljS2V5cyI6WyJNRmt3RXdZSEtvWkl6ajBDQVFZSUtvWkl6ajBEQVFjRFFnQUVuWUtTeFZsbmphUEw4TGgrMC9iVS94c3B0VG1XUEFqTTB4cE82MXUwUTJYYzhKUzZPcWVwdEpxa1JnUXZhN2J6T0Q1UXlhQ1FtdFpxTGV0WUxxSnBNdz09IiwicFFFQ0F5WWdBU0ZZSUoyQ2tzVlpaNDJqeS9DNGZ0UDIxUDhiS2JVNWxqd0l6Tk1hVHV0YnRFTmxJbGdnM1BDVXVqcW5xYlNhcEVZRUwydTI4emcrVU1tZ2tKcldhaTNyV0M2aWFUTT0iXSwib2ZmbGluZVB1YmxpY0tleXMiOlsiTUZrd0V3WUhLb1pJemowQ0FRWUlLb1pJemowREFRY0RRZ0FFU2dmQUw3OTk2bjg1UjM1V0tya2JQeEhJck9tVW5PV0VHenA5SHBHcGt1aXcxcjNwemtPSkJkWXMvTE5BQjIwV3BnRU1iVGRlSWVKRGp5bFZRRTgzd1E9PSJdfSx7ImRpZCI6ImRpZDppbnR5Z2E6Ym9iIiwicHVibGljS2V5cyI6WyJNRmt3RXdZSEtvWkl6ajBDQVFZSUtvWkl6ajBEQVFjRFFnQUV4UWxFS2V4WDV5M2xKTXVDbm9saVhSeHV6d2JQd0hlK20vMUpWU0wzc05HTFFQZWRUZDlxcUFOMlJzNWZnZlRickEzQytTNlplUEtkWGRpcG9MN2dPUT09IiwicFFFQ0F5WWdBU0ZZSU1VSlJDbnNWK2N0NVNUTGdwNkpZbDBjYnM4R3o4QjN2cHY5U1ZVaTk3RFJJbGdnaTBEM25VM2ZhcWdEZGtiT1g0SDAyNndOd3ZrdW1YanluVjNZcWFDKzREaz0iXSwib2ZmbGluZVB1YmxpY0tleXMiOlsiTUZrd0V3WUhLb1pJemowQ0FRWUlLb1pJemowREFRY0RRZ0FFbFhRMDF2VTd1V1pxWDlLNjZIVDVXTThieEpNdjNaN3YzeEhOamRGNm5OUXFaSXVIanZLZXlyQlVqd0x6NGtDY2Q0Z2Q4ZnFJSkdTbGtmWXVXc0JOSmc9PSJdfSx7ImRpZCI6ImRpZDppbnR5Z2E6Y2Fyb2wiLCJwdWJsaWNLZXlzIjpbIk1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEUWdBRVViVzBkMmFmWjJMKzFWelh4ZC9VYk54d0kyZDNWQ29qbFZCTlZZVGNYYjdCZHhWR0htSVJPOThCaWVlMUxxY1doRERua1ZDaW81bE5EM04wR3BzZEZnPT0iXX0seyJkaWQiOiJkaWQ6aW50eWdhOmRhdmUiLCJwdWJsaWNLZXlzIjpbIk1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEUWdBRVEydm1hYzlUcVovblNmSEFFVVdiY1JCQVhPOFAwR25McDJWRGtqdnlINk5YbUVBNzJ4RU8wSXE0Qm5hSWxyU09nUFRpK0t1eWZHd0NoYWNXVzVITkhnPT0iXX1dLCJwb2xpY3kiOlt7InNpZ25lckNsYXNzIjoiaHVtYW4iLCJyZXF1aXJlZEFwcHJvdmFscyI6MSwicmVxdWlyZUhhcmR3YXJlS2V5IjpmYWxzZSwiYWxsb3dlZEFhZ3VpZHMiOltdLCJyZXF1ZXN0ZXJDYW5ub3RBcHByb3ZlIjpmYWxzZSwicmVxdWlyZUF0dGVzdGVkUmVxdWVzdGVyIjpmYWxzZSwiYWxsb3dlZElzc3VlcnMiOltdLCJlc2NhbGF0aW9uQXBwcm92ZXJEaWRzIjpbXSwiZXNjYWxhdGVBZnRlclNlY29uZHMiOm51bGwsImF1dG9BcHByb3ZlUmVxdWVzdGVyRGlkIjpudWxsLCJhdXRvQXBwcm92ZURheU9mV2VlayI6bnVsbCwiYXV0b0FwcHJvdmVXaW5kb3dTdGFydCI6bnVsbCwiYXV0b0FwcHJvdmVXaW5kb3dFbmQiOm51bGwsImFjdGlvblBhdHRlcm4iOiIqIiwiYXBwcm92ZXJEaWRzIjpbImRpZDppbnR5Z2E6YWxpY2UiLCJkaWQ6aW50eWdhOmJvYiIsImRpZDppbnR5Z2E6Y2Fyb2wiXX0seyJzaWduZXJDbGFzcyI6Imh1bWFuIiwicmVxdWlyZWRBcHByb3ZhbHMiOjIsInJlcXVpcmVIYXJkd2FyZUtleSI6ZmFsc2UsImFsbG93ZWRBYWd1aWRzIjpbXSwicmVxdWVzdGVyQ2Fubm90QXBwcm92ZSI6ZmFsc2UsInJlcXVpcmVBdHRlc3RlZFJlcXVlc3RlciI6ZmFsc2UsImFsbG93ZWRJc3N1ZXJzIjpbXSwiZXNjYWxhdGlvbkFwcHJvdmVyRGlkcyI6W10sImVzY2FsYXRlQWZ0ZXJTZWNvbmRzIjpudWxsLCJhdXRvQXBwcm92ZVJlcXVlc3RlckRpZCI6bnVsbCwiYXV0b0FwcHJvdmVEYXlPZldlZWsiOm51bGwsImF1dG9BcHByb3ZlV2luZG93U3RhcnQiOm51bGwsImF1dG9BcHByb3ZlV2luZG93RW5kIjpudWxsLCJhY3Rpb25QYXR0ZXJuIjoiZGIucmVzdGFydCIsImFwcHJvdmVyRGlkcyI6WyJkaWQ6aW50eWdhOmFsaWNlIiwiZGlkOmludHlnYTpib2IiXX0seyJzaWduZXJDbGFzcyI6Imh1bWFuIiwicmVxdWlyZWRBcHByb3ZhbHMiOjEsInJlcXVpcmVIYXJkd2FyZUtleSI6ZmFsc2UsImFsbG93ZWRBYWd1aWRzIjpbXSwicmVxdWVzdGVyQ2Fubm90QXBwcm92ZSI6dHJ1ZSwicmVxdWlyZUF0dGVzdGVkUmVxdWVzdGVyIjpmYWxzZSwiYWxsb3dlZElzc3VlcnMiOltdLCJlc2NhbGF0aW9uQXBwcm92ZXJEaWRzIjpbXSwiZXNjYWxhdGVBZnRlclNlY29uZHMiOm51bGwsImF1dG9BcHByb3ZlUmVxdWVzdGVyRGlkIjpudWxsLCJhdXRvQXBwcm92ZURheU9mV2VlayI6bnVsbCwiYXV0b0FwcHJvdmVXaW5kb3dTdGFydCI6bnVsbCwiYXV0b0FwcHJvdmVXaW5kb3dFbmQiOm51bGwsImFjdGlvblBhdHRlcm4iOiJhZG1pbi5pc3N1ZS1wZXJzb25hbC1rZXkiLCJhcHByb3ZlckRpZHMiOlsiZGlkOmludHlnYTphbGljZSIsImRpZDppbnR5Z2E6Ym9iIl19LHsic2lnbmVyQ2xhc3MiOiJodW1hbiIsInJlcXVpcmVkQXBwcm92YWxzIjoxLCJyZXF1aXJlSGFyZHdhcmVLZXkiOnRydWUsImFsbG93ZWRBYWd1aWRzIjpbXSwicmVxdWVzdGVyQ2Fubm90QXBwcm92ZSI6ZmFsc2UsInJlcXVpcmVBdHRlc3RlZFJlcXVlc3RlciI6ZmFsc2UsImFsbG93ZWRJc3N1ZXJzIjpbXSwiZXNjYWxhdGlvbkFwcHJvdmVyRGlkcyI6W10sImVzY2FsYXRlQWZ0ZXJTZWNvbmRzIjpudWxsLCJhdXRvQXBwcm92ZVJlcXVlc3RlckRpZCI6bnVsbCwiYXV0b0FwcHJvdmVEYXlPZldlZWsiOm51bGwsImF1dG9BcHByb3ZlV2luZG93U3RhcnQiOm51bGwsImF1dG9BcHByb3ZlV2luZG93RW5kIjpudWxsLCJhY3Rpb25QYXR0ZXJuIjoid2lyZS50cmFuc2ZlciIsImFwcHJvdmVyRGlkcyI6WyJkaWQ6aW50eWdhOmFsaWNlIiwiZGlkOmludHlnYTpib2IiLCJkaWQ6aW50eWdhOmNhcm9sIl19LHsic2lnbmVyQ2xhc3MiOiJodW1hbiIsInJlcXVpcmVkQXBwcm92YWxzIjoxLCJyZXF1aXJlSGFyZHdhcmVLZXkiOmZhbHNlLCJhbGxvd2VkQWFndWlkcyI6W10sInJlcXVlc3RlckNhbm5vdEFwcHJvdmUiOmZhbHNlLCJyZXF1aXJlQXR0ZXN0ZWRSZXF1ZXN0ZXIiOmZhbHNlLCJhbGxvd2VkSXNzdWVycyI6W10sImVzY2FsYXRpb25BcHByb3ZlckRpZHMiOltdLCJlc2NhbGF0ZUFmdGVyU2Vjb25kcyI6bnVsbCwiYXV0b0FwcHJvdmVSZXF1ZXN0ZXJEaWQiOm51bGwsImF1dG9BcHByb3ZlRGF5T2ZXZWVrIjpudWxsLCJhdXRvQXBwcm92ZVdpbmRvd1N0YXJ0IjpudWxsLCJhdXRvQXBwcm92ZVdpbmRvd0VuZCI6bnVsbCwiYWN0aW9uUGF0dGVybiI6ImRlcGxveS5wcm9kdWN0aW9uIiwiYXBwcm92ZXJEaWRzIjpbImRpZDppbnR5Z2E6YWxpY2UiLCJkaWQ6aW50eWdhOmJvYiJdLCJyZXF1aXJlRW5yb2xsZWREZXZpY2UiOmZhbHNlfV0sInJlcXVlc3RlckNvbnRyb2xsZXJzIjp7ImRpZDppbnR5Z2E6YWxpY2UiOltdLCJkaWQ6aW50eWdhOmJvYiI6W10sImRpZDppbnR5Z2E6Y2Fyb2wiOltdLCJkaWQ6aW50eWdhOmRhdmUiOltdLCJkaWQ6aW50eWdhOm1hbGxvcnkiOltdLCJkaWQ6aW50eWdhOnNlcnZpY2U6b25jYWxsIjpbImRpZDppbnR5Z2E6YWxpY2UiXSwiZGlkOmludHlnYTpzZXJ2aWNlOm90aGVyIjpbXX0sInVubWF0Y2hlZEFjdGlvblBvbGljeSI6IkJBU0VMSU5FIiwiaXNzdWVkQXQiOiIyMDI2LTEwLTA1VDEyOjAwOjAwLjEyM1oiLCJleHBpcmVzQXQiOiIyMDI2LTExLTA0VDEyOjAwOjAwLjEyM1oiLCJ3ZWJhdXRobiI6eyJvcmlnaW4iOiJodHRwczovL2FwcHJvdmUuaW50eWdhLnRlc3QiLCJycElkIjoiYXBwcm92ZS5pbnR5Z2EudGVzdCJ9fQ.A2YUSTf4614wgjZcG8dncgFxUA9C7PDD2o6INyXGXrfQsSlfGGmPpSENTx9FwdTJQE5ZgGO3F_aKOYEOkJMbcklPkS8hahJUFD6xLIzFUjP9ASEgkjDXtgIeeE3OVWMC5N-RgsIxm0sTHeOIaxcuHiMrsfpvSGEambVCQ44asAHXeEV5JWfom_GIBx3bkh1ZIpqXFvTadLol1XFoaZHARaKHwPHZLuwFkGOyb_ENGdvMf0n4Rf-mm3RxaXYlVn1_WuOv98MibgINYfwNJ1QHyjWIIRZtb19_NXTaFCq5v44JwzcELF7mImkMBAW4hDkKqC2jYd3C_kWuyCG-Zv9ikg",
+      "gatewayJwk": {
+        "kty": "RSA",
+        "n": "tVzgAliZh7HK8RdOzlzmCzd2gmuN8ntrN8XnMB-nL4P2c8Jxi-teLSG9nmz7CvCwR05ly1TZk4ERzx10TY74i6X7UatUujIB2WAMEZda9qToy5e0alDdibRKYakeboHTGlA_1d3CwXVXU-DNf8sMI3VtuCUw_lIoheFYAzWPcGhL5UHdiTR_0cs_MnAkm5StNZEardgDIZXmSXqIXl5-bZOP-kjMlCL9JabEfGDfJgmh_YSqIBm6bbCKokRigEuIPPDdSSdfNz4oqRRVKhNo4uf3aqf98O64z5aF0LhfTnL3DSPj8l6EZD6hdf5KZOHbd0fsuTzi5uwfwBDqCv661w",
+        "e": "AQAB"
+      },
+      "asOf": "2026-10-06T12:00:00.123Z",
+      "ok": false,
+      "reason": "unsupported trust bundle type or version"
+    },
+    {
+      "name": "bundle-v2-enrolled-device-without-device-rule-refused",
+      "why": "version 2 exists only for policies that need it; one policy has one form",
+      "jws": "eyJhbGciOiJSUzI1NiIsImtpZCI6ImludHlnYS1rZXktMSIsInR5cCI6IkpXVCJ9.eyJ2IjoyLCJ0eXBlIjoiZGl2LXRydXN0LWJ1bmRsZS12MSIsInRlbmFudElkIjoiMTExMTExMTEtMTExMS00MTExLTgxMTEtMTExMTExMTExMTExIiwiYXBwcm92ZXJzIjpbeyJkaWQiOiJkaWQ6aW50eWdhOmFsaWNlIiwicHVibGljS2V5cyI6WyJNRmt3RXdZSEtvWkl6ajBDQVFZSUtvWkl6ajBEQVFjRFFnQUVuWUtTeFZsbmphUEw4TGgrMC9iVS94c3B0VG1XUEFqTTB4cE82MXUwUTJYYzhKUzZPcWVwdEpxa1JnUXZhN2J6T0Q1UXlhQ1FtdFpxTGV0WUxxSnBNdz09IiwicFFFQ0F5WWdBU0ZZSUoyQ2tzVlpaNDJqeS9DNGZ0UDIxUDhiS2JVNWxqd0l6Tk1hVHV0YnRFTmxJbGdnM1BDVXVqcW5xYlNhcEVZRUwydTI4emcrVU1tZ2tKcldhaTNyV0M2aWFUTT0iXSwib2ZmbGluZVB1YmxpY0tleXMiOlsiTUZrd0V3WUhLb1pJemowQ0FRWUlLb1pJemowREFRY0RRZ0FFU2dmQUw3OTk2bjg1UjM1V0tya2JQeEhJck9tVW5PV0VHenA5SHBHcGt1aXcxcjNwemtPSkJkWXMvTE5BQjIwV3BnRU1iVGRlSWVKRGp5bFZRRTgzd1E9PSJdfSx7ImRpZCI6ImRpZDppbnR5Z2E6Ym9iIiwicHVibGljS2V5cyI6WyJNRmt3RXdZSEtvWkl6ajBDQVFZSUtvWkl6ajBEQVFjRFFnQUV4UWxFS2V4WDV5M2xKTXVDbm9saVhSeHV6d2JQd0hlK20vMUpWU0wzc05HTFFQZWRUZDlxcUFOMlJzNWZnZlRickEzQytTNlplUEtkWGRpcG9MN2dPUT09IiwicFFFQ0F5WWdBU0ZZSU1VSlJDbnNWK2N0NVNUTGdwNkpZbDBjYnM4R3o4QjN2cHY5U1ZVaTk3RFJJbGdnaTBEM25VM2ZhcWdEZGtiT1g0SDAyNndOd3ZrdW1YanluVjNZcWFDKzREaz0iXSwib2ZmbGluZVB1YmxpY0tleXMiOlsiTUZrd0V3WUhLb1pJemowQ0FRWUlLb1pJemowREFRY0RRZ0FFbFhRMDF2VTd1V1pxWDlLNjZIVDVXTThieEpNdjNaN3YzeEhOamRGNm5OUXFaSXVIanZLZXlyQlVqd0x6NGtDY2Q0Z2Q4ZnFJSkdTbGtmWXVXc0JOSmc9PSJdfSx7ImRpZCI6ImRpZDppbnR5Z2E6Y2Fyb2wiLCJwdWJsaWNLZXlzIjpbIk1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEUWdBRVViVzBkMmFmWjJMKzFWelh4ZC9VYk54d0kyZDNWQ29qbFZCTlZZVGNYYjdCZHhWR0htSVJPOThCaWVlMUxxY1doRERua1ZDaW81bE5EM04wR3BzZEZnPT0iXX0seyJkaWQiOiJkaWQ6aW50eWdhOmRhdmUiLCJwdWJsaWNLZXlzIjpbIk1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEUWdBRVEydm1hYzlUcVovblNmSEFFVVdiY1JCQVhPOFAwR25McDJWRGtqdnlINk5YbUVBNzJ4RU8wSXE0Qm5hSWxyU09nUFRpK0t1eWZHd0NoYWNXVzVITkhnPT0iXX1dLCJwb2xpY3kiOlt7InNpZ25lckNsYXNzIjoiaHVtYW4iLCJyZXF1aXJlZEFwcHJvdmFscyI6MSwicmVxdWlyZUhhcmR3YXJlS2V5IjpmYWxzZSwiYWxsb3dlZEFhZ3VpZHMiOltdLCJyZXF1ZXN0ZXJDYW5ub3RBcHByb3ZlIjpmYWxzZSwicmVxdWlyZUF0dGVzdGVkUmVxdWVzdGVyIjpmYWxzZSwiYWxsb3dlZElzc3VlcnMiOltdLCJlc2NhbGF0aW9uQXBwcm92ZXJEaWRzIjpbXSwiZXNjYWxhdGVBZnRlclNlY29uZHMiOm51bGwsImF1dG9BcHByb3ZlUmVxdWVzdGVyRGlkIjpudWxsLCJhdXRvQXBwcm92ZURheU9mV2VlayI6bnVsbCwiYXV0b0FwcHJvdmVXaW5kb3dTdGFydCI6bnVsbCwiYXV0b0FwcHJvdmVXaW5kb3dFbmQiOm51bGwsImFjdGlvblBhdHRlcm4iOiIqIiwiYXBwcm92ZXJEaWRzIjpbImRpZDppbnR5Z2E6YWxpY2UiLCJkaWQ6aW50eWdhOmJvYiIsImRpZDppbnR5Z2E6Y2Fyb2wiXX0seyJzaWduZXJDbGFzcyI6Imh1bWFuIiwicmVxdWlyZWRBcHByb3ZhbHMiOjIsInJlcXVpcmVIYXJkd2FyZUtleSI6ZmFsc2UsImFsbG93ZWRBYWd1aWRzIjpbXSwicmVxdWVzdGVyQ2Fubm90QXBwcm92ZSI6ZmFsc2UsInJlcXVpcmVBdHRlc3RlZFJlcXVlc3RlciI6ZmFsc2UsImFsbG93ZWRJc3N1ZXJzIjpbXSwiZXNjYWxhdGlvbkFwcHJvdmVyRGlkcyI6W10sImVzY2FsYXRlQWZ0ZXJTZWNvbmRzIjpudWxsLCJhdXRvQXBwcm92ZVJlcXVlc3RlckRpZCI6bnVsbCwiYXV0b0FwcHJvdmVEYXlPZldlZWsiOm51bGwsImF1dG9BcHByb3ZlV2luZG93U3RhcnQiOm51bGwsImF1dG9BcHByb3ZlV2luZG93RW5kIjpudWxsLCJhY3Rpb25QYXR0ZXJuIjoiZGIucmVzdGFydCIsImFwcHJvdmVyRGlkcyI6WyJkaWQ6aW50eWdhOmFsaWNlIiwiZGlkOmludHlnYTpib2IiXX0seyJzaWduZXJDbGFzcyI6Imh1bWFuIiwicmVxdWlyZWRBcHByb3ZhbHMiOjEsInJlcXVpcmVIYXJkd2FyZUtleSI6ZmFsc2UsImFsbG93ZWRBYWd1aWRzIjpbXSwicmVxdWVzdGVyQ2Fubm90QXBwcm92ZSI6dHJ1ZSwicmVxdWlyZUF0dGVzdGVkUmVxdWVzdGVyIjpmYWxzZSwiYWxsb3dlZElzc3VlcnMiOltdLCJlc2NhbGF0aW9uQXBwcm92ZXJEaWRzIjpbXSwiZXNjYWxhdGVBZnRlclNlY29uZHMiOm51bGwsImF1dG9BcHByb3ZlUmVxdWVzdGVyRGlkIjpudWxsLCJhdXRvQXBwcm92ZURheU9mV2VlayI6bnVsbCwiYXV0b0FwcHJvdmVXaW5kb3dTdGFydCI6bnVsbCwiYXV0b0FwcHJvdmVXaW5kb3dFbmQiOm51bGwsImFjdGlvblBhdHRlcm4iOiJhZG1pbi5pc3N1ZS1wZXJzb25hbC1rZXkiLCJhcHByb3ZlckRpZHMiOlsiZGlkOmludHlnYTphbGljZSIsImRpZDppbnR5Z2E6Ym9iIl19LHsic2lnbmVyQ2xhc3MiOiJodW1hbiIsInJlcXVpcmVkQXBwcm92YWxzIjoxLCJyZXF1aXJlSGFyZHdhcmVLZXkiOnRydWUsImFsbG93ZWRBYWd1aWRzIjpbXSwicmVxdWVzdGVyQ2Fubm90QXBwcm92ZSI6ZmFsc2UsInJlcXVpcmVBdHRlc3RlZFJlcXVlc3RlciI6ZmFsc2UsImFsbG93ZWRJc3N1ZXJzIjpbXSwiZXNjYWxhdGlvbkFwcHJvdmVyRGlkcyI6W10sImVzY2FsYXRlQWZ0ZXJTZWNvbmRzIjpudWxsLCJhdXRvQXBwcm92ZVJlcXVlc3RlckRpZCI6bnVsbCwiYXV0b0FwcHJvdmVEYXlPZldlZWsiOm51bGwsImF1dG9BcHByb3ZlV2luZG93U3RhcnQiOm51bGwsImF1dG9BcHByb3ZlV2luZG93RW5kIjpudWxsLCJhY3Rpb25QYXR0ZXJuIjoid2lyZS50cmFuc2ZlciIsImFwcHJvdmVyRGlkcyI6WyJkaWQ6aW50eWdhOmFsaWNlIiwiZGlkOmludHlnYTpib2IiLCJkaWQ6aW50eWdhOmNhcm9sIl19XSwicmVxdWVzdGVyQ29udHJvbGxlcnMiOnsiZGlkOmludHlnYTphbGljZSI6W10sImRpZDppbnR5Z2E6Ym9iIjpbXSwiZGlkOmludHlnYTpjYXJvbCI6W10sImRpZDppbnR5Z2E6ZGF2ZSI6W10sImRpZDppbnR5Z2E6bWFsbG9yeSI6W10sImRpZDppbnR5Z2E6c2VydmljZTpvbmNhbGwiOlsiZGlkOmludHlnYTphbGljZSJdLCJkaWQ6aW50eWdhOnNlcnZpY2U6b3RoZXIiOltdfSwidW5tYXRjaGVkQWN0aW9uUG9saWN5IjoiQkFTRUxJTkUiLCJpc3N1ZWRBdCI6IjIwMjYtMTAtMDVUMTI6MDA6MDAuMTIzWiIsImV4cGlyZXNBdCI6IjIwMjYtMTEtMDRUMTI6MDA6MDAuMTIzWiIsIndlYmF1dGhuIjp7Im9yaWdpbiI6Imh0dHBzOi8vYXBwcm92ZS5pbnR5Z2EudGVzdCIsInJwSWQiOiJhcHByb3ZlLmludHlnYS50ZXN0In19.b1QkBmbdOgL6f8KZpssEyH9SM6jdrMoTEM70-5rbCy7lwzAD4c0xcHemk-fx-uLhD6eZO2N5HXvYAZ9qh5AAlYJngfVMzMCJ3L635jasymJr47dMEfb20CZ9bbm4jZVZu_Hh5XrGpt-9DkPMVIiT5yVU7AzjCWFJtxEqCmKlCwMZRBtQtrd8AXM8sj4UhKijCk7FljgjzrgAcgZp7-c-GIHobVJ5lBMwiWLFVBaebUOYr4Qpl50S284tcvzfibjgoCvguoR4VjeuLbp0Ifcyl9ihqloDUA3tUSoWWRsIDOfrNJuuY0O2Bi4sx28BAX1o0wX3q1y7jPgQDyez7p2n3A",
+      "gatewayJwk": {
+        "kty": "RSA",
+        "n": "tVzgAliZh7HK8RdOzlzmCzd2gmuN8ntrN8XnMB-nL4P2c8Jxi-teLSG9nmz7CvCwR05ly1TZk4ERzx10TY74i6X7UatUujIB2WAMEZda9qToy5e0alDdibRKYakeboHTGlA_1d3CwXVXU-DNf8sMI3VtuCUw_lIoheFYAzWPcGhL5UHdiTR_0cs_MnAkm5StNZEardgDIZXmSXqIXl5-bZOP-kjMlCL9JabEfGDfJgmh_YSqIBm6bbCKokRigEuIPPDdSSdfNz4oqRRVKhNo4uf3aqf98O64z5aF0LhfTnL3DSPj8l6EZD6hdf5KZOHbd0fsuTzi5uwfwBDqCv661w",
+        "e": "AQAB"
+      },
+      "asOf": "2026-10-06T12:00:00.123Z",
+      "ok": false,
+      "reason": "unsupported trust bundle type or version"
     }
   ],
   "bundleAnchor": [
@@ -3316,6 +3529,259 @@
       "actionType": "db.restart",
       "display": "Restart the primary database",
       "expect": null
+    },
+    {
+      "name": "bundle-v2-enrolled-device-rule-resolves",
+      "why": "resolution carries requireEnrolledDevice; challenge creation refuses it",
+      "bundleVersion": 2,
+      "policy": [
+        {
+          "signerClass": "human",
+          "requiredApprovals": 1,
+          "requireHardwareKey": false,
+          "allowedAaguids": [],
+          "requesterCannotApprove": false,
+          "requireAttestedRequester": false,
+          "allowedIssuers": [],
+          "escalationApproverDids": [],
+          "escalateAfterSeconds": null,
+          "autoApproveRequesterDid": null,
+          "autoApproveDayOfWeek": null,
+          "autoApproveWindowStart": null,
+          "autoApproveWindowEnd": null,
+          "actionPattern": "*",
+          "approverDids": [
+            "did:intyga:alice",
+            "did:intyga:bob",
+            "did:intyga:carol"
+          ]
+        },
+        {
+          "signerClass": "human",
+          "requiredApprovals": 2,
+          "requireHardwareKey": false,
+          "allowedAaguids": [],
+          "requesterCannotApprove": false,
+          "requireAttestedRequester": false,
+          "allowedIssuers": [],
+          "escalationApproverDids": [],
+          "escalateAfterSeconds": null,
+          "autoApproveRequesterDid": null,
+          "autoApproveDayOfWeek": null,
+          "autoApproveWindowStart": null,
+          "autoApproveWindowEnd": null,
+          "actionPattern": "db.restart",
+          "approverDids": [
+            "did:intyga:alice",
+            "did:intyga:bob"
+          ]
+        },
+        {
+          "signerClass": "human",
+          "requiredApprovals": 1,
+          "requireHardwareKey": false,
+          "allowedAaguids": [],
+          "requesterCannotApprove": true,
+          "requireAttestedRequester": false,
+          "allowedIssuers": [],
+          "escalationApproverDids": [],
+          "escalateAfterSeconds": null,
+          "autoApproveRequesterDid": null,
+          "autoApproveDayOfWeek": null,
+          "autoApproveWindowStart": null,
+          "autoApproveWindowEnd": null,
+          "actionPattern": "admin.issue-personal-key",
+          "approverDids": [
+            "did:intyga:alice",
+            "did:intyga:bob"
+          ]
+        },
+        {
+          "signerClass": "human",
+          "requiredApprovals": 1,
+          "requireHardwareKey": true,
+          "allowedAaguids": [],
+          "requesterCannotApprove": false,
+          "requireAttestedRequester": false,
+          "allowedIssuers": [],
+          "escalationApproverDids": [],
+          "escalateAfterSeconds": null,
+          "autoApproveRequesterDid": null,
+          "autoApproveDayOfWeek": null,
+          "autoApproveWindowStart": null,
+          "autoApproveWindowEnd": null,
+          "actionPattern": "wire.transfer",
+          "approverDids": [
+            "did:intyga:alice",
+            "did:intyga:bob",
+            "did:intyga:carol"
+          ]
+        },
+        {
+          "signerClass": "human",
+          "requiredApprovals": 1,
+          "requireHardwareKey": false,
+          "allowedAaguids": [],
+          "requesterCannotApprove": false,
+          "requireAttestedRequester": false,
+          "allowedIssuers": [],
+          "escalationApproverDids": [],
+          "escalateAfterSeconds": null,
+          "autoApproveRequesterDid": null,
+          "autoApproveDayOfWeek": null,
+          "autoApproveWindowStart": null,
+          "autoApproveWindowEnd": null,
+          "actionPattern": "deploy.production",
+          "approverDids": [
+            "did:intyga:alice",
+            "did:intyga:bob"
+          ],
+          "requireEnrolledDevice": true
+        }
+      ],
+      "unmatchedActionPolicy": "BASELINE",
+      "actionType": "deploy.production",
+      "display": "Restart the primary database",
+      "expect": {
+        "requirement": {
+          "requiredApprovals": 1,
+          "requireHardwareKey": false,
+          "allowedAaguids": [],
+          "requesterCannotApprove": false,
+          "requireEnrolledDevice": true,
+          "signerClass": "human"
+        },
+        "approverDids": [
+          "did:intyga:alice",
+          "did:intyga:bob"
+        ]
+      }
+    },
+    {
+      "name": "bundle-v2-enrolled-device-other-rules-unaffected",
+      "why": "a version 2 bundle resolves its other rules exactly as version 1 does",
+      "bundleVersion": 2,
+      "policy": [
+        {
+          "signerClass": "human",
+          "requiredApprovals": 1,
+          "requireHardwareKey": false,
+          "allowedAaguids": [],
+          "requesterCannotApprove": false,
+          "requireAttestedRequester": false,
+          "allowedIssuers": [],
+          "escalationApproverDids": [],
+          "escalateAfterSeconds": null,
+          "autoApproveRequesterDid": null,
+          "autoApproveDayOfWeek": null,
+          "autoApproveWindowStart": null,
+          "autoApproveWindowEnd": null,
+          "actionPattern": "*",
+          "approverDids": [
+            "did:intyga:alice",
+            "did:intyga:bob",
+            "did:intyga:carol"
+          ]
+        },
+        {
+          "signerClass": "human",
+          "requiredApprovals": 2,
+          "requireHardwareKey": false,
+          "allowedAaguids": [],
+          "requesterCannotApprove": false,
+          "requireAttestedRequester": false,
+          "allowedIssuers": [],
+          "escalationApproverDids": [],
+          "escalateAfterSeconds": null,
+          "autoApproveRequesterDid": null,
+          "autoApproveDayOfWeek": null,
+          "autoApproveWindowStart": null,
+          "autoApproveWindowEnd": null,
+          "actionPattern": "db.restart",
+          "approverDids": [
+            "did:intyga:alice",
+            "did:intyga:bob"
+          ]
+        },
+        {
+          "signerClass": "human",
+          "requiredApprovals": 1,
+          "requireHardwareKey": false,
+          "allowedAaguids": [],
+          "requesterCannotApprove": true,
+          "requireAttestedRequester": false,
+          "allowedIssuers": [],
+          "escalationApproverDids": [],
+          "escalateAfterSeconds": null,
+          "autoApproveRequesterDid": null,
+          "autoApproveDayOfWeek": null,
+          "autoApproveWindowStart": null,
+          "autoApproveWindowEnd": null,
+          "actionPattern": "admin.issue-personal-key",
+          "approverDids": [
+            "did:intyga:alice",
+            "did:intyga:bob"
+          ]
+        },
+        {
+          "signerClass": "human",
+          "requiredApprovals": 1,
+          "requireHardwareKey": true,
+          "allowedAaguids": [],
+          "requesterCannotApprove": false,
+          "requireAttestedRequester": false,
+          "allowedIssuers": [],
+          "escalationApproverDids": [],
+          "escalateAfterSeconds": null,
+          "autoApproveRequesterDid": null,
+          "autoApproveDayOfWeek": null,
+          "autoApproveWindowStart": null,
+          "autoApproveWindowEnd": null,
+          "actionPattern": "wire.transfer",
+          "approverDids": [
+            "did:intyga:alice",
+            "did:intyga:bob",
+            "did:intyga:carol"
+          ]
+        },
+        {
+          "signerClass": "human",
+          "requiredApprovals": 1,
+          "requireHardwareKey": false,
+          "allowedAaguids": [],
+          "requesterCannotApprove": false,
+          "requireAttestedRequester": false,
+          "allowedIssuers": [],
+          "escalationApproverDids": [],
+          "escalateAfterSeconds": null,
+          "autoApproveRequesterDid": null,
+          "autoApproveDayOfWeek": null,
+          "autoApproveWindowStart": null,
+          "autoApproveWindowEnd": null,
+          "actionPattern": "deploy.production",
+          "approverDids": [
+            "did:intyga:alice",
+            "did:intyga:bob"
+          ],
+          "requireEnrolledDevice": true
+        }
+      ],
+      "unmatchedActionPolicy": "BASELINE",
+      "actionType": "db.restart",
+      "display": "Restart the primary database",
+      "expect": {
+        "requirement": {
+          "requiredApprovals": 2,
+          "requireHardwareKey": false,
+          "allowedAaguids": [],
+          "requesterCannotApprove": false,
+          "signerClass": "human"
+        },
+        "approverDids": [
+          "did:intyga:alice",
+          "did:intyga:bob"
+        ]
+      }
     }
   ],
   "trustAnchorFile": [
@@ -3577,6 +4043,81 @@
       "purpose": "online",
       "ok": false,
       "reasonPrefix": "invalid trust-anchor file: not valid JSON ("
+    },
+    {
+      "name": "enrolled-device-keys-carried",
+      "why": "an online anchor names its enrolled device keys",
+      "text": "{\"type\":\"intyga-trust-anchor\",\"v\":1,\"epoch\":1791374400,\"label\":\"production deploys\",\"approvers\":[{\"did\":\"did:intyga:alice\",\"publicKeys\":[\"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEnYKSxVlnjaPL8Lh+0/bU/xsptTmWPAjM0xpO61u0Q2Xc8JS6OqeptJqkRgQva7bzOD5QyaCQmtZqLetYLqJpMw==\",\"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE0c7AiAN8P6hgrG/y1s/vFMTb1DsI0ZDz1InFNi0YtpBcqgfc9upsBBqYLnZP5joFFwJpakFCKvfkW4CE8u9qwQ==\"]}],\"webauthn\":{\"origin\":\"https://app.intyga.com\",\"rpId\":\"intyga.com\"},\"enrolledDeviceKeys\":[\"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE0c7AiAN8P6hgrG/y1s/vFMTb1DsI0ZDz1InFNi0YtpBcqgfc9upsBBqYLnZP5joFFwJpakFCKvfkW4CE8u9qwQ==\"]}",
+      "purpose": "online",
+      "ok": true,
+      "expect": {
+        "purpose": "online",
+        "epoch": 1791374400,
+        "dids": [
+          "did:intyga:alice"
+        ],
+        "keys": {
+          "did:intyga:alice": [
+            "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEnYKSxVlnjaPL8Lh+0/bU/xsptTmWPAjM0xpO61u0Q2Xc8JS6OqeptJqkRgQva7bzOD5QyaCQmtZqLetYLqJpMw==",
+            "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE0c7AiAN8P6hgrG/y1s/vFMTb1DsI0ZDz1InFNi0YtpBcqgfc9upsBBqYLnZP5joFFwJpakFCKvfkW4CE8u9qwQ=="
+          ]
+        },
+        "enrolledDeviceKeys": [
+          "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE0c7AiAN8P6hgrG/y1s/vFMTb1DsI0ZDz1InFNi0YtpBcqgfc9upsBBqYLnZP5joFFwJpakFCKvfkW4CE8u9qwQ=="
+        ]
+      }
+    },
+    {
+      "name": "enrolled-device-keys-empty-list-accepted",
+      "why": "an empty list names none and is carried as absent",
+      "text": "{\"type\":\"intyga-trust-anchor\",\"v\":1,\"epoch\":1791374400,\"label\":\"production deploys\",\"approvers\":[{\"did\":\"did:intyga:alice\",\"publicKeys\":[\"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEnYKSxVlnjaPL8Lh+0/bU/xsptTmWPAjM0xpO61u0Q2Xc8JS6OqeptJqkRgQva7bzOD5QyaCQmtZqLetYLqJpMw==\",\"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE0c7AiAN8P6hgrG/y1s/vFMTb1DsI0ZDz1InFNi0YtpBcqgfc9upsBBqYLnZP5joFFwJpakFCKvfkW4CE8u9qwQ==\"]}],\"webauthn\":{\"origin\":\"https://app.intyga.com\",\"rpId\":\"intyga.com\"},\"enrolledDeviceKeys\":[]}",
+      "purpose": "online",
+      "ok": true,
+      "expect": {
+        "purpose": "online",
+        "epoch": 1791374400,
+        "dids": [
+          "did:intyga:alice"
+        ],
+        "keys": {
+          "did:intyga:alice": [
+            "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEnYKSxVlnjaPL8Lh+0/bU/xsptTmWPAjM0xpO61u0Q2Xc8JS6OqeptJqkRgQva7bzOD5QyaCQmtZqLetYLqJpMw==",
+            "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE0c7AiAN8P6hgrG/y1s/vFMTb1DsI0ZDz1InFNi0YtpBcqgfc9upsBBqYLnZP5joFFwJpakFCKvfkW4CE8u9qwQ=="
+          ]
+        }
+      }
+    },
+    {
+      "name": "enrolled-device-key-not-pinned-refused",
+      "why": "the list narrows trusted keys and never adds one",
+      "text": "{\"type\":\"intyga-trust-anchor\",\"v\":1,\"epoch\":1791374400,\"label\":\"production deploys\",\"approvers\":[{\"did\":\"did:intyga:alice\",\"publicKeys\":[\"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEnYKSxVlnjaPL8Lh+0/bU/xsptTmWPAjM0xpO61u0Q2Xc8JS6OqeptJqkRgQva7bzOD5QyaCQmtZqLetYLqJpMw==\"]}],\"webauthn\":{\"origin\":\"https://app.intyga.com\",\"rpId\":\"intyga.com\"},\"enrolledDeviceKeys\":[\"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE0c7AiAN8P6hgrG/y1s/vFMTb1DsI0ZDz1InFNi0YtpBcqgfc9upsBBqYLnZP5joFFwJpakFCKvfkW4CE8u9qwQ==\"]}",
+      "purpose": "online",
+      "ok": false,
+      "reason": "invalid trust-anchor file: enrolledDeviceKeys entry MFkwEwYHKoZIzj0C… is not pinned under any approver — list it in that approver's publicKeys"
+    },
+    {
+      "name": "enrolled-device-keys-not-a-list-refused",
+      "why": "enrolledDeviceKeys is a list",
+      "text": "{\"type\":\"intyga-trust-anchor\",\"v\":1,\"epoch\":1791374400,\"label\":\"production deploys\",\"approvers\":[{\"did\":\"did:intyga:alice\",\"publicKeys\":[\"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEnYKSxVlnjaPL8Lh+0/bU/xsptTmWPAjM0xpO61u0Q2Xc8JS6OqeptJqkRgQva7bzOD5QyaCQmtZqLetYLqJpMw==\",\"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE0c7AiAN8P6hgrG/y1s/vFMTb1DsI0ZDz1InFNi0YtpBcqgfc9upsBBqYLnZP5joFFwJpakFCKvfkW4CE8u9qwQ==\"]}],\"webauthn\":{\"origin\":\"https://app.intyga.com\",\"rpId\":\"intyga.com\"},\"enrolledDeviceKeys\":\"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE0c7AiAN8P6hgrG/y1s/vFMTb1DsI0ZDz1InFNi0YtpBcqgfc9upsBBqYLnZP5joFFwJpakFCKvfkW4CE8u9qwQ==\"}",
+      "purpose": "online",
+      "ok": false,
+      "reason": "invalid trust-anchor file: enrolledDeviceKeys must be an array of base64 SPKI keys"
+    },
+    {
+      "name": "enrolled-device-key-not-base64-refused",
+      "why": "each entry is a base64 key",
+      "text": "{\"type\":\"intyga-trust-anchor\",\"v\":1,\"epoch\":1791374400,\"label\":\"production deploys\",\"approvers\":[{\"did\":\"did:intyga:alice\",\"publicKeys\":[\"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEnYKSxVlnjaPL8Lh+0/bU/xsptTmWPAjM0xpO61u0Q2Xc8JS6OqeptJqkRgQva7bzOD5QyaCQmtZqLetYLqJpMw==\",\"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE0c7AiAN8P6hgrG/y1s/vFMTb1DsI0ZDz1InFNi0YtpBcqgfc9upsBBqYLnZP5joFFwJpakFCKvfkW4CE8u9qwQ==\"]}],\"webauthn\":{\"origin\":\"https://app.intyga.com\",\"rpId\":\"intyga.com\"},\"enrolledDeviceKeys\":[\"not base64!\"]}",
+      "purpose": "online",
+      "ok": false,
+      "reason": "invalid trust-anchor file: enrolledDeviceKeys must be an array of base64 SPKI keys"
+    },
+    {
+      "name": "enrolled-device-keys-in-offline-anchor-refused",
+      "why": "offline approvals cannot use an enrolled device",
+      "text": "{\"type\":\"intyga-trust-anchor\",\"v\":1,\"epoch\":1791374400,\"label\":\"production deploys\",\"approvers\":[{\"did\":\"did:intyga:alice\",\"publicKeys\":[\"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE0c7AiAN8P6hgrG/y1s/vFMTb1DsI0ZDz1InFNi0YtpBcqgfc9upsBBqYLnZP5joFFwJpakFCKvfkW4CE8u9qwQ==\"]}],\"webauthn\":{\"origin\":\"https://app.intyga.com\",\"rpId\":\"intyga.com\"},\"enrolledDeviceKeys\":[\"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE0c7AiAN8P6hgrG/y1s/vFMTb1DsI0ZDz1InFNi0YtpBcqgfc9upsBBqYLnZP5joFFwJpakFCKvfkW4CE8u9qwQ==\"],\"purpose\":\"offline\"}",
+      "purpose": "offline",
+      "ok": false,
+      "reason": "invalid trust-anchor file: enrolledDeviceKeys is only meaningful in an online anchor — offline approvals cannot use an enrolled device"
     }
   ],
   "createChallenge": [
@@ -4364,6 +4905,138 @@
       },
       "ok": false,
       "reason": "this delegation would lower the quorum for \"db.restart\" from 2 to 1. A delegation may narrow WHO approves, never HOW MANY (DIV §5a.5)"
+    },
+    {
+      "name": "bundle-v2-enrolled-device-rule-refused",
+      "why": "DIV §5a.3 rule 4: an offline key is never an enrolled approver device key",
+      "input": {
+        "target": "prod-db-cluster-01",
+        "display": "Restart the primary database — “eu-north” ✓",
+        "params": {
+          "cluster": "primary",
+          "replicas": [
+            1,
+            2
+          ],
+          "force": false,
+          "note": "åäö 🚀"
+        },
+        "actionType": "deploy.production",
+        "nonce": "off_vector-enrolled-device",
+        "requester": {
+          "did": "did:intyga:service:oncall",
+          "attestation": null
+        },
+        "asOf": "2026-10-06T12:00:00.123Z",
+        "bundleVersion": 2,
+        "bundlePolicy": [
+          {
+            "signerClass": "human",
+            "requiredApprovals": 1,
+            "requireHardwareKey": false,
+            "allowedAaguids": [],
+            "requesterCannotApprove": false,
+            "requireAttestedRequester": false,
+            "allowedIssuers": [],
+            "escalationApproverDids": [],
+            "escalateAfterSeconds": null,
+            "autoApproveRequesterDid": null,
+            "autoApproveDayOfWeek": null,
+            "autoApproveWindowStart": null,
+            "autoApproveWindowEnd": null,
+            "actionPattern": "*",
+            "approverDids": [
+              "did:intyga:alice",
+              "did:intyga:bob",
+              "did:intyga:carol"
+            ]
+          },
+          {
+            "signerClass": "human",
+            "requiredApprovals": 2,
+            "requireHardwareKey": false,
+            "allowedAaguids": [],
+            "requesterCannotApprove": false,
+            "requireAttestedRequester": false,
+            "allowedIssuers": [],
+            "escalationApproverDids": [],
+            "escalateAfterSeconds": null,
+            "autoApproveRequesterDid": null,
+            "autoApproveDayOfWeek": null,
+            "autoApproveWindowStart": null,
+            "autoApproveWindowEnd": null,
+            "actionPattern": "db.restart",
+            "approverDids": [
+              "did:intyga:alice",
+              "did:intyga:bob"
+            ]
+          },
+          {
+            "signerClass": "human",
+            "requiredApprovals": 1,
+            "requireHardwareKey": false,
+            "allowedAaguids": [],
+            "requesterCannotApprove": true,
+            "requireAttestedRequester": false,
+            "allowedIssuers": [],
+            "escalationApproverDids": [],
+            "escalateAfterSeconds": null,
+            "autoApproveRequesterDid": null,
+            "autoApproveDayOfWeek": null,
+            "autoApproveWindowStart": null,
+            "autoApproveWindowEnd": null,
+            "actionPattern": "admin.issue-personal-key",
+            "approverDids": [
+              "did:intyga:alice",
+              "did:intyga:bob"
+            ]
+          },
+          {
+            "signerClass": "human",
+            "requiredApprovals": 1,
+            "requireHardwareKey": true,
+            "allowedAaguids": [],
+            "requesterCannotApprove": false,
+            "requireAttestedRequester": false,
+            "allowedIssuers": [],
+            "escalationApproverDids": [],
+            "escalateAfterSeconds": null,
+            "autoApproveRequesterDid": null,
+            "autoApproveDayOfWeek": null,
+            "autoApproveWindowStart": null,
+            "autoApproveWindowEnd": null,
+            "actionPattern": "wire.transfer",
+            "approverDids": [
+              "did:intyga:alice",
+              "did:intyga:bob",
+              "did:intyga:carol"
+            ]
+          },
+          {
+            "signerClass": "human",
+            "requiredApprovals": 1,
+            "requireHardwareKey": false,
+            "allowedAaguids": [],
+            "requesterCannotApprove": false,
+            "requireAttestedRequester": false,
+            "allowedIssuers": [],
+            "escalationApproverDids": [],
+            "escalateAfterSeconds": null,
+            "autoApproveRequesterDid": null,
+            "autoApproveDayOfWeek": null,
+            "autoApproveWindowStart": null,
+            "autoApproveWindowEnd": null,
+            "actionPattern": "deploy.production",
+            "approverDids": [
+              "did:intyga:alice",
+              "did:intyga:bob"
+            ],
+            "requireEnrolledDevice": true
+          }
+        ]
+      },
+      "ok": false,
+      "reason": "\"deploy.production\" requires an enrolled approver device, which cannot sign offline — this action cannot be approved out of band (DIV §5a.3)"
     }
   ],
   "challengeEnvelope": [

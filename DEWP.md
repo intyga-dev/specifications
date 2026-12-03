@@ -2,7 +2,7 @@
 
 **A Stateless Protocol Primitive for Asynchronous Witness Audit, Merkle Inclusion Proofs, and Gapless Completeness in Irreversible Infrastructure.**
 
-*Open Specification · DEWP 1.1.1 · Edition 1.3.0 · 26 October 2026*
+*Open Specification · DEWP 1.1.1 · Edition 1.4.0 · 6 November 2026*
 
 ---
 
@@ -1606,7 +1606,7 @@ If `hashAlgorithm` is upgraded to `SHA3-256` or `BLAKE3`:
 # 13. Version Migration Rules
 
 1. **Preimage Array Format:** The 12-element Canonical Preimage array MUST NOT be reordered. Future protocol extensions MUST append new fields to the end of the array (index 11+ before `tenantSeq`) accompanied by a `version` bump or Application Profile.
-2. **Backward Compatibility:** Verifiers encountering a `version: 2` bundle MUST process the fixed core fields `0..10`, and `tenantSeq` at the **final** index, as defined in this specification — "last", not a fixed numeric position, is `tenantSeq`'s only location rule (§4.1/§4.5).
+2. **Unknown Versions:** The only bundle version this specification defines is `"1.0"`, and the schemas under `docs/schemas/dewp/` pin it. A verifier encountering any other `version` MUST refuse the bundle (fail closed) rather than process it as a plain string; it MUST NOT guess at a layout it has no rule for. A future version 2 revision will carry its own migration rule, schema and conformance vectors, and will keep "last", not a fixed numeric position, as `tenantSeq`'s only location rule (§4.1/§4.5), so a verifier written to that rule needs no change to find it.
 3. **Additive Revisions:** A revision that adds only new event types or new signed statements carried in the existing slots — as version 1.1 does (§4.7) — keeps the bundle `version` at `"1.0"` and the profile unchanged, so earlier verifiers keep verifying commitment and content. Such a revision MUST NOT change the meaning of an existing event type or of existing slot contents.
 
 The §5.2 signed input binds the checkpoint's position (seq range and chain hash) since the September

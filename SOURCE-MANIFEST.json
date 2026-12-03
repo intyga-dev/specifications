@@ -1,21 +1,21 @@
 {
-  "version": "1.3.0",
-  "date": "2026-10-26",
+  "version": "1.4.0",
+  "date": "2026-11-06",
   "sources": {
-    "docs/DIV.md": "0db2edae859e6c42f4a84a94df60837f67f9eff6f74b45dc9753dbedc92d3284",
-    "docs/DEWP.md": "442f46b2d7cd20d867b5bf716d269ceda8aac48eb32eb3b56a287335baca34da",
+    "docs/DIV.md": "9cbddee5faddfc999a8fcc2be804ec1eba76c3d3f64182149d3eb05ed9577a19",
+    "docs/DEWP.md": "1d43662ac831ad1229c3c9e0c7a66e9970bb1851965113aaf1a4b5bd164cb4df",
     "docs/schemas/dewp/anchor.schema.json": "f154baedb303efca57a0ae867f3d34a4ed73ad111403b7102da131b210f7b11f",
     "docs/schemas/dewp/evidence-bundle.schema.json": "480df5f1a27c87fb7bc0ba3110b2077a99dd0448c35d2a13579fb4755b8a3b8f",
     "docs/schemas/dewp/execution-evidence-statement.schema.json": "e8595449cceb6d621dd603d242eda571cb9776ea273fdbb42c07b9748ea617ba",
     "docs/schemas/dewp/inclusion-proof.schema.json": "ad37c4b24ce290056530bcb3e25404ba6e74bf1e9f44f8b529ea25d53f6285d8",
-    "packages/mcp-schemas/vectors/api-name-hints.json": "f8b9f0392e6963edf61035e58f6cbedb5f15c935303dd18c309ac3636e90e78b",
+    "packages/mcp-schemas/vectors/api-name-hints.json": "f019b2fe03163a904ae978e3530bf660811fe062a34b0bae08ad5cfba9fe4b0d",
     "packages/mcp-schemas/vectors/audit-signature-vectors.json": "21edc41d3643c6f196cbc2c26a595a76e0094ac0d1b0679be9f55fa3babb03ce",
-    "packages/mcp-schemas/vectors/canonical-vectors.json": "a2a6797472aa9afdfd4432573487390701f8ccf69886597536c6e4d56a98f58e",
+    "packages/mcp-schemas/vectors/canonical-vectors.json": "fc19bcd49c3678763c488f1817f7fd3c55a67193c64a12f6ef514a303b99a8c8",
     "packages/mcp-schemas/vectors/ledger-vectors.json": "b7cfd067cf53d1924ccb467f83e08b2485df2aeb831cc16eb9906bf6cc9483c1",
-    "packages/mcp-schemas/vectors/offline-approval-vectors.json": "747c0b8b56dd95e7a4c3106e2b66e3ce31aa65ff1ca78d720f98f856161721de",
+    "packages/mcp-schemas/vectors/offline-approval-vectors.json": "cc77e8e1b1cd143390ad94e5a10ef117be6b4f8785c66c4f8f490e0850d26c8c",
     "packages/mcp-schemas/vectors/rfc3161-vectors.json": "24b48b2a41b5edb64d4bac1a32bfcdfbfdbc314b23450a1de02703fb17558baa",
-    "packages/mcp-schemas/vectors/tenant-binding-vectors.json": "5aada71fb56da6a441c128959f6d318ed156d746770ccecd930a9049f557afc2",
-    "packages/mcp-schemas/vectors/verifier-parity-vectors.json": "a4c286b5fe537c15b3e51e4be44d41157677a5921e779176311443b73259e36d",
+    "packages/mcp-schemas/vectors/tenant-binding-vectors.json": "6f76e45e74a5344cd19795b0b83e1abee98dbf313c41d6a96d50c70d75ca31e5",
+    "packages/mcp-schemas/vectors/verifier-parity-vectors.json": "ab2db8dfb0cb8e6a2fb70cced2500c841cbde3aee8f41415c5be52e9b0b0712e",
     "packages/mcp-schemas/vectors/webauthn-vector.json": "cb8b98c6acd0640b02c596620ede4c81feb1c0ac0862fae63cb3bbac8d674471"
   }
 }

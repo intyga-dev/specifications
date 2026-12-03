@@ -50988,5 +50988,738 @@
         "ok": false
       }
     ]
+  },
+  "enrolledDevice": {
+    "note": "DIV §4.3.2 enrolled approver devices. Own keys. An approval case's expected.enrolledDeviceKeyIds maps through this section's keys (spkiB64) to expected.enrolledDeviceKeys; a literal expected.enrolledDeviceKeys is passed verbatim. Delegation and agentAuthority cases use a DID-mode anchor from expected.approverDids.",
+    "keys": [
+      {
+        "id": "ed-device",
+        "did": "did:intyga:alice",
+        "spkiB64": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE9k93u71dVAxENxvOWFnW1DN0DUPouyDLBvCkeN99EMqxbtU4keBCN/SXv9iDaM5PTQxkF5Wk67tRF4xANTWzhQ==",
+        "coseB64": "pQECAyYgASFYIPZPd7u9XVQMRDcbzlhZ1tQzdA1D6LsgywbwpHjffRDKIlggsW7VOJHgQjf0l7/Yg2jOT00MZBeVpOu7UReMQDU1s4U="
+      },
+      {
+        "id": "ed-browser-key",
+        "did": "did:intyga:alice",
+        "spkiB64": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE9+H+lqZ95y1kYR3Buo76a0vJ7GAbsxSD1D8HRjt2QQ7AhWEuNyssTllrQfvTPoGw2cZ+4rfOnYe2LKqo9fpHhw=="
+      },
+      {
+        "id": "ed-passkey",
+        "did": "did:intyga:alice",
+        "spkiB64": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE04bjP/2+va5QjvY+jKZGlURCvZCWEF4A6QakN+SsQ/BnGo9tmUC/tfLBqhoKVetIEBaZd06NtyCxuH6pi8XkXg==",
+        "coseB64": "pQECAyYgASFYINOG4z/9vr2uUI72PoymRpVEQr2QlhBeAOkGpDfkrEPwIlggZxqPbZlAv7XywaoaClXrSBAWmXdOjbcgsbh+qYvF5F4="
+      },
+      {
+        "id": "ed-other-device",
+        "did": "did:intyga:carol",
+        "spkiB64": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEQ/5sF8/oJOzywB1KEwp6XN3Fcdo5F7gkq5qkqJn+BEBojNgEvoWqhZqIg7LKBM3s23jLPnQ4NnHYp9swD1AtjQ=="
+      },
+      {
+        "id": "ed-bob",
+        "did": "did:intyga:bob",
+        "spkiB64": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEf4Lou7ADvKXtZxp0h/m3/MvWycwypSylXIPjr4zTnQk0Z/EO9sDoEJORywW5pUYVdVp1R3FbFGvBLQVRBal4mg=="
+      }
+    ],
+    "approvals": {
+      "expected": {
+        "approverKeyIds": [
+          "ed-device"
+        ],
+        "target": "prod-payments",
+        "actionType": "payments.wire",
+        "params": {
+          "amount": 4200,
+          "currency": "USD"
+        },
+        "nonce": "ed-approval-nonce"
+      },
+      "options": {
+        "asOf": "2026-09-01T12:01:00.000Z"
+      },
+      "cases": [
+        {
+          "name": "enrolled-device-es256-under-listed-key-accepted",
+          "receipt": {
+            "canonicalPayload": "{\"actionType\":\"payments.wire\",\"display\":\"Wire USD 4,200\",\"evidence\":null,\"expiresAt\":\"2027-09-01T12:00:00.000Z\",\"nonce\":\"ed-approval-nonce\",\"params\":{\"amount\":4200,\"currency\":\"USD\"},\"requester\":{\"attestation\":null,\"did\":\"did:intyga:agent:payments\"},\"requirement\":{\"allowedAaguids\":[],\"requesterCannotApprove\":false,\"requireEnrolledDevice\":true,\"requireHardwareKey\":false,\"requiredApprovals\":1,\"signerClass\":\"human\"},\"target\":\"prod-payments\",\"type\":\"div-intent-verification\",\"v\":1}",
+            "target": "prod-payments",
+            "actionType": "payments.wire",
+            "actionDescription": "Wire USD 4,200",
+            "params": {
+              "amount": 4200,
+              "currency": "USD"
+            },
+            "requester": {
+              "did": "did:intyga:agent:payments",
+              "attestation": null
+            },
+            "signerDid": "did:intyga:alice",
+            "signerPublicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE9k93u71dVAxENxvOWFnW1DN0DUPouyDLBvCkeN99EMqxbtU4keBCN/SXv9iDaM5PTQxkF5Wk67tRF4xANTWzhQ==",
+            "signature": "MEUCIB2Zlr1ItbeF3Eg4f2pRF4ayRjc2CRSSDVVsqv3hz67jAiEA1DzBlYxPsDJKWMecuQ6L2j2fhBCuPGB42g1mPzjC0xc=",
+            "sigAlg": "ES256",
+            "verificationCode": "2765-D203"
+          },
+          "expected": {
+            "approverKeyIds": [
+              "ed-device"
+            ],
+            "enrolledDeviceKeyIds": [
+              "ed-device"
+            ]
+          },
+          "ok": true,
+          "signers": [
+            "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE9k93u71dVAxENxvOWFnW1DN0DUPouyDLBvCkeN99EMqxbtU4keBCN/SXv9iDaM5PTQxkF5Wk67tRF4xANTWzhQ=="
+          ]
+        },
+        {
+          "name": "enrolled-device-did-mode-accepted",
+          "receipt": {
+            "canonicalPayload": "{\"actionType\":\"payments.wire\",\"display\":\"Wire USD 4,200\",\"evidence\":null,\"expiresAt\":\"2027-09-01T12:00:00.000Z\",\"nonce\":\"ed-approval-nonce\",\"params\":{\"amount\":4200,\"currency\":\"USD\"},\"requester\":{\"attestation\":null,\"did\":\"did:intyga:agent:payments\"},\"requirement\":{\"allowedAaguids\":[],\"requesterCannotApprove\":false,\"requireEnrolledDevice\":true,\"requireHardwareKey\":false,\"requiredApprovals\":1,\"signerClass\":\"human\"},\"target\":\"prod-payments\",\"type\":\"div-intent-verification\",\"v\":1}",
+            "target": "prod-payments",
+            "actionType": "payments.wire",
+            "actionDescription": "Wire USD 4,200",
+            "params": {
+              "amount": 4200,
+              "currency": "USD"
+            },
+            "requester": {
+              "did": "did:intyga:agent:payments",
+              "attestation": null
+            },
+            "signerDid": "did:intyga:alice",
+            "signerPublicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE9k93u71dVAxENxvOWFnW1DN0DUPouyDLBvCkeN99EMqxbtU4keBCN/SXv9iDaM5PTQxkF5Wk67tRF4xANTWzhQ==",
+            "signature": "MEUCIB2Zlr1ItbeF3Eg4f2pRF4ayRjc2CRSSDVVsqv3hz67jAiEA1DzBlYxPsDJKWMecuQ6L2j2fhBCuPGB42g1mPzjC0xc=",
+            "sigAlg": "ES256",
+            "verificationCode": "2765-D203"
+          },
+          "expected": {
+            "approverDids": {
+              "did:intyga:alice": [
+                "ed-browser-key",
+                "ed-device"
+              ]
+            },
+            "enrolledDeviceKeyIds": [
+              "ed-device"
+            ]
+          },
+          "ok": true,
+          "signers": [
+            "did:intyga:alice"
+          ]
+        },
+        {
+          "name": "enrolled-device-keys-required",
+          "receipt": {
+            "canonicalPayload": "{\"actionType\":\"payments.wire\",\"display\":\"Wire USD 4,200\",\"evidence\":null,\"expiresAt\":\"2027-09-01T12:00:00.000Z\",\"nonce\":\"ed-approval-nonce\",\"params\":{\"amount\":4200,\"currency\":\"USD\"},\"requester\":{\"attestation\":null,\"did\":\"did:intyga:agent:payments\"},\"requirement\":{\"allowedAaguids\":[],\"requesterCannotApprove\":false,\"requireEnrolledDevice\":true,\"requireHardwareKey\":false,\"requiredApprovals\":1,\"signerClass\":\"human\"},\"target\":\"prod-payments\",\"type\":\"div-intent-verification\",\"v\":1}",
+            "target": "prod-payments",
+            "actionType": "payments.wire",
+            "actionDescription": "Wire USD 4,200",
+            "params": {
+              "amount": 4200,
+              "currency": "USD"
+            },
+            "requester": {
+              "did": "did:intyga:agent:payments",
+              "attestation": null
+            },
+            "signerDid": "did:intyga:alice",
+            "signerPublicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE9k93u71dVAxENxvOWFnW1DN0DUPouyDLBvCkeN99EMqxbtU4keBCN/SXv9iDaM5PTQxkF5Wk67tRF4xANTWzhQ==",
+            "signature": "MEUCIB2Zlr1ItbeF3Eg4f2pRF4ayRjc2CRSSDVVsqv3hz67jAiEA1DzBlYxPsDJKWMecuQ6L2j2fhBCuPGB42g1mPzjC0xc=",
+            "sigAlg": "ES256",
+            "verificationCode": "2765-D203"
+          },
+          "expected": {
+            "approverKeyIds": [
+              "ed-device"
+            ]
+          },
+          "ok": false,
+          "reason": "the signed policy requires an enrolled approver device; supply expected.enrolledDeviceKeys from your own enrollment records (DIV §4.3.2)"
+        },
+        {
+          "name": "enrolled-device-empty-key-list-refused",
+          "receipt": {
+            "canonicalPayload": "{\"actionType\":\"payments.wire\",\"display\":\"Wire USD 4,200\",\"evidence\":null,\"expiresAt\":\"2027-09-01T12:00:00.000Z\",\"nonce\":\"ed-approval-nonce\",\"params\":{\"amount\":4200,\"currency\":\"USD\"},\"requester\":{\"attestation\":null,\"did\":\"did:intyga:agent:payments\"},\"requirement\":{\"allowedAaguids\":[],\"requesterCannotApprove\":false,\"requireEnrolledDevice\":true,\"requireHardwareKey\":false,\"requiredApprovals\":1,\"signerClass\":\"human\"},\"target\":\"prod-payments\",\"type\":\"div-intent-verification\",\"v\":1}",
+            "target": "prod-payments",
+            "actionType": "payments.wire",
+            "actionDescription": "Wire USD 4,200",
+            "params": {
+              "amount": 4200,
+              "currency": "USD"
+            },
+            "requester": {
+              "did": "did:intyga:agent:payments",
+              "attestation": null
+            },
+            "signerDid": "did:intyga:alice",
+            "signerPublicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE9k93u71dVAxENxvOWFnW1DN0DUPouyDLBvCkeN99EMqxbtU4keBCN/SXv9iDaM5PTQxkF5Wk67tRF4xANTWzhQ==",
+            "signature": "MEUCIB2Zlr1ItbeF3Eg4f2pRF4ayRjc2CRSSDVVsqv3hz67jAiEA1DzBlYxPsDJKWMecuQ6L2j2fhBCuPGB42g1mPzjC0xc=",
+            "sigAlg": "ES256",
+            "verificationCode": "2765-D203"
+          },
+          "expected": {
+            "approverKeyIds": [
+              "ed-device"
+            ],
+            "enrolledDeviceKeys": []
+          },
+          "ok": false,
+          "reason": "the signed policy requires an enrolled approver device; supply expected.enrolledDeviceKeys from your own enrollment records (DIV §4.3.2)"
+        },
+        {
+          "name": "enrolled-device-malformed-key-list-refused",
+          "receipt": {
+            "canonicalPayload": "{\"actionType\":\"payments.wire\",\"display\":\"Wire USD 4,200\",\"evidence\":null,\"expiresAt\":\"2027-09-01T12:00:00.000Z\",\"nonce\":\"ed-approval-nonce\",\"params\":{\"amount\":4200,\"currency\":\"USD\"},\"requester\":{\"attestation\":null,\"did\":\"did:intyga:agent:payments\"},\"requirement\":{\"allowedAaguids\":[],\"requesterCannotApprove\":false,\"requireEnrolledDevice\":true,\"requireHardwareKey\":false,\"requiredApprovals\":1,\"signerClass\":\"human\"},\"target\":\"prod-payments\",\"type\":\"div-intent-verification\",\"v\":1}",
+            "target": "prod-payments",
+            "actionType": "payments.wire",
+            "actionDescription": "Wire USD 4,200",
+            "params": {
+              "amount": 4200,
+              "currency": "USD"
+            },
+            "requester": {
+              "did": "did:intyga:agent:payments",
+              "attestation": null
+            },
+            "signerDid": "did:intyga:alice",
+            "signerPublicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE9k93u71dVAxENxvOWFnW1DN0DUPouyDLBvCkeN99EMqxbtU4keBCN/SXv9iDaM5PTQxkF5Wk67tRF4xANTWzhQ==",
+            "signature": "MEUCIB2Zlr1ItbeF3Eg4f2pRF4ayRjc2CRSSDVVsqv3hz67jAiEA1DzBlYxPsDJKWMecuQ6L2j2fhBCuPGB42g1mPzjC0xc=",
+            "sigAlg": "ES256",
+            "verificationCode": "2765-D203"
+          },
+          "expected": {
+            "approverKeyIds": [
+              "ed-device"
+            ],
+            "enrolledDeviceKeys": [
+              ""
+            ]
+          },
+          "ok": false,
+          "reason": "expected.enrolledDeviceKeys must be an array of base64 public keys"
+        },
+        {
+          "name": "enrolled-device-trusted-but-unlisted-key-not-counted",
+          "receipt": {
+            "canonicalPayload": "{\"actionType\":\"payments.wire\",\"display\":\"Wire USD 4,200\",\"evidence\":null,\"expiresAt\":\"2027-09-01T12:00:00.000Z\",\"nonce\":\"ed-approval-nonce\",\"params\":{\"amount\":4200,\"currency\":\"USD\"},\"requester\":{\"attestation\":null,\"did\":\"did:intyga:agent:payments\"},\"requirement\":{\"allowedAaguids\":[],\"requesterCannotApprove\":false,\"requireEnrolledDevice\":true,\"requireHardwareKey\":false,\"requiredApprovals\":1,\"signerClass\":\"human\"},\"target\":\"prod-payments\",\"type\":\"div-intent-verification\",\"v\":1}",
+            "target": "prod-payments",
+            "actionType": "payments.wire",
+            "actionDescription": "Wire USD 4,200",
+            "params": {
+              "amount": 4200,
+              "currency": "USD"
+            },
+            "requester": {
+              "did": "did:intyga:agent:payments",
+              "attestation": null
+            },
+            "signerDid": "did:intyga:alice",
+            "signerPublicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE9+H+lqZ95y1kYR3Buo76a0vJ7GAbsxSD1D8HRjt2QQ7AhWEuNyssTllrQfvTPoGw2cZ+4rfOnYe2LKqo9fpHhw==",
+            "signature": "MEUCIB7IPTJr/joDpjSbOl0Hur7BEHoi83W+wn9ndoRRVldHAiEAs3fYnRz7cC+Jr5ZIFAu+eBKiuzYgi7s+0LcQetE3YKU=",
+            "sigAlg": "ES256",
+            "verificationCode": "2765-D203"
+          },
+          "expected": {
+            "approverDids": {
+              "did:intyga:alice": [
+                "ed-browser-key",
+                "ed-device"
+              ]
+            },
+            "enrolledDeviceKeyIds": [
+              "ed-device"
+            ]
+          },
+          "ok": false,
+          "reasonIncludes": "did not sign with an enrolled approver device key"
+        },
+        {
+          "name": "enrolled-device-listed-but-untrusted-key-refused",
+          "receipt": {
+            "canonicalPayload": "{\"actionType\":\"payments.wire\",\"display\":\"Wire USD 4,200\",\"evidence\":null,\"expiresAt\":\"2027-09-01T12:00:00.000Z\",\"nonce\":\"ed-approval-nonce\",\"params\":{\"amount\":4200,\"currency\":\"USD\"},\"requester\":{\"attestation\":null,\"did\":\"did:intyga:agent:payments\"},\"requirement\":{\"allowedAaguids\":[],\"requesterCannotApprove\":false,\"requireEnrolledDevice\":true,\"requireHardwareKey\":false,\"requiredApprovals\":1,\"signerClass\":\"human\"},\"target\":\"prod-payments\",\"type\":\"div-intent-verification\",\"v\":1}",
+            "target": "prod-payments",
+            "actionType": "payments.wire",
+            "actionDescription": "Wire USD 4,200",
+            "params": {
+              "amount": 4200,
+              "currency": "USD"
+            },
+            "requester": {
+              "did": "did:intyga:agent:payments",
+              "attestation": null
+            },
+            "signerDid": "did:intyga:carol",
+            "signerPublicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEQ/5sF8/oJOzywB1KEwp6XN3Fcdo5F7gkq5qkqJn+BEBojNgEvoWqhZqIg7LKBM3s23jLPnQ4NnHYp9swD1AtjQ==",
+            "signature": "MEUCIQC/2yhaql+wVwOxVREpLffxqFY0rhvuiuye468S3qRhMgIgem8fNL8s8Y2GbbNS1xsR9HFqHrACvLymqhIgI2MhI40=",
+            "sigAlg": "ES256",
+            "verificationCode": "2765-D203"
+          },
+          "expected": {
+            "approverKeyIds": [
+              "ed-device"
+            ],
+            "enrolledDeviceKeyIds": [
+              "ed-device",
+              "ed-other-device"
+            ]
+          },
+          "ok": false,
+          "reasonIncludes": "quorum not met"
+        },
+        {
+          "name": "enrolled-device-webauthn-witness-never-counts",
+          "receipt": {
+            "canonicalPayload": "{\"actionType\":\"payments.wire\",\"display\":\"Wire USD 4,200\",\"evidence\":null,\"expiresAt\":\"2027-09-01T12:00:00.000Z\",\"nonce\":\"ed-approval-nonce\",\"params\":{\"amount\":4200,\"currency\":\"USD\"},\"requester\":{\"attestation\":null,\"did\":\"did:intyga:agent:payments\"},\"requirement\":{\"allowedAaguids\":[],\"requesterCannotApprove\":false,\"requireEnrolledDevice\":true,\"requireHardwareKey\":false,\"requiredApprovals\":1,\"signerClass\":\"human\"},\"target\":\"prod-payments\",\"type\":\"div-intent-verification\",\"v\":1}",
+            "target": "prod-payments",
+            "actionType": "payments.wire",
+            "actionDescription": "Wire USD 4,200",
+            "params": {
+              "amount": 4200,
+              "currency": "USD"
+            },
+            "requester": {
+              "did": "did:intyga:agent:payments",
+              "attestation": null
+            },
+            "signerDid": "did:intyga:alice",
+            "signerPublicKey": "pQECAyYgASFYINOG4z/9vr2uUI72PoymRpVEQr2QlhBeAOkGpDfkrEPwIlggZxqPbZlAv7XywaoaClXrSBAWmXdOjbcgsbh+qYvF5F4=",
+            "signature": "MEQCIE3rsD7xbcmnWUCmGvIZLxS2COXf21Tddixh_4gSso0pAiATuqsYlFxbrRi08BDaiyR8Vx6Wi8XL8L0gYzI8H-hKLQ",
+            "sigAlg": "WEBAUTHN",
+            "authenticatorData": "KAWYKbEFHwTvAxGQZ8DOCeBSd2EokPjgh08djs4a4DQFAAAAAQ",
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiZXlKaFkzUnBiMjVVZVhCbElqb2ljR0Y1YldWdWRITXVkMmx5WlNJc0ltUnBjM0JzWVhraU9pSlhhWEpsSUZWVFJDQTBMREl3TUNJc0ltVjJhV1JsYm1ObElqcHVkV3hzTENKbGVIQnBjbVZ6UVhRaU9pSXlNREkzTFRBNUxUQXhWREV5T2pBd09qQXdMakF3TUZvaUxDSnViMjVqWlNJNkltVmtMV0Z3Y0hKdmRtRnNMVzV2Ym1ObElpd2ljR0Z5WVcxeklqcDdJbUZ0YjNWdWRDSTZOREl3TUN3aVkzVnljbVZ1WTNraU9pSlZVMFFpZlN3aWNtVnhkV1Z6ZEdWeUlqcDdJbUYwZEdWemRHRjBhVzl1SWpwdWRXeHNMQ0prYVdRaU9pSmthV1E2YVc1MGVXZGhPbUZuWlc1ME9uQmhlVzFsYm5SekluMHNJbkpsY1hWcGNtVnRaVzUwSWpwN0ltRnNiRzkzWldSQllXZDFhV1J6SWpwYlhTd2ljbVZ4ZFdWemRHVnlRMkZ1Ym05MFFYQndjbTkyWlNJNlptRnNjMlVzSW5KbGNYVnBjbVZGYm5KdmJHeGxaRVJsZG1salpTSTZkSEoxWlN3aWNtVnhkV2x5WlVoaGNtUjNZWEpsUzJWNUlqcG1ZV3h6WlN3aWNtVnhkV2x5WldSQmNIQnliM1poYkhNaU9qRXNJbk5wWjI1bGNrTnNZWE56SWpvaWFIVnRZVzRpZlN3aWRHRnlaMlYwSWpvaWNISnZaQzF3WVhsdFpXNTBjeUlzSW5SNWNHVWlPaUprYVhZdGFXNTBaVzUwTFhabGNtbG1hV05oZEdsdmJpSXNJbllpT2pGOSIsIm9yaWdpbiI6Imh0dHBzOi8vYXBwLmV4YW1wbGUuY29tIiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ",
+            "verificationCode": "2765-D203"
+          },
+          "approverKeyEncoding": "cose",
+          "expected": {
+            "approverKeyIds": [
+              "ed-passkey"
+            ],
+            "enrolledDeviceKeyIds": [
+              "ed-passkey"
+            ]
+          },
+          "options": {
+            "asOf": "2026-09-01T12:01:00.000Z",
+            "expectedOrigin": "https://app.example.com",
+            "expectedRpId": "app.example.com"
+          },
+          "ok": false,
+          "reasonIncludes": "did not sign with an enrolled approver device key"
+        },
+        {
+          "name": "enrolled-device-false-value-refused",
+          "receipt": {
+            "canonicalPayload": "{\"actionType\":\"payments.wire\",\"display\":\"Wire USD 4,200\",\"evidence\":null,\"expiresAt\":\"2027-09-01T12:00:00.000Z\",\"nonce\":\"ed-approval-nonce\",\"params\":{\"amount\":4200,\"currency\":\"USD\"},\"requester\":{\"attestation\":null,\"did\":\"did:intyga:agent:payments\"},\"requirement\":{\"allowedAaguids\":[],\"requesterCannotApprove\":false,\"requireEnrolledDevice\":false,\"requireHardwareKey\":false,\"requiredApprovals\":1,\"signerClass\":\"human\"},\"target\":\"prod-payments\",\"type\":\"div-intent-verification\",\"v\":1}",
+            "target": "prod-payments",
+            "actionType": "payments.wire",
+            "actionDescription": "Wire USD 4,200",
+            "params": {
+              "amount": 4200,
+              "currency": "USD"
+            },
+            "requester": {
+              "did": "did:intyga:agent:payments",
+              "attestation": null
+            },
+            "signerDid": "did:intyga:alice",
+            "signerPublicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE9k93u71dVAxENxvOWFnW1DN0DUPouyDLBvCkeN99EMqxbtU4keBCN/SXv9iDaM5PTQxkF5Wk67tRF4xANTWzhQ==",
+            "signature": "MEQCIApUFOC3hpFb3wREHO3mTEwhQRLz5IPGhIcgR1A/+P1EAiAxG6SD8B0baS/PD9HxSyBwFTXfm3b2In017yJAFqPcGQ==",
+            "sigAlg": "ES256",
+            "verificationCode": "9ED8-0487"
+          },
+          "expected": {
+            "approverKeyIds": [
+              "ed-device"
+            ],
+            "enrolledDeviceKeyIds": [
+              "ed-device"
+            ]
+          },
+          "ok": false,
+          "reason": "requirement.requireEnrolledDevice must be omitted or true (DIV §4.3.2)"
+        },
+        {
+          "name": "enrolled-device-null-value-refused",
+          "receipt": {
+            "canonicalPayload": "{\"actionType\":\"payments.wire\",\"display\":\"Wire USD 4,200\",\"evidence\":null,\"expiresAt\":\"2027-09-01T12:00:00.000Z\",\"nonce\":\"ed-approval-nonce\",\"params\":{\"amount\":4200,\"currency\":\"USD\"},\"requester\":{\"attestation\":null,\"did\":\"did:intyga:agent:payments\"},\"requirement\":{\"allowedAaguids\":[],\"requesterCannotApprove\":false,\"requireEnrolledDevice\":null,\"requireHardwareKey\":false,\"requiredApprovals\":1,\"signerClass\":\"human\"},\"target\":\"prod-payments\",\"type\":\"div-intent-verification\",\"v\":1}",
+            "target": "prod-payments",
+            "actionType": "payments.wire",
+            "actionDescription": "Wire USD 4,200",
+            "params": {
+              "amount": 4200,
+              "currency": "USD"
+            },
+            "requester": {
+              "did": "did:intyga:agent:payments",
+              "attestation": null
+            },
+            "signerDid": "did:intyga:alice",
+            "signerPublicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE9k93u71dVAxENxvOWFnW1DN0DUPouyDLBvCkeN99EMqxbtU4keBCN/SXv9iDaM5PTQxkF5Wk67tRF4xANTWzhQ==",
+            "signature": "MEYCIQDl6pKdq2iAM79CfNpsOW3bgYq5TRStF3gvq84vNNmVjAIhAMX1rpPro6hE4Zy8CVuxj1lcZ550vROQXLDRP+mp9HYR",
+            "sigAlg": "ES256",
+            "verificationCode": "208B-8EFF"
+          },
+          "expected": {
+            "approverKeyIds": [
+              "ed-device"
+            ],
+            "enrolledDeviceKeyIds": [
+              "ed-device"
+            ]
+          },
+          "ok": false,
+          "reason": "requirement.requireEnrolledDevice must be omitted or true (DIV §4.3.2)"
+        },
+        {
+          "name": "enrolled-device-with-hardware-key-refused",
+          "receipt": {
+            "canonicalPayload": "{\"actionType\":\"payments.wire\",\"display\":\"Wire USD 4,200\",\"evidence\":null,\"expiresAt\":\"2027-09-01T12:00:00.000Z\",\"nonce\":\"ed-approval-nonce\",\"params\":{\"amount\":4200,\"currency\":\"USD\"},\"requester\":{\"attestation\":null,\"did\":\"did:intyga:agent:payments\"},\"requirement\":{\"allowedAaguids\":[],\"requesterCannotApprove\":false,\"requireEnrolledDevice\":true,\"requireHardwareKey\":true,\"requiredApprovals\":1,\"signerClass\":\"human\"},\"target\":\"prod-payments\",\"type\":\"div-intent-verification\",\"v\":1}",
+            "target": "prod-payments",
+            "actionType": "payments.wire",
+            "actionDescription": "Wire USD 4,200",
+            "params": {
+              "amount": 4200,
+              "currency": "USD"
+            },
+            "requester": {
+              "did": "did:intyga:agent:payments",
+              "attestation": null
+            },
+            "signerDid": "did:intyga:alice",
+            "signerPublicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE9k93u71dVAxENxvOWFnW1DN0DUPouyDLBvCkeN99EMqxbtU4keBCN/SXv9iDaM5PTQxkF5Wk67tRF4xANTWzhQ==",
+            "signature": "MEQCICwe1I1DXt8/BwZ7K7/KJfUADyow4qiO8xQQv1U+wFYbAiBmr/UTwGx2uVAxcdtvKvu7B1zI5Qdk8jC5vCdohypSJw==",
+            "sigAlg": "ES256",
+            "verificationCode": "4845-613E"
+          },
+          "expected": {
+            "approverKeyIds": [
+              "ed-device"
+            ],
+            "enrolledDeviceKeyIds": [
+              "ed-device"
+            ]
+          },
+          "ok": false,
+          "reason": "requireEnrolledDevice cannot be combined with requireHardwareKey or allowedAaguids (DIV §4.3.2)"
+        },
+        {
+          "name": "enrolled-device-with-aaguid-allowlist-refused",
+          "receipt": {
+            "canonicalPayload": "{\"actionType\":\"payments.wire\",\"display\":\"Wire USD 4,200\",\"evidence\":null,\"expiresAt\":\"2027-09-01T12:00:00.000Z\",\"nonce\":\"ed-approval-nonce\",\"params\":{\"amount\":4200,\"currency\":\"USD\"},\"requester\":{\"attestation\":null,\"did\":\"did:intyga:agent:payments\"},\"requirement\":{\"allowedAaguids\":[\"00112233-4455-6677-8899-aabbccddeeff\"],\"requesterCannotApprove\":false,\"requireEnrolledDevice\":true,\"requireHardwareKey\":false,\"requiredApprovals\":1,\"signerClass\":\"human\"},\"target\":\"prod-payments\",\"type\":\"div-intent-verification\",\"v\":1}",
+            "target": "prod-payments",
+            "actionType": "payments.wire",
+            "actionDescription": "Wire USD 4,200",
+            "params": {
+              "amount": 4200,
+              "currency": "USD"
+            },
+            "requester": {
+              "did": "did:intyga:agent:payments",
+              "attestation": null
+            },
+            "signerDid": "did:intyga:alice",
+            "signerPublicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE9k93u71dVAxENxvOWFnW1DN0DUPouyDLBvCkeN99EMqxbtU4keBCN/SXv9iDaM5PTQxkF5Wk67tRF4xANTWzhQ==",
+            "signature": "MEUCIQD3kVn5h8i5vGAMh6Xfs2PtxDnGXuLbL78WsfEWV+DSGwIgP/dhkRHmRe/Sjc6c4w2CyUp8VfJhHphTwQPGczfGKPM=",
+            "sigAlg": "ES256",
+            "verificationCode": "51EF-7373"
+          },
+          "expected": {
+            "approverKeyIds": [
+              "ed-device"
+            ],
+            "enrolledDeviceKeyIds": [
+              "ed-device"
+            ]
+          },
+          "ok": false,
+          "reason": "requireEnrolledDevice cannot be combined with requireHardwareKey or allowedAaguids (DIV §4.3.2)"
+        },
+        {
+          "name": "enrolled-device-offline-intent-refused",
+          "receipt": {
+            "canonicalPayload": "{\"actionType\":\"payments.wire\",\"challengedAt\":\"2026-09-01T12:00:00.000Z\",\"display\":\"Wire USD 4,200\",\"evidence\":null,\"expiresAt\":\"2026-09-01T12:30:00.000Z\",\"nonce\":\"ed-approval-nonce\",\"params\":{\"amount\":4200,\"currency\":\"USD\"},\"requester\":{\"attestation\":null,\"did\":\"did:intyga:agent:payments\"},\"requirement\":{\"allowedAaguids\":[],\"requesterCannotApprove\":false,\"requireEnrolledDevice\":true,\"requireHardwareKey\":false,\"requiredApprovals\":1,\"signerClass\":\"human\"},\"target\":\"prod-payments\",\"type\":\"div-offline-intent\",\"v\":1}",
+            "target": "prod-payments",
+            "actionType": "payments.wire",
+            "actionDescription": "Wire USD 4,200",
+            "params": {
+              "amount": 4200,
+              "currency": "USD"
+            },
+            "requester": {
+              "did": "did:intyga:agent:payments",
+              "attestation": null
+            },
+            "signerDid": "did:intyga:alice",
+            "signerPublicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE9k93u71dVAxENxvOWFnW1DN0DUPouyDLBvCkeN99EMqxbtU4keBCN/SXv9iDaM5PTQxkF5Wk67tRF4xANTWzhQ==",
+            "signature": "MEUCIDinSrLn6G+xl21MRTVCzj6d92GV13KNUUNV3LG05ToWAiEA+TlEp935NJw70cGNVqhFRtbZMnh/c0jb+EJmpDe2vwI=",
+            "sigAlg": "ES256",
+            "verificationCode": "6B16-1D1A"
+          },
+          "expected": {
+            "approverKeyIds": [
+              "ed-device"
+            ],
+            "enrolledDeviceKeyIds": [
+              "ed-device"
+            ]
+          },
+          "options": {
+            "asOf": "2026-09-01T12:01:00.000Z",
+            "allowOffline": true
+          },
+          "ok": false,
+          "reason": "requireEnrolledDevice is defined only for ordinary approval intents (DIV §4.3.2)"
+        },
+        {
+          "name": "enrolled-device-floor-downgrade-refused",
+          "receipt": {
+            "canonicalPayload": "{\"actionType\":\"payments.wire\",\"display\":\"Wire USD 4,200\",\"evidence\":null,\"expiresAt\":\"2027-09-01T12:00:00.000Z\",\"nonce\":\"ed-approval-nonce\",\"params\":{\"amount\":4200,\"currency\":\"USD\"},\"requester\":{\"attestation\":null,\"did\":\"did:intyga:agent:payments\"},\"requirement\":{\"allowedAaguids\":[],\"requesterCannotApprove\":false,\"requireHardwareKey\":false,\"requiredApprovals\":1,\"signerClass\":\"human\"},\"target\":\"prod-payments\",\"type\":\"div-intent-verification\",\"v\":1}",
+            "target": "prod-payments",
+            "actionType": "payments.wire",
+            "actionDescription": "Wire USD 4,200",
+            "params": {
+              "amount": 4200,
+              "currency": "USD"
+            },
+            "requester": {
+              "did": "did:intyga:agent:payments",
+              "attestation": null
+            },
+            "signerDid": "did:intyga:alice",
+            "signerPublicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE9k93u71dVAxENxvOWFnW1DN0DUPouyDLBvCkeN99EMqxbtU4keBCN/SXv9iDaM5PTQxkF5Wk67tRF4xANTWzhQ==",
+            "signature": "MEUCIHwlh0mBGenNwsXsf5TNEZgk2Zr3+oZJlXf5jZC7e08mAiEAqUma0CDH2CiQ6N5Pqg+izViCsNq6toCr/xYe1NBkQrk=",
+            "sigAlg": "ES256",
+            "verificationCode": "CA0A-2163"
+          },
+          "expected": {
+            "approverKeyIds": [
+              "ed-device"
+            ],
+            "enrolledDeviceKeyIds": [
+              "ed-device"
+            ],
+            "requirement": {
+              "requiredApprovals": 1,
+              "requireEnrolledDevice": true
+            }
+          },
+          "ok": false,
+          "reason": "signed requirement is weaker than the relying party's policy: it does not require an enrolled approver device (DIV §5 step 3d)"
+        },
+        {
+          "name": "enrolled-device-floor-equal-accepted",
+          "receipt": {
+            "canonicalPayload": "{\"actionType\":\"payments.wire\",\"display\":\"Wire USD 4,200\",\"evidence\":null,\"expiresAt\":\"2027-09-01T12:00:00.000Z\",\"nonce\":\"ed-approval-nonce\",\"params\":{\"amount\":4200,\"currency\":\"USD\"},\"requester\":{\"attestation\":null,\"did\":\"did:intyga:agent:payments\"},\"requirement\":{\"allowedAaguids\":[],\"requesterCannotApprove\":false,\"requireEnrolledDevice\":true,\"requireHardwareKey\":false,\"requiredApprovals\":1,\"signerClass\":\"human\"},\"target\":\"prod-payments\",\"type\":\"div-intent-verification\",\"v\":1}",
+            "target": "prod-payments",
+            "actionType": "payments.wire",
+            "actionDescription": "Wire USD 4,200",
+            "params": {
+              "amount": 4200,
+              "currency": "USD"
+            },
+            "requester": {
+              "did": "did:intyga:agent:payments",
+              "attestation": null
+            },
+            "signerDid": "did:intyga:alice",
+            "signerPublicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE9k93u71dVAxENxvOWFnW1DN0DUPouyDLBvCkeN99EMqxbtU4keBCN/SXv9iDaM5PTQxkF5Wk67tRF4xANTWzhQ==",
+            "signature": "MEUCIB2Zlr1ItbeF3Eg4f2pRF4ayRjc2CRSSDVVsqv3hz67jAiEA1DzBlYxPsDJKWMecuQ6L2j2fhBCuPGB42g1mPzjC0xc=",
+            "sigAlg": "ES256",
+            "verificationCode": "2765-D203"
+          },
+          "expected": {
+            "approverKeyIds": [
+              "ed-device"
+            ],
+            "enrolledDeviceKeyIds": [
+              "ed-device"
+            ],
+            "requirement": {
+              "requiredApprovals": 1,
+              "requireEnrolledDevice": true
+            }
+          },
+          "ok": true,
+          "signers": [
+            "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE9k93u71dVAxENxvOWFnW1DN0DUPouyDLBvCkeN99EMqxbtU4keBCN/SXv9iDaM5PTQxkF5Wk67tRF4xANTWzhQ=="
+          ]
+        },
+        {
+          "name": "enrolled-device-floor-malformed-refused",
+          "receipt": {
+            "canonicalPayload": "{\"actionType\":\"payments.wire\",\"display\":\"Wire USD 4,200\",\"evidence\":null,\"expiresAt\":\"2027-09-01T12:00:00.000Z\",\"nonce\":\"ed-approval-nonce\",\"params\":{\"amount\":4200,\"currency\":\"USD\"},\"requester\":{\"attestation\":null,\"did\":\"did:intyga:agent:payments\"},\"requirement\":{\"allowedAaguids\":[],\"requesterCannotApprove\":false,\"requireEnrolledDevice\":true,\"requireHardwareKey\":false,\"requiredApprovals\":1,\"signerClass\":\"human\"},\"target\":\"prod-payments\",\"type\":\"div-intent-verification\",\"v\":1}",
+            "target": "prod-payments",
+            "actionType": "payments.wire",
+            "actionDescription": "Wire USD 4,200",
+            "params": {
+              "amount": 4200,
+              "currency": "USD"
+            },
+            "requester": {
+              "did": "did:intyga:agent:payments",
+              "attestation": null
+            },
+            "signerDid": "did:intyga:alice",
+            "signerPublicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE9k93u71dVAxENxvOWFnW1DN0DUPouyDLBvCkeN99EMqxbtU4keBCN/SXv9iDaM5PTQxkF5Wk67tRF4xANTWzhQ==",
+            "signature": "MEUCIB2Zlr1ItbeF3Eg4f2pRF4ayRjc2CRSSDVVsqv3hz67jAiEA1DzBlYxPsDJKWMecuQ6L2j2fhBCuPGB42g1mPzjC0xc=",
+            "sigAlg": "ES256",
+            "verificationCode": "2765-D203"
+          },
+          "expected": {
+            "approverKeyIds": [
+              "ed-device"
+            ],
+            "enrolledDeviceKeyIds": [
+              "ed-device"
+            ],
+            "requirement": {
+              "requiredApprovals": 1,
+              "requireEnrolledDevice": "yes"
+            }
+          },
+          "ok": false,
+          "reasonIncludes": "expected.requirement is malformed"
+        },
+        {
+          "name": "enrolled-device-list-ignored-without-signed-field",
+          "receipt": {
+            "canonicalPayload": "{\"actionType\":\"payments.wire\",\"display\":\"Wire USD 4,200\",\"evidence\":null,\"expiresAt\":\"2027-09-01T12:00:00.000Z\",\"nonce\":\"ed-approval-nonce\",\"params\":{\"amount\":4200,\"currency\":\"USD\"},\"requester\":{\"attestation\":null,\"did\":\"did:intyga:agent:payments\"},\"requirement\":{\"allowedAaguids\":[],\"requesterCannotApprove\":false,\"requireHardwareKey\":false,\"requiredApprovals\":1,\"signerClass\":\"human\"},\"target\":\"prod-payments\",\"type\":\"div-intent-verification\",\"v\":1}",
+            "target": "prod-payments",
+            "actionType": "payments.wire",
+            "actionDescription": "Wire USD 4,200",
+            "params": {
+              "amount": 4200,
+              "currency": "USD"
+            },
+            "requester": {
+              "did": "did:intyga:agent:payments",
+              "attestation": null
+            },
+            "signerDid": "did:intyga:alice",
+            "signerPublicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE9k93u71dVAxENxvOWFnW1DN0DUPouyDLBvCkeN99EMqxbtU4keBCN/SXv9iDaM5PTQxkF5Wk67tRF4xANTWzhQ==",
+            "signature": "MEUCIHwlh0mBGenNwsXsf5TNEZgk2Zr3+oZJlXf5jZC7e08mAiEAqUma0CDH2CiQ6N5Pqg+izViCsNq6toCr/xYe1NBkQrk=",
+            "sigAlg": "ES256",
+            "verificationCode": "CA0A-2163"
+          },
+          "expected": {
+            "approverKeyIds": [
+              "ed-device"
+            ],
+            "enrolledDeviceKeyIds": [
+              "ed-other-device"
+            ]
+          },
+          "ok": true,
+          "signers": [
+            "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE9k93u71dVAxENxvOWFnW1DN0DUPouyDLBvCkeN99EMqxbtU4keBCN/SXv9iDaM5PTQxkF5Wk67tRF4xANTWzhQ=="
+          ]
+        }
+      ]
+    },
+    "delegation": {
+      "expected": {
+        "approverDids": {
+          "did:intyga:alice": [
+            "ed-device"
+          ],
+          "did:intyga:bob": [
+            "ed-bob"
+          ]
+        },
+        "tenantId": "11111111-1111-4111-8111-111111111111",
+        "target": "prod-payments",
+        "actionType": "payments.wire",
+        "params": {
+          "amount": 4200,
+          "currency": "USD"
+        }
+      },
+      "options": {
+        "asOf": "2026-09-01T12:01:00.000Z"
+      },
+      "cases": [
+        {
+          "name": "enrolled-device-field-in-delegation-refused",
+          "receipt": {
+            "canonicalPayload": "{\"actionType\":\"payments.wire\",\"delegatedQuorum\":1,\"delegatedTo\":[\"did:intyga:alice\",\"did:intyga:bob\"],\"display\":\"Wire USD 4,200\",\"expiresAt\":\"2026-09-02T12:00:00.000Z\",\"nonce\":\"ed-delegation-nonce\",\"params\":{\"amount\":4200,\"currency\":\"USD\"},\"requester\":{\"attestation\":null,\"did\":\"did:intyga:agent:payments\"},\"requirement\":{\"allowedAaguids\":[],\"requesterCannotApprove\":false,\"requireEnrolledDevice\":true,\"requireHardwareKey\":false,\"requiredApprovals\":2,\"signerClass\":\"human\"},\"sealedAt\":\"2026-09-01T12:00:00.000Z\",\"target\":\"prod-payments\",\"tenantId\":\"11111111-1111-4111-8111-111111111111\",\"type\":\"div-delegation\",\"v\":2}",
+            "actionDescription": "Wire USD 4,200",
+            "params": {
+              "amount": 4200,
+              "currency": "USD"
+            },
+            "requester": {
+              "did": "did:intyga:agent:payments",
+              "attestation": null
+            },
+            "signatures": [
+              {
+                "signerDid": "did:intyga:alice",
+                "signerPublicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE9k93u71dVAxENxvOWFnW1DN0DUPouyDLBvCkeN99EMqxbtU4keBCN/SXv9iDaM5PTQxkF5Wk67tRF4xANTWzhQ==",
+                "signature": "MEUCIH2yJ1lFbr3c/k7GvQZYM6sLLMxkH8z7AIITXFEMxGemAiEA/qvseuUSE+XzK/rQsCOtz8XrzuN0Dj8Lu5JViit0Mi8=",
+                "sigAlg": "ES256"
+              },
+              {
+                "signerDid": "did:intyga:bob",
+                "signerPublicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEf4Lou7ADvKXtZxp0h/m3/MvWycwypSylXIPjr4zTnQk0Z/EO9sDoEJORywW5pUYVdVp1R3FbFGvBLQVRBal4mg==",
+                "signature": "MEQCIEa1mB9tGvwaQB/jjpyVds4fK4CaY5f7nzEZigm0jtd7AiAYcaCB+fYoIT4BVGeFf3jRqKtTx2BZaxmuvezM/EDiSQ==",
+                "sigAlg": "ES256"
+              }
+            ],
+            "verificationCode": "003B-F08B"
+          },
+          "ok": false,
+          "reason": "requireEnrolledDevice is defined only for ordinary approval intents (DIV §4.3.2)"
+        }
+      ]
+    },
+    "agentAuthority": {
+      "expected": {
+        "approverDids": {
+          "did:intyga:alice": [
+            "ed-device"
+          ],
+          "did:intyga:bob": [
+            "ed-bob"
+          ]
+        },
+        "target": "prod-payments",
+        "agentDid": "did:intyga:agent:payments"
+      },
+      "options": {
+        "asOf": "2026-09-01T12:01:00.000Z"
+      },
+      "cases": [
+        {
+          "name": "enrolled-device-field-in-agent-authority-refused",
+          "receipt": {
+            "canonicalPayload": "{\"actionPatterns\":[\"payments.\"],\"agent\":{\"did\":\"did:intyga:agent:payments\"},\"display\":\"Payments scope\",\"expiresAt\":\"2027-09-01T12:00:00.000Z\",\"nonce\":\"ed-authority-nonce\",\"parentReceiptHash\":null,\"requester\":{\"attestation\":null,\"did\":\"did:intyga:admin\"},\"requirement\":{\"allowedAaguids\":[],\"requesterCannotApprove\":false,\"requireEnrolledDevice\":true,\"requireHardwareKey\":false,\"requiredApprovals\":2,\"signerClass\":\"human\"},\"sealedAt\":\"2026-09-01T12:00:00.000Z\",\"target\":\"prod-payments\",\"type\":\"div-agent-authority\",\"v\":1}",
+            "actionDescription": "Payments scope",
+            "params": {},
+            "requester": {
+              "did": "did:intyga:admin",
+              "attestation": null
+            },
+            "signatures": [
+              {
+                "signerDid": "did:intyga:alice",
+                "signerPublicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE9k93u71dVAxENxvOWFnW1DN0DUPouyDLBvCkeN99EMqxbtU4keBCN/SXv9iDaM5PTQxkF5Wk67tRF4xANTWzhQ==",
+                "signature": "MEYCIQDZ4BcvCQwliVhWfdT6QxX/JlKa1DzdX+RIBEDbS8os3QIhAPUhLc7WjJDCqQj7BqgTglBqpJalTZI343gJsEoll940",
+                "sigAlg": "ES256"
+              },
+              {
+                "signerDid": "did:intyga:bob",
+                "signerPublicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEf4Lou7ADvKXtZxp0h/m3/MvWycwypSylXIPjr4zTnQk0Z/EO9sDoEJORywW5pUYVdVp1R3FbFGvBLQVRBal4mg==",
+                "signature": "MEQCIH31nU3PEa4iV76fd1uRpIjAp11gpLpBSC0tiNKSnBh6AiBNwISPaKOSJ5rK3m7E7eJMiuzG2thn7Qqjq1pPepDU/A==",
+                "sigAlg": "ES256"
+              }
+            ],
+            "verificationCode": "5988-FDD8"
+          },
+          "ok": false,
+          "reason": "requireEnrolledDevice is defined only for ordinary approval intents (DIV §4.3.2)"
+        }
+      ]
+    }
   }
 }
