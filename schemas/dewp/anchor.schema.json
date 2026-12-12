@@ -36,8 +36,8 @@
     },
     "algorithm": {
       "type": "string",
-      "enum": ["ES256", "Ed25519", "RSA-PSS"],
-      "description": "Signature algorithm (signature scheme, not an encryption padding)."
+      "enum": ["ES256", "Ed25519", "RSA-PSS", "ML-DSA-65"],
+      "description": "Signature algorithm (signature scheme, not an encryption padding). ML-DSA-65 is pure ML-DSA-65 (FIPS 204) with the empty context over the raw 32-byte anchorDigest, verified under a 1974-byte ML-DSA-65 SPKI (DEWP §5.2)."
     },
     "seqStart": {
       "type": "string",
@@ -56,11 +56,11 @@
     },
     "keyId": {
       "type": "string",
-      "description": "Identifier of the active SPKI public key used to verify `signature`."
+      "description": "Identifier of the active SPKI public key used to verify `signature`. A key is trusted for one algorithm only (DEWP §5.3)."
     },
     "signature": {
       "type": "string",
-      "description": "Base64 signature over the raw 32-byte anchorDigest. Empty for external anchors, whose attestation lives in `evidence` instead."
+      "description": "Base64 signature over the raw 32-byte anchorDigest (3309 bytes for ML-DSA-65). Empty for external anchors, whose attestation lives in `evidence` instead."
     },
     "kind": {
       "type": "string",

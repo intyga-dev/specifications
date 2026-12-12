@@ -2,13 +2,13 @@
 
 **A Stateless Protocol Primitive for Asynchronous Witness Audit, Merkle Inclusion Proofs, and Gapless Completeness in Irreversible Infrastructure.**
 
-*Open Specification · DEWP 1.1.1 · Edition 1.4.0 · 6 November 2026*
+*Open Specification · DEWP 1.2.0 · Edition 1.5.0 · 7 December 2026*
 
 ---
 
 ## Abstract
 
-This document specifies the Deterministic Evidence and Witness Protocol (DEWP), a format for tamper-evident audit commitments and offline evidence verification. It defines canonical event preimages, domain-separated hashing, two-tier Merkle inclusion proofs, per-tenant sequence checks, checkpoint continuity, and independently verifiable anchor evidence. Verifiers report content, commitment, embedded-signature, and anchor verification separately. Completeness checks cover committed events within the evaluated range; they cannot prove that an event was never withheld before commitment or that a committed description accurately records a real-world action. Version 1.1 adds execution evidence: a record that an approved action was dispatched, statements signed by independent evidence sources about whether it took effect, and a status a verifier derives under its own trust; that status reports what a trusted source observed, not what physically happened. The specification also defines a streaming format that the reference implementations do not yet implement.
+This document specifies the Deterministic Evidence and Witness Protocol (DEWP), a format for tamper-evident audit commitments and offline evidence verification. It defines canonical event preimages, domain-separated hashing, two-tier Merkle inclusion proofs, per-tenant sequence checks, checkpoint continuity, and independently verifiable anchor evidence. Verifiers report content, commitment, embedded-signature, and anchor verification separately. Completeness checks cover committed events within the evaluated range; they cannot prove that an event was never withheld before commitment or that a committed description accurately records a real-world action. Version 1.1 adds execution evidence: a record that an approved action was dispatched, statements signed by independent evidence sources about whether it took effect, and a status a verifier derives under its own trust; that status reports what a trusted source observed, not what physically happened. Version 1.2 adds a hybrid ES256+ML-DSA-65 event signature and ML-DSA-65 anchor signatures, and lets a verifier's anchor policy require specific anchor algorithms. The specification also defines a streaming format that the reference implementations do not yet implement.
 
 ---
 
@@ -182,7 +182,7 @@ Vendor- or application-specific attributes MUST NOT be inserted among the fixed 
 | 7 | `signerPublicKey` | string \| null | REQUIRED | Base64-encoded public key (SPKI or COSE). |
 | 8 | `signedPayload` | string \| null | REQUIRED | Exact canonical payload string signed (embedded intent-proof material, §4.6). |
 | 9 | `signature` | string \| null | REQUIRED | Base64-encoded signature (embedded intent-proof material, §4.6). |
-| 10 | `sigAlg` | string \| null | REQUIRED | Signature algorithm identifier (`ES256`, `WEBAUTHN`, `AUTO_APPROVED`). |
+| 10 | `sigAlg` | string \| null | REQUIRED | Signature algorithm identifier (`ES256`, `ES256+ML-DSA-65`, `WEBAUTHN`, `AUTO_APPROVED`; §4.6.1). |
 | 11 | `tenantSeq` | string \| null | REQUIRED | Per-tenant monotonic sequence counter (stringified 64-bit integer). |
 
 ## 4.3 Canonical Null, Timestamp, and Size Bound Rules
@@ -280,6 +280,7 @@ sufficient for a raw signature but not for every registered algorithm:
 | `sigAlg` | Verifiable from the Core preimage? |
 |---|---|
 | `ES256` | **Yes.** `signature` over `signedPayload` under `signerPublicKey` (SPKI, P-256). |
+| `ES256+ML-DSA-65` | **Yes.** The DIV dual witness (DIV §4.4.2a). `signerPublicKey` is the base64 2065-byte dual key, `signature` the base64 3373-byte dual signature, and the signed message is `ASCII("INTYGA-DUAL-SIG-V1:ES256+ML-DSA-65") ‖ 0x00 ‖ UTF-8(signedPayload)`. Both halves MUST verify; the encoding, layout and strictness rules are those of DIV §4.4.2a. A verifier MUST NOT verify such an event as `ES256` (under its P-256 component or otherwise), and a trusted dual key is not a trusted key for an `ES256` event. A verifier without ML-DSA-65 support MUST report the signature as `not_checked` with a reason naming the missing support, never as verified. |
 | `WEBAUTHN` | **No.** A WebAuthn assertion signs `authenticatorData ‖ SHA-256(clientDataJSON)`, and neither component has a Core slot. A verifier MUST report `signatureVerified: false` for such an event rather than guess, so a passkey-approved event tops out at `CONTENT_VERIFIED` unless a profile carries the two components. |
 | `AUTO_APPROVED` | **No signature exists.** A policy pre-approval carries no human attestation; `signatureVerified` is false and MUST NOT be read as a failure. |
 
@@ -358,7 +359,10 @@ dispatched or confirmed under §4.7, and a statement naming one reads `unbound`.
   signed it, `signedPayload` the statement bytes, `signature` the base64 ECDSA P-256 / SHA-256 signature
   over those bytes (IEEE P1363 or DER, as for `ES256` in §4.6.1), and `sigAlg` `ES256`. Its `event` and
   `outcome` MUST match the signed `verdict` as tabulated. A producer relays a statement; it cannot author
-  one, because it does not hold the source's key.
+  one, because it does not hold the source's key. Statements are `ES256` only in this revision: the
+  `ES256+ML-DSA-65` dual witness of §4.6.1 is not an evidence-source algorithm, and an Evidence Record
+  carrying it fails the statement check (§4.7.3 step 1). Dual evidence-source keys are left to a later
+  revision.
 - An **Unconfirmed Record** is the producer's own, unsigned note that `evidenceDeadline` passed without
   qualifying evidence. It is an alarm, not evidence: verifiers derive `unconfirmed` themselves (§4.7.4)
   and MUST NOT require or rely on this record. A negative statement needs no trusted signer, so this is the
@@ -714,7 +718,7 @@ The **Canonical Anchor Preimage** MUST be serialized as an ordered 7-element JSO
 | 0 | `dailyRoot` | 64-character lowercase hex Daily Checkpoint Root string. |
 | 1 | `timestamp` | The checkpoint's own claimed commit time — the same instant as its `anchoredAt` and the one its §5.4 chain hash commits to — ISO 8601 UTC in exactly the §4.3 form (`YYYY-MM-DDTHH:mm:ss.sssZ`). Every anchor over one checkpoint, from any issuer, carries this same value; a witness's own time lives in its evidence (§5.3). |
 | 2 | `issuer` | HTTPS URI or DID of the anchor provider. |
-| 3 | `algorithm` | Signature algorithm (`ES256`, `Ed25519`, `RSA-PSS`). |
+| 3 | `algorithm` | Signature algorithm (`ES256`, `Ed25519`, `RSA-PSS`, `ML-DSA-65`). |
 | 4 | `seqStart` | First global `seq` the checkpoint commits (stringified integer). |
 | 5 | `seqEnd` | Last global `seq` the checkpoint commits (stringified integer). |
 | 6 | `chainHash` | The checkpoint's §5.4 continuity chain hash (64-character lowercase hex). |
@@ -723,7 +727,7 @@ The anchor signing input is the raw domain-separated digest:
 
 `anchorDigest = SHA-256(byte(0x03) || UTF8Bytes(JCS([dailyRoot, timestamp, issuer, algorithm, seqStart, seqEnd, chainHash])))`
 
-**Why the position is bound.** A root alone says nothing about where in the log it sits or when it existed. An anchor over the root alone lets a party able to rewrite the log recompute a root and have it witnessed at any later time, with nothing tying the witness to the checkpoint it is offered for. Binding `seqStart`/`seqEnd` names the range; binding `chainHash` — which commits to the checkpoint's root, range, entry count, commit time and its predecessor's chain hash (§5.4) — makes every anchor re-attest the entire sequence of roots before it, so an edit to any earlier checkpoint invalidates the anchors of every later one. An anchor object lacking any of the seven fields, or carrying one in another shape, MUST NOT verify. In particular `algorithm` MUST be one of `ES256`, `Ed25519` and `RSA-PSS` for every anchor `kind` — external anchors carry the producer's own anchor algorithm — and a verifier MUST NOT fall back to some default scheme for any other label.
+**Why the position is bound.** A root alone says nothing about where in the log it sits or when it existed. An anchor over the root alone lets a party able to rewrite the log recompute a root and have it witnessed at any later time, with nothing tying the witness to the checkpoint it is offered for. Binding `seqStart`/`seqEnd` names the range; binding `chainHash` — which commits to the checkpoint's root, range, entry count, commit time and its predecessor's chain hash (§5.4) — makes every anchor re-attest the entire sequence of roots before it, so an edit to any earlier checkpoint invalidates the anchors of every later one. An anchor object lacking any of the seven fields, or carrying one in another shape, MUST NOT verify. In particular `algorithm` MUST be one of `ES256`, `Ed25519`, `RSA-PSS` and `ML-DSA-65` for every anchor `kind` — external anchors carry the producer's own anchor algorithm — and a verifier MUST NOT fall back to some default scheme for any other label. A verifier that does not implement `ML-DSA-65` MUST NOT count an anchor carrying it and MUST say why in its verdict; it MUST NOT treat the anchor as verified, and MUST NOT verify it under any other scheme.
 
 The signature MUST be computed over the **raw 32-byte `anchorDigest` value**, NOT over its 64-character lowercase-hex string encoding. (For algorithms that apply their own message hash — e.g. ECDSA-P256/SHA-256, RSA-PSS/SHA-256 — the `anchorDigest` bytes are the message input; verifiers MUST pass the 32 raw bytes, never the hex text.) A verifier that hex-encodes the digest before signature verification MUST be considered non-conformant, as it will interoperate with neither compliant signers nor the reference vectors.
 
@@ -735,6 +739,25 @@ salt length, and MUST refuse a smaller key: both are properties of the signature
 verifier that auto-detects them verifies anchors that another conformant verifier refuses. Note that
 common signing APIs default to the MAXIMUM salt length (Node.js, OpenSSL); a producer MUST set the
 salt length explicitly.
+
+**ML-DSA-65 profile.** An `ML-DSA-65` anchor is ML-DSA-65 [FIPS204] in its pure form
+(`ML-DSA.Sign` / `ML-DSA.Verify` of FIPS 204 §5.2, not HashML-DSA) with the **empty context string**
+— the profile of [RFC9964] — over the raw 32-byte `anchorDigest`. The message input is those 32
+bytes, exactly as for every other algorithm; ML-DSA applies no separate message hash that a producer
+could substitute. The `signature` is the base64 encoding of exactly 3309 bytes. The verifying key is
+an ML-DSA-65 SPKI of exactly 1974 bytes: the fixed DER prefix
+`308207b2300b0609608648016503040312038207a100` (OID 2.16.840.1.101.3.4.3.18, parameters absent)
+followed by the raw 1952-byte public key; a JWKS entry carries it as `kty` `AKP`, `alg` `ML-DSA-65`,
+`pub` the unpadded base64url of the raw key [RFC9964]. A verifier MUST refuse a key of another length
+or prefix and a signature of another length, and MUST verify with the empty context only. ML-DSA-65 is an anchor algorithm
+only: it is not an event `sigAlg`, and an event signed with ML-DSA alone is not defined (events use
+the hybrid `ES256+ML-DSA-65`, §4.6.1). An `ML-DSA-65` anchor is normally a `SELF` anchor: at the time of this revision no public Rekor log or RFC 3161 TSA signs with
+ML-DSA, so external anchors remain classical (§5.2.1),
+and the post-quantum assurance of an anchored root comes from the producer's own `ML-DSA-65` anchor
+under a key the verifier pinned. An `ML-DSA-65` anchor is not itself hybrid. A Relying Party that
+follows guidance to use ML-DSA only together with a classical signature lists both a classical
+algorithm and `ML-DSA-65` in `requiredAlgorithms` (§5.3), so the same root must carry a counting
+anchor under each.
 
 **ECDSA signature encoding.** Producers MUST emit ES256 anchor signatures in ASN.1/DER, the encoding the reference producer emits and the golden vectors pin. Verifiers MUST accept **both** ASN.1/DER and raw IEEE-P1363 (`r ‖ s`, 64 bytes for P-256). Do NOT infer the encoding from length: a DER signature whose `r` and `s` both happen to be short is also 64 bytes, so a length switch mis-rejects valid DER. Attempt both encodings and accept if either verifies. Accepting only DER is non-conformant: §5.3 exists to admit anchors from issuers the producer does not control, and a WebCrypto-based issuer can emit only P1363 — refusing those makes a genuine third-party anchor read as an invalid signature in one implementation while counting toward quorum in another. Both encodings are pinned by the `signedAnchor` vectors.
 
@@ -750,6 +773,12 @@ third party's own self-contained attestation. Their trust does not derive from a
 the producer, but from verification of that attestation under trust material selected by the
 verifier. A `WEBHOOK` receipt is deployment-specific and MUST NOT count unless the deployment has
 an explicit verifier for its evidence.
+
+The attestation inside a `REKOR` or `RFC3161` anchor is the third party's own, made with that third
+party's classical algorithm (ECDSA or RSA in practice), whatever the anchor's `algorithm` field says:
+that field names the producer's anchor algorithm and is part of the signed preimage, not the
+algorithm of the external evidence. External anchors therefore carry no post-quantum assurance in
+this revision, and they never satisfy a `requiredAlgorithms` entry (§5.3).
 
 For `REKOR`, a verifier checks the Signed Entry Timestamp (SET) over Rekor's canonical entry under a
 caller-pinned Rekor log key, and confirms that the logged `hashedrekord` SHA-256 value is the expected
@@ -797,8 +826,32 @@ A verifier evaluates anchors against a local **anchor policy**:
 | `trustedIssuers` | REQUIRED | Allowed anchor issuer identifiers; an anchor whose `issuer` is not listed does not count toward quorum. |
 | `quorum` | REQUIRED | `ALL_MUST_AGREE` (every trusted anchor present MUST sign the same root) or `N_OF_M` (at least `requiredAnchors` agree). |
 | `maxAnchorLagSeconds` | OPTIONAL | The time bound below. Absent ⇒ 86400 (one day). |
+| `requiredAlgorithms` | OPTIONAL | Array of anchor `algorithm` values (§5.2). For each listed value, at least one anchor that counts toward the quorum MUST be a §5.2 signature verified under that algorithm. Absent or empty ⇒ no algorithm constraint. |
 
-`anchorVerified` is true only if the policy is satisfied.
+`anchorVerified` is true only if the policy is satisfied, `requiredAlgorithms` included.
+
+**Algorithm requirement.** Quorum counts distinct trusted **issuers**, not algorithms, so it cannot
+by itself express "this root carries an ML-DSA-65 anchor as well as an ES256 one", even from one
+issuer. `requiredAlgorithms` expresses it. A verifier MUST evaluate it as follows:
+
+1. The value MUST be an array of strings, each one of the §5.2 `algorithm` values. A listed value the
+   verifier does not recognize — or recognizes but does not implement (for example `ML-DSA-65` in a
+   verifier without ML-DSA support) — MUST cause the policy to be refused and `anchorVerified` to be
+   false, with a reason naming the value; it MUST NOT be ignored. Duplicates are permitted and mean
+   the same as one occurrence.
+2. Only an anchor that counts toward the quorum (trusted issuer, valid signature under a
+   verifier-trusted key, same root, same position and time rules as above) can satisfy an entry, and
+   it satisfies only the entry equal to its signed `algorithm`.
+3. Only an anchor whose counting evidence is the §5.2 signature itself — a `SELF` anchor, or one with
+   no `kind` — can satisfy an entry. An external anchor's `algorithm` field names the producer's
+   algorithm, while its counting evidence is a third party's attestation (§5.2.1), so it satisfies no
+   entry.
+4. The constraint is per root: in an evidence bundle each checkpoint is evaluated on its own anchors.
+   Under `ALL_MUST_AGREE` the satisfying anchors are among the anchors that already agree; the
+   constraint adds no divergence rule of its own.
+5. When an entry is unsatisfied the verdict MUST name the missing algorithm. An anchor satisfying an
+   entry contributes to quorum exactly as before: one issuer that signs with two algorithms is still
+   one issuer.
 
 **Time bound.** An external anchor proves only that its witness saw the digest at the witness's own
 authenticated time — Rekor's `integratedTime`, an RFC 3161 token's `genTime`. An anchor first witnessed
@@ -882,7 +935,10 @@ Verifiers MUST discover trusted anchor public keys via:
 1. Static SPKI / JWKS public key configuration supplied to the verifier, OR
 2. HTTPS Well-Known discovery endpoint at `{issuer}/.well-known/dewp-anchors.json`.
 
-Anchor objects MUST carry a `keyId` referencing the active SPKI public key.
+Anchor objects MUST carry a `keyId` referencing the active SPKI public key. A key is trusted for one
+algorithm only: a verifier MUST NOT verify an anchor under a key whose type does not match the
+anchor's `algorithm` (an ML-DSA-65 SPKI for `ML-DSA-65`, a P-256 SPKI for `ES256`, and so on), so
+one `keyId` cannot be read as two algorithms.
 
 ## 5.4 Checkpoint Continuity Chain (`0x04` Domain Tag)
 
@@ -1010,9 +1066,11 @@ All DEWP proof containers SHOULD carry an `algorithmRegistry` metadata block:
   "hashAlgorithm": "SHA-256",
   "serialization": "RFC8785-JCS",
   "merkleVersion": 1,
-  "signatureAlgorithms": ["ES256", "WEBAUTHN", "AUTO_APPROVED"]
+  "signatureAlgorithms": ["ES256", "ES256+ML-DSA-65", "WEBAUTHN", "AUTO_APPROVED"]
 }
 ```
+
+`signatureAlgorithms` lists event `sigAlg` values (§4.2, §4.6.1), not anchor algorithms (§12).
 
 ## 6.2 Single Inclusion Proof Bundle Schema (`dewp.audit.inclusion-proof`)
 
@@ -1404,7 +1462,7 @@ Requires implementation of **DEWP Core** plus:
 - Multi-entry evidence bundle verification with `tenantSeq` gapless validation (`dewp.audit.evidence-bundle`).
 - NDJSON evidence streaming (`dewp.audit.evidence-stream`) — see the §6.4 note: specified but unimplemented, so no implementation claims this profile.
 - Signed multi-anchor verification with `0x03` domain tag (Section 5.2 & 6.2).
-- Offline event-signature verification of embedded intent-proof material (Sections 1.3 & 7.1), evaluated **per entry** in a multi-entry bundle as well as for a single inclusion proof. Only signature material a leaf carries in full is checkable offline: `ES256` over `signedPayload`, or a `WEBAUTHN` assertion when the Application Profile carries `authenticatorData` and `clientDataJSON` and the caller supplies signer trust, expected origin and RP ID (§4.6.1). Missing material/trust is reported as not checked; `AUTO_APPROVED` has no human signature and is not applicable. A caller may require trusted signatures as an additional acceptance policy. An entry whose committed signature does not verify MUST be reported, but MUST NOT by itself invalidate the entry's commitment or content verification — the signature bytes are themselves committed, so a failure there means the producer anchored proof material that does not check out, not that the bundle was altered.
+- Offline event-signature verification of embedded intent-proof material (Sections 1.3 & 7.1), evaluated **per entry** in a multi-entry bundle as well as for a single inclusion proof. Only signature material a leaf carries in full is checkable offline: `ES256` or `ES256+ML-DSA-65` over `signedPayload`, or a `WEBAUTHN` assertion when the Application Profile carries `authenticatorData` and `clientDataJSON` and the caller supplies signer trust, expected origin and RP ID (§4.6.1). Missing material/trust is reported as not checked; `AUTO_APPROVED` has no human signature and is not applicable. A caller may require trusted signatures as an additional acceptance policy. An entry whose committed signature does not verify MUST be reported, but MUST NOT by itself invalidate the entry's commitment or content verification — the signature bytes are themselves committed, so a failure there means the producer anchored proof material that does not check out, not that the bundle was altered.
 - Support for Application Profile Extensions (Section 4.5).
 
 ### 9.3 Execution Evidence (optional, version 1.1)
@@ -1433,7 +1491,11 @@ divergence evidence. Its `executionEvidence` section (own keys) pins §4.7: ever
 outcome, every Execution Status, the precedence, binding, window and window-bound rules, the
 enumeration of Approval Records, the late-contradiction, untrusted-contradiction, dispatch-conflict and source-continuity
 findings, key validity at the anchored time, and the separation of evidence-source trust from approver
-trust.
+trust. Version 1.2 adds cases for an `ES256+ML-DSA-65` event signature (verified; each half alone,
+a relabelled `ES256`, and a trusted dual key offered for an `ES256` event, refused), `ML-DSA-65`
+anchors (accepted, wrong key type, wrong lengths), `requiredAlgorithms` (satisfied, unsatisfied,
+unknown entry, an external anchor that does not satisfy an entry), and the emitted algorithm
+registry.
 
 The cases below are **not** drawn from those files. They are independent worked examples over the
 **bare 12-element Core** array (no Application Profile), provided so an implementer can check a fresh
@@ -1589,11 +1651,59 @@ For any verdict a Relying Party acts on, `dailyRoot` MUST be a root the Relying 
 | `hashAlgorithm` | SHA-256 (FIPS 180-4) | MANDATORY |
 | `serialization` | RFC 8785 (JSON Canonicalization Scheme / JCS) | MANDATORY |
 | `merkleVersion` | 1 (Two-tier block + checkpoint hierarchy) | MANDATORY |
-| `signatureAlgorithms` | `ES256` (P-256 + SHA-256), `WEBAUTHN`, `AUTO_APPROVED` | EXTENDED |
+| `signatureAlgorithms` | `ES256` (P-256 + SHA-256), `ES256+ML-DSA-65` (DIV §4.4.2a dual witness: ECDSA P-256 + pure ML-DSA-65 [FIPS204]), `WEBAUTHN`, `AUTO_APPROVED` | EXTENDED |
 
-> `Ed25519` is an **anchor** signing algorithm (§14), not an event `sigAlg`. It is deliberately absent
-> from the emitted `algorithmRegistry` (`ALGORITHM_REGISTRY`, `packages/db/src/checkpoint.ts`) and from
-> the §6.1 example — the registry above and the emitted value MUST agree.
+> `Ed25519` and `ML-DSA-65` are **anchor** signing algorithms (§5.2, §14), not event `sigAlg` values.
+> They are deliberately absent from the emitted `algorithmRegistry` (`ALGORITHM_REGISTRY`,
+> `packages/db/src/checkpoint.ts`) and from the §6.1 example — the registry above and the emitted value
+> MUST agree. The anchor algorithm registry is the §5.2 `algorithm` list: `ES256`, `Ed25519`,
+> `RSA-PSS`, `ML-DSA-65`.
+
+## 12.2 Signature Algorithm Migration and Re-anchoring
+
+Signatures, unlike hashes, are not re-checkable once their scheme falls: after a scheme is broken,
+a valid signature under it no longer distinguishes the key holder from a forger. Evidence retained
+for years therefore needs a signature that was made, while its scheme still held, by a scheme that
+still holds at verification time. DEWP gets that from the anchor layer, without touching any
+committed leaf.
+
+1. **New algorithms are additive.** A new event `sigAlg` or anchor `algorithm` is announced in the
+   registry (§12, §6.1 for events; §5.2 for anchors) and verified only by verifiers that implement
+   it. Committed leaves, roots, chain hashes and existing anchors MUST NOT be rewritten, re-signed or
+   re-hashed. Historical `ES256` event signatures and `ES256`/`Ed25519`/`RSA-PSS` anchors MUST remain
+   verifiable exactly as before, and a verifier MUST NOT refuse them merely because a newer algorithm
+   exists.
+2. **Re-anchoring.** A producer MAY anchor an existing checkpoint again under a new anchor key and
+   algorithm (for example `ML-DSA-65`). The new anchor is an ordinary §5.2 anchor over the
+   checkpoint's own `dailyRoot`, its own claimed `timestamp` (its `anchoredAt`, unchanged), its
+   `seqStart`, `seqEnd` and `chainHash`; only `issuer`, `algorithm`, `keyId` and `signature` differ.
+   Because `chainHash` commits to every earlier root (§5.4), a re-anchor of the most recent
+   checkpoint re-attests the whole chain before it; a producer MAY still re-anchor each checkpoint
+   individually.
+3. **What a re-anchor attests.** That the holder of the re-anchoring key held this root, at this
+   position, when it signed — no more. Its signature carries no trustworthy signing time of its own:
+   the signed `timestamp` is the checkpoint's original claimed time, not the time of re-anchoring. A
+   re-anchor therefore does not prove that the root existed at its claimed time, and it does not
+   strengthen the original anchors. Its value is that it was made **before** the older scheme fell:
+   evidence whose ES256 signatures and anchors were already re-anchored under `ML-DSA-65` while ECDSA
+   still held remains bound to a root that a post-quantum signature vouches for. Establishing *when*
+   the re-anchor was made requires evidence outside the anchor — a retained roots file or export
+   (§5.4.1) that already contained it, or an external witness of the re-anchor's own digest — and a
+   Relying Party that needs that MUST obtain it rather than infer it from the re-anchor.
+4. **Time bound.** §5.3's time bound applies to external witnesses only. A re-anchor is a `SELF`
+   anchor and is not subject to it; an external witness of a re-anchor made long after the checkpoint
+   is, by design, outside the bound and does not count toward quorum for that checkpoint.
+5. **Verifier policy.** A Relying Party that wants post-quantum assurance for a root lists the new
+   algorithm in `requiredAlgorithms` (§5.3) and pins the new anchor key. It SHOULD do so only for
+   checkpoints the producer states it has re-anchored; for older checkpoints the requirement
+   correctly reports that no such anchor exists.
+6. **Event signatures are not re-signed.** A leaf's `signature` is the approver's own; nobody else
+   can re-sign it. A classical event signature keeps exactly its classical assurance. What survives a
+   break of ECDSA is the commitment: the leaf is bound, by SHA-256, under a root that a post-quantum
+   anchor vouched for while ECDSA still held.
+7. **Keys.** A new anchor key MUST be a new key with its own `keyId`; a producer MUST NOT reuse key
+   material across algorithms. Revoking or retiring a classical anchor key does not invalidate
+   anchors it made before its revocation (§14).
 
 ## 12.1 Hash Algorithm Migration Procedure
 
@@ -1608,6 +1718,7 @@ If `hashAlgorithm` is upgraded to `SHA3-256` or `BLAKE3`:
 1. **Preimage Array Format:** The 12-element Canonical Preimage array MUST NOT be reordered. Future protocol extensions MUST append new fields to the end of the array (index 11+ before `tenantSeq`) accompanied by a `version` bump or Application Profile.
 2. **Unknown Versions:** The only bundle version this specification defines is `"1.0"`, and the schemas under `docs/schemas/dewp/` pin it. A verifier encountering any other `version` MUST refuse the bundle (fail closed) rather than process it as a plain string; it MUST NOT guess at a layout it has no rule for. A future version 2 revision will carry its own migration rule, schema and conformance vectors, and will keep "last", not a fixed numeric position, as `tenantSeq`'s only location rule (§4.1/§4.5), so a verifier written to that rule needs no change to find it.
 3. **Additive Revisions:** A revision that adds only new event types or new signed statements carried in the existing slots — as version 1.1 does (§4.7) — keeps the bundle `version` at `"1.0"` and the profile unchanged, so earlier verifiers keep verifying commitment and content. Such a revision MUST NOT change the meaning of an existing event type or of existing slot contents.
+4. **New signature algorithms (version 1.2).** The `ES256+ML-DSA-65` event `sigAlg` and the `ML-DSA-65` anchor `algorithm` are additive in the same sense: the bundle `version` stays `"1.0"`, and commitment and content verification are unaffected. Two verdicts change in deployed verifiers, both closed: a 1.1.1-or-earlier verifier reports a dual event signature as `not_checked`, which fails its caller-selected `requireSignatures` (§4.6.1), and treats an `ML-DSA-65` anchor as malformed (§5.2), so it never counts toward quorum. A producer SHOULD NOT emit either until the verifiers its Relying Parties run implement them, and release notes MUST say so.
 
 The §5.2 signed input binds the checkpoint's position (seq range and chain hash) since the September
 2026 pre-release correction. That makes a genuine anchor for another checkpoint distinguishable from a
@@ -1619,7 +1730,8 @@ selection of anchors.
 
 # 14. Key Lifecycle Management
 
-- **Anchor Signing Keys:** Anchor providers MUST sign daily checkpoint objects with a **signature** algorithm — ECDSA P-256 (`ES256`), Ed25519, or RSA-PSS (SHA-256, 32-byte salt, modulus of at least 2048 bits; §5.2). RSA-OAEP MUST NOT be used: it is an encryption padding, not a signature scheme.
+- **Anchor Signing Keys:** Anchor providers MUST sign daily checkpoint objects with a **signature** algorithm — ECDSA P-256 (`ES256`), Ed25519, RSA-PSS (SHA-256, 32-byte salt, modulus of at least 2048 bits; §5.2), or ML-DSA-65 (pure, empty context, 1974-byte SPKI; §5.2). RSA-OAEP MUST NOT be used: it is an encryption padding, not a signature scheme.
+- **Several anchor keys:** A producer MAY anchor each checkpoint under more than one key, for example one `ES256` and one `ML-DSA-65` key, each with its own `keyId` and `algorithm`. Each key MUST be used with one algorithm only (§5.3). Moving to a new algorithm follows §12.2.
 - **Rotation & Revocation:** Anchor signatures MUST include a `keyId` and timestamp. Revoked keys MUST NOT invalidate historic daily roots signed prior to the key's revocation timestamp.
 
 ---
@@ -1672,12 +1784,23 @@ Each property below is referenced elsewhere as **§17.N**.
 * RFC 9562 — Universally Unique Identifiers (UUIDs), including UUIDv7. Cited for the optional time-ordered event `id`, not for the numeric `seq` counter.
 * FIPS 180-4 — Secure Hash Standard (SHS).
 * RFC 8017 §8.1 — PKCS #1 v2.2, RSASSA-PSS. Cited for the `RSA-PSS` anchor algorithm (§5.2).
+* [FIPS204] FIPS 204 — Module-Lattice-Based Digital Signature Standard (ML-DSA), NIST, August 2024.
+  Cited for the `ML-DSA-65` anchor algorithm (§5.2) and the ML-DSA half of `ES256+ML-DSA-65`
+  (§4.6.1).
+* [RFC9964] RFC 9964 — ML-DSA for JOSE and COSE. Cited for the pure, empty-context ML-DSA-65 profile
+  and the `AKP` JWK key type used for anchor keys (§5.2).
+* DIV §4.4.2a — the `ES256+ML-DSA-65` dual witness (`docs/DIV.md`), normative for that `sigAlg`.
 
 ## 18.2 Informative References
 
 * DIV Specification — Deterministic Intent Verification (`docs/DIV.md`).
 * RFC 9334 — Remote ATtestation procedureS (RATS) Architecture. Relevant to evidence sources that report measured-boot or attestation results (Appendix A).
 * RFC 3161 — Internet X.509 Public Key Infrastructure Time-Stamp Protocol (TSP).
+* NIST IR 8547 — Transition to Post-Quantum Cryptography Standards (final). Cited for the deprecation
+  timeline of the classical anchor and event signature algorithms that motivates §12.2.
+* BSI TR-02102-1 (January 2026), §5.3.4, and ANSSI, *Mécanismes cryptographiques*, version 3.00,
+  §2.2.3. Cited for using ML-DSA in event witnesses only in combination with a classical signature
+  (§4.6.1, DIV §4.4.2a).
 * draft-williams-intent-token — describes a JWT-based pre-execution authorization token paired with a hash-chained audit structure ("Fractal Crypto-Temporal Graph"); DEWP differs by providing two-hop Merkle inclusion proofs and independently-anchored quorum verification (§3, §5) rather than a single unanchored hash chain.
 
 ---

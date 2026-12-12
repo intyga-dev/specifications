@@ -2,7 +2,7 @@
 
 **A Stateless Protocol Primitive for Non-Repudiable Action Authorization in Autonomous and High-Risk Infrastructure.**
 
-*Open Specification · DIV 1.3.0 · Edition 1.4.0 · 6 November 2026*
+*Open Specification · DIV 1.4.0 · Edition 1.5.0 · 7 December 2026*
 
 This source edition defines payload versions 1 and 2.
 
@@ -282,6 +282,7 @@ without claiming independent review. No brand, domain, tenant or administrator b
 | signerClass | string | REQUIRED | The class of signer the policy requires. `"human"` is the only value this version defines. Verifiers MUST reject a payload whose `signerClass` is absent or is a value they do not recognize (§5-step-3a). |
 | excludedSignerDids | array of string | OPTIONAL | Identities whose signatures MUST NOT count toward `requiredApprovals`, whatever `requesterCannotApprove` says (§5-step-7), including any witness under a key the anchor maps to one of them (§4.4.6). A sorted unique set of DIDs (UTF-16 code-unit order); a malformed entry MUST be refused. Serialized only when present: absence is omission, and an explicit `[]` is present and distinct from absence (§5-step-3d). A non-empty value requires an identity-associating anchor (§5-step-3b). |
 | requireEnrolledDevice | boolean | OPTIONAL | Whether the policy demanded that every counted witness come from an **enrolled approver device** key (see "Enrolled approver devices" below). Serialized only when required, and then only as the literal `true`: absence means not required, and a present value other than `true` (including `false` and `null`) MUST be refused, so one policy has exactly one encoding. Defined only for `div-intent-verification` payloads, and MUST NOT be combined with `requireHardwareKey: true` or a non-empty `allowedAaguids`. |
+| requirePostQuantum | boolean | OPTIONAL | Whether the policy demanded that every counted witness be a hybrid post-quantum witness, `sigAlg` `ES256+ML-DSA-65` (§4.4.2a; see "Post-quantum witnesses" below). Serialized only when required, and then only as the literal `true`: absence means not required, and a present value other than `true` (including `false` and `null`) MUST be refused. Defined only for `div-intent-verification` payloads, and MUST NOT be combined with `requireHardwareKey: true` or a non-empty `allowedAaguids`. MAY be combined with `requireEnrolledDevice`. |
 
 **Signer-class registry.** This version defines exactly one signer class:
 
@@ -340,7 +341,8 @@ Without `requirement` in the signed bytes, a receipt from a 3-of-3 hardware-pinn
 | excludedSignerDids | Fully, under an identity-associating anchor only | Compare each witness identity against the listed DIDs, and refuse a witness under a key the anchor maps to a listed DID (§4.4.6). Like `requesterCannotApprove`, a non-empty value MUST be rejected under a key-set anchor (§5 step 3b). Whether the list is *complete* is not checkable from the envelope: the Relying Party supplies the required set as its step-3d floor. |
 | allowedAaguids | Not at all | The AAGUID appears in registration data, never in an assertion. What a verifier CAN refuse is what could never satisfy it: a non-empty allowlist is treated exactly like `requireHardwareKey` — a bare-key (ES256) witness MUST NOT count, and an offline proof MUST be rejected (§5a.3). |
 | signerClass | Partially | For a WebAuthn witness, the UV flag (§4.4.5) is cryptographic evidence a user-verification ceremony — a human gesture — occurred at signing. A bare-key (ES256) witness carries no signer-class evidence at all: there the class rests on the issuing service's signing-time enforcement, or, for an offline proof (§5a), on the delegation ceremony that named the operators. What a verifier MUST enforce unconditionally is the registry rule: reject absent or unrecognized values. |
-| requireEnrolledDevice | Partially, against the Relying Party's own enrollment records | The envelope proves only that an `ES256` witness verified under a key. Whether that key is an enrolled approver device key (generated non-exportable on the device, attested at enrollment, biometric-gated) is an enrollment fact the envelope cannot carry. The Relying Party supplies its own list of enrolled device keys, and a witness under any other key MUST NOT count (§5 step 7). Without such a list the requirement is unsatisfied, never satisfied by default. |
+| requireEnrolledDevice | Partially, against the Relying Party's own enrollment records | The envelope proves only that an `ES256` or `ES256+ML-DSA-65` witness verified under a key. Whether that key is an enrolled approver device key (generated non-exportable on the device, attested at enrollment, biometric-gated) is an enrollment fact the envelope cannot carry. The Relying Party supplies its own list of enrolled device keys, and a witness under any other key MUST NOT count (§5 step 7). Without such a list the requirement is unsatisfied, never satisfied by default. |
+| requirePostQuantum | Fully | The witness's `sigAlg` and both halves of its signature are in the envelope, and §4.4.2a fixes how they verify. A witness counts only when its `sigAlg` is `ES256+ML-DSA-65` and both halves verify under a trusted dual key (§5 step 7). What it does not show is where the ML-DSA private key is held; that, like device residency, is an enrollment fact. |
 
 A Relying Party that requires enforcement of `requireHardwareKey` or `allowedAaguids` MUST obtain it from enrollment records, not from the envelope. Where no enrollment record is available — an offline proof above all — such a requirement MUST be treated as unsatisfied rather than as satisfied by default. A Relying Party MUST NOT reject an ES256 witness merely because `signerClass` is `"human"` — humans legitimately sign with bare keys (§5a); a deployment wanting cryptographic proof of the ceremony pins `requireHardwareKey`.
 
@@ -361,17 +363,23 @@ itself, and a security key plugged into that machine signs whatever its browser 
 lets the policy require an **enrolled approver device**: a person's own device holding a
 non-exportable P-256 signing key that the Issuing Service bound to that person through an enrollment
 artefact naming them, after verifying a platform attestation of the key and of the approving
-application, with use of the key gated on the person's biometric. The approval itself is an ordinary
-`ES256` witness over `canonicalPayload` (§4.4.2); nothing about the envelope or the witness changes.
+application, with use of the key gated on the person's biometric. The device's signing key MAY
+instead be a dual key (§4.4.2a) whose P-256 half was generated for the pair on the device. The
+approval itself is an ordinary `ES256` witness, or an `ES256+ML-DSA-65` witness under a dual device
+key, over `canonicalPayload` (§4.4.2); nothing about the envelope or the witness changes.
 
 - *What the field states.* That the policy demanded such a device. It does not identify which
   device signed, and it does not carry the enrollment attestation. Those are enrollment records,
   exactly as the authenticator model is for `allowedAaguids`.
 - *What a verifier checks.* Under a signed `requireEnrolledDevice`, a witness counts only when its
-  `sigAlg` is `ES256` and the trusted key it verified under is in the Relying Party's own list of
-  enrolled device keys (the Relying Party's enrollment record, for example a console trust-anchor
-  export). A `WEBAUTHN` witness never counts. A verifier with no such list MUST reject the envelope
-  rather than count nothing silently or count everything.
+  `sigAlg` is `ES256` or `ES256+ML-DSA-65` and the trusted key it verified under is in the Relying
+  Party's own list of enrolled device keys (the Relying Party's enrollment record, for example a
+  console trust-anchor export). List membership compares keys of the same kind: an `ES256` witness
+  matches a listed P-256 key, and an `ES256+ML-DSA-65` witness matches a listed dual key by its whole
+  2065-byte encoding (§4.4.6). A listed dual key never admits an `ES256` witness under its P-256
+  component, and a listed P-256 key never admits a dual witness. A `WEBAUTHN` witness never counts. A
+  verifier with no such list MUST reject the envelope rather than count nothing silently or count
+  everything.
 - *Combinations.* A device key is not a WebAuthn credential and carries no manufacturer attestation
   in the §4.3.2 hardware sense, so `requireEnrolledDevice` together with `requireHardwareKey: true`
   or a non-empty `allowedAaguids` can be satisfied by no witness. An Issuing Service MUST NOT freeze
@@ -388,6 +396,40 @@ application, with use of the key gated on the person's biometric. The approval i
   show one thing and sign another. Deriving the displayed, signed and executed bytes from one
   canonical serialization (§4.4.1), and showing the verification code (§4.4.4), remain the controls
   against a misleading display.
+
+**Post-quantum witnesses (`requirePostQuantum`).** A receipt may have to convince a verifier for
+years after it was signed. An ECDSA signature alone would then rest on an assumption that a
+cryptographically relevant quantum computer breaks. A dual witness (§4.4.2a) adds an ML-DSA-65
+signature over the same tagged message, so forging it requires breaking both schemes. Without a
+signed requirement, nothing stops an approver (or an Issuing Service) from signing with an ES256 key
+alone on an action whose policy demands more. This field puts that demand into the signed bytes.
+
+- *What the field states.* That the policy demanded a hybrid post-quantum witness from every counted
+  signer. It does not identify which key signed, and it says nothing about where the ML-DSA private
+  key is held.
+- *What a verifier checks.* Under a signed `requirePostQuantum`, a witness counts only when its
+  `sigAlg` is `ES256+ML-DSA-65` and both halves verify under a trusted dual key (§4.4.2a). An `ES256`
+  or `WEBAUTHN` witness never counts, whatever key it verified under. A verifier that does not
+  implement ML-DSA-65 cannot count any witness and therefore rejects the envelope, naming the missing
+  support (§4.4.2a).
+- *Combinations.* No WebAuthn assertion can be a dual witness in this version: the major platform
+  authenticators do not create ML-DSA credentials, and a WebAuthn witness signs
+  `authenticatorData ‖ SHA-256(clientDataJSON)` rather than the §4.4.2a message. `requirePostQuantum`
+  together with `requireHardwareKey: true` or a non-empty `allowedAaguids` can therefore be satisfied
+  by no witness. An Issuing Service MUST NOT freeze that combination, and a verifier MUST reject a
+  payload carrying it. Together with `requireEnrolledDevice`, a witness counts only if it is a dual
+  witness AND its dual key is in the Relying Party's enrolled device list (by the same-kind
+  comparison above).
+- *Scope.* The field is defined for `div-intent-verification` only. Offline intents (§5a), delegations
+  (§5a.5) and agent authorities (§5b) MUST NOT carry it in this version, and a verifier MUST reject any
+  of those payload kinds carrying the field. An Issuing Service whose governing rule demands it MUST
+  refuse to open those ceremonies rather than drop the field. (A dual witness is still admitted on an
+  offline intent when the trust anchor lists a dual offline key; only the signed demand is out of
+  scope.) Platform intents (§5c) carry no `requirement` object and are unaffected.
+- *What it does not establish.* That the ML-DSA private key is hardware-held, attested or
+  user-verified; those are enrollment facts the envelope cannot carry. That ES256-era receipts are protected: a receipt signed with a classical witness alone gains nothing
+  from this field. Hash functions and the canonical bytes are unchanged; their post-quantum margin is
+  that of SHA-256.
 
 ### 4.3.3 Denial Payload — the decision is signed
 
@@ -675,9 +717,9 @@ enforced structurally by the schema only, and the echo is never trusted.
 | Field | Type | Requirement | Description |
 |---|---|---|---|
 | signerDid | string | REQUIRED | Identifier of the approving principal. |
-| signerPublicKey | string | REQUIRED | Base64 SPKI (ES256) or base64 COSE_Key (WEBAUTHN). |
-| signature | string | REQUIRED | Base64 signature over `canonicalPayload` (for `WEBAUTHN` witnesses: unpadded base64url over `authenticatorData ‖ SHA-256(clientDataJSON)` — see the encoding note below). |
-| sigAlg | string | REQUIRED | `ES256` or `WEBAUTHN`. |
+| signerPublicKey | string | REQUIRED | Base64 SPKI (ES256), base64 COSE_Key (WEBAUTHN), or base64 of the 2065-byte dual key encoding (`ES256+ML-DSA-65`, §4.4.2a). |
+| signature | string | REQUIRED | Base64 signature over `canonicalPayload` (for `WEBAUTHN` witnesses: unpadded base64url over `authenticatorData ‖ SHA-256(clientDataJSON)` — see the encoding note below; for `ES256+ML-DSA-65` witnesses: base64 of the 3373-byte dual signature over the tagged message of §4.4.2a). |
+| sigAlg | string | REQUIRED | `ES256`, `WEBAUTHN` or `ES256+ML-DSA-65`. |
 | authenticatorData | string | CONDITIONAL | Base64url. REQUIRED when `sigAlg` is `WEBAUTHN`. |
 | clientDataJSON | string | CONDITIONAL | Base64url. REQUIRED when `sigAlg` is `WEBAUTHN`; its `challenge` MUST equal `base64url(canonicalPayload)`. |
 
@@ -700,8 +742,24 @@ receipt in each encoding.
 Producers MUST emit `sigAlg`. For legacy compatibility, a verifier MUST treat an absent or null
 witness `sigAlg` as `ES256`, and MUST fall back to ES256 verification for a value it does not
 recognize; the signature must still verify under a trusted P-256 key, so the fallback can only fail
-closed — it never widens acceptance. `AUTO_APPROVED` is not an unrecognized value: §4.4.3 defines
-it, it carries no witness signature to verify, and it MUST NOT fall through to the ES256 path.
+closed — it never widens acceptance. Comparison of `sigAlg` values is exact and case-sensitive.
+Three values are recognized and never fall back:
+
+- `AUTO_APPROVED` — §4.4.3 defines it, it carries no witness signature to verify, and it MUST NOT
+  fall through to the ES256 path.
+- `WEBAUTHN` — verified under §4.4.5.
+- `ES256+ML-DSA-65` — verified as a dual witness under §4.4.2a, or refused. A verifier MUST NOT
+  retry a witness labelled `ES256+ML-DSA-65` as ES256, under its P-256 component or under any other
+  key: the label is recognized, so the fallback does not apply. A verifier that does not implement
+  ML-DSA-65 MUST NOT count such a witness and MUST report why (§4.4.2a).
+
+The fallback's safety for dual keys rests on two further rules, both normative: a trusted dual key
+does not make its P-256 component a trusted key for a plain `ES256` witness (§4.4.6), and the ES256
+half of a dual signature is computed over the tagged message of §4.4.2a, never over
+`canonicalPayload`, so it does not verify as a plain `ES256` witness under any key. A dual witness
+relabelled `ES256` (or given an unrecognized label) therefore fails: the 2065-byte key does not parse
+as a P-256 key, and the ES256 half does not verify over `canonicalPayload`.
+
 (Contrast §5-step-3a, where an unrecognized `signerClass` is rejected outright: `sigAlg` names how
 one signature is checked and the fallback still demands a valid signature, while `signerClass`
 names *what kind of authority* the whole receipt claims, which no fallback can safely assume.)
@@ -709,6 +767,85 @@ names *what kind of authority* the whole receipt claims, which no fallback can s
 A quorum receipt MUST carry one entry per approver. Emitting only the first approval makes an M-of-N approval indistinguishable from a 1-of-1 one, so `requirement.requiredApprovals` could not be checked offline at all — the quorum would be unverifiable precisely where it matters most.
 
 When counting toward `requirement.requiredApprovals`, a Relying Party MUST count **distinct approver identities**, not signature entries. Two signatures from one approver's two registered credentials are one approval.
+
+### 4.4.2a Dual Witnesses (`ES256+ML-DSA-65`)
+
+A dual witness carries one ECDSA P-256 / SHA-256 signature and one pure ML-DSA-65 signature
+[FIPS204] by one signer over one domain-tagged message. ML-DSA is never used alone for a DIV witness:
+BSI recommends ML-DSA only in combination with a classical scheme, and ANSSI's rules are not met by
+standalone ML-DSA at any parameter set (§9.2); keeping ES256 in the pair keeps every existing key, attestation and verifier
+meaningful. The construction is built from two standard primitives rather than the composite
+signature of [RFC10073], for the reason given in §9.2.
+
+**Message.** Both halves sign the same byte string
+
+```
+M = ASCII("INTYGA-DUAL-SIG-V1:ES256+ML-DSA-65") ‖ 0x00 ‖ UTF-8(canonicalPayload)
+```
+
+The 35-byte prefix is, in hex,
+`494e545947412d4455414c2d5349472d56313a45533235362b4d4c2d4453412d363500`. Because `canonicalPayload`
+is JCS output, which escapes every control character, a `0x00` byte never occurs in it, and the
+prefix is unambiguous. Because of the prefix, neither half is a valid standalone signature over
+`canonicalPayload`: stripping one half does not leave a valid `ES256` witness, and an ML-DSA half
+cannot be presented as a witness of its own.
+
+**Public key.** `signerPublicKey` is the base64 encoding (standard alphabet, with padding) of exactly
+2065 bytes:
+
+| Offset | Length | Content |
+|---|---|---|
+| 0 | 26 | Fixed DER prefix of a P-256 SPKI: `3059301306072a8648ce3d020106082a8648ce3d030107034200` |
+| 26 | 65 | The P-256 public point, uncompressed (`0x04 ‖ X ‖ Y`) |
+| 91 | 22 | Fixed DER prefix of an ML-DSA-65 SPKI (OID 2.16.840.1.101.3.4.3.18, parameters absent): `308207b2300b0609608648016503040312038207a100` |
+| 113 | 1952 | The raw ML-DSA-65 public key [FIPS204] |
+
+Bytes 0–90 are the P-256 SPKI (91 bytes) and bytes 91–2064 the ML-DSA-65 SPKI (1974 bytes). A
+verifier MUST check the total decoded length, both prefixes byte for byte, that byte 26 is `0x04`,
+and that the P-256 point is on the curve and is not the point at infinity. Any other encoding of
+either half (a compressed point, explicit parameters, a different length) MUST be refused; there is
+exactly one encoding of a dual key.
+
+**Signature.** `signature` is the base64 encoding (standard alphabet, with padding) of exactly 3373
+bytes:
+
+| Offset | Length | Content |
+|---|---|---|
+| 0 | 64 | ECDSA P-256 / SHA-256 signature over `M`, IEEE P1363 (`r ‖ s`, 32 bytes each, big-endian) |
+| 64 | 3309 | ML-DSA-65 signature over `M` [FIPS204] |
+
+The ASN.1 DER ECDSA encoding that §4.4.2 admits for a plain `ES256` witness is NOT accepted inside
+the dual layout: the layout is fixed-length, and a second encoding would give one dual signature two
+spellings. A decoded signature of any other length MUST be refused.
+
+**Algorithms.** The ES256 half is ECDSA over P-256 with SHA-256 as the message hash, applied to `M`.
+The ML-DSA half is ML-DSA-65 in its pure form (FIPS 204 §5.2, `ML-DSA.Sign` / `ML-DSA.Verify`, not
+HashML-DSA) with the **empty context string**, applied to `M`; this is the profile of [RFC9964]. A
+producer MAY use the hedged (randomized) or deterministic signing variant; verification is the same.
+
+**Encoding strictness.** Unlike the WebAuthn fields of §4.4.2, the dual key and dual signature have
+one wire form. A verifier MUST refuse a `signerPublicKey` or `signature` of an `ES256+ML-DSA-65`
+witness that is not canonical padded standard base64 (characters outside `A–Z a–z 0–9 + /`, missing
+or extra `=` padding, non-zero trailing bits, or embedded whitespace). Every port then refuses the
+same strings.
+
+**Verification.** A verifier MUST verify both halves under the trusted dual key: the ES256 half under
+bytes 0–90, the ML-DSA half under bytes 91–2064. The witness is valid only when both verify. Every
+other outcome — either half failing, a malformed key or signature, a missing ML-DSA implementation —
+MUST be treated as not valid, and the witness MUST NOT count. A verifier that does not implement
+ML-DSA-65 MUST report the witness as unsupported rather than as an invalid signature, so that an
+operator can tell a missing capability from a forgery; it MUST NOT verify the ES256 half alone and
+count the witness. Neither half is required to be the unique signature for its key and message
+(ECDSA signatures are malleable, and ML-DSA signing may be randomized), so a Relying Party MUST NOT
+use signature bytes as an identifier.
+
+**Key generation.** A producer MUST generate the P-256 half for the pair and MUST NOT use a P-256
+key that also signs plain `ES256` witnesses, WebAuthn assertions or anything else. Together with the
+tag, this keeps a dual key's classical half from ever appearing in a context where it could be
+counted without its ML-DSA half.
+
+**Size.** A dual witness adds about 7 kB of base64 to a receipt (2756 characters of key and 4500 of
+signature), and the same to a DEWP leaf that embeds it.
 
 ### 4.4.3 Single-Signature Form
 
@@ -799,6 +936,23 @@ Therefore a deployment MUST NOT use a key-set anchor when `requiredApprovals` > 
 
 **One key, one approver.** An identity-associating anchor can itself map one key to two identities — an export error, or one person enrolled under two identifiers. Counting distinct identities alone would then let that key's holder satisfy a 2-of-N quorum alone. A verifier MUST count distinct identities AND distinct keys: once a key has been counted for one identity, a witness verifying under the same key for a different identity MUST NOT count. Key equality MUST compare the cryptographic public-key value, not the received encoding: equivalent supported representations (for example, P-256 COSE_Key and SPKI) count as one key. Encoding a key differently MUST NOT increase the quorum.
 
+**Dual keys (§4.4.2a).** A dual key has two identities, for two different questions, and a verifier
+MUST keep them apart:
+
+- *Trust.* The whole 2065-byte encoding is the trusted key. A dual witness verifies only under a
+  trusted dual key whose 2065 bytes equal the witness's, and a trusted dual key does NOT make its
+  P-256 component a trusted key: an `ES256` or `WEBAUTHN` witness under that P-256 key does not
+  verify by virtue of the dual key being trusted. Conversely a trusted P-256 key does not admit a dual
+  witness whose P-256 half it is, because the ML-DSA half would then rest on no trust at all.
+- *Distinctness.* For distinct-key counting — the "one key, one approver" rule above and the
+  excluded-key rule below — a dual key and its P-256 component are the SAME key, and so are two dual
+  keys sharing a P-256 component. The key value compared is the P-256 public point. A witness under a
+  dual key and a witness under its P-256 component (in any supported representation) therefore count
+  once between them, and a dual key the anchor maps to an excluded identity makes a witness under its
+  P-256 component count for no one, and the reverse. Producers never reuse a P-256 key across a dual
+  key and anything else (§4.4.2a), so honest input never meets this rule; it exists so that a
+  mis-exported anchor cannot widen a quorum.
+
 **Excluded identities' keys count for no one.** The same rule closes the alias route around an
 exclusion. Let the *excluded identities* be every DID in the signed `excludedSignerDids` and, when
 `requesterCannotApprove` is true, `requester.did` and any signed `requester.credentialIssuerDid`
@@ -819,6 +973,10 @@ identity it requires excluded. This seeding runs only under an identity-associat
 anchor has already been rejected by §5 step 3b whenever an exclusion applies.
 
 - **Identity-committing anchor (self-certifying identifiers). Support is OPTIONAL.** The pinned identifier itself commits to a key — e.g. `did:intyga:key:<base64url(sha256(key bytes))>` — so the anchor entry needs no key material at all: the verifier accepts the envelope-carried key exactly when it hashes to the pinned identifier. This does not conflict with §5 step 3's prohibition on trusting envelope-carried keys, because the *commitment* is resolved from the Relying Party's own configuration; the envelope merely transports bytes that are checked against it. **Precedence:** an anchor that additionally maps keys to such an identity takes precedence over the commitment — the explicit mapping must be able to both extend the identity to later-enrolled credentials and *narrow* it away from a revoked one, neither of which a commitment-always-wins rule can express. A single-key commitment cannot rotate; identities expected to hold several credentials over time SHOULD use a stable identifier under an identity-associating anchor instead.
+  For a dual key the committed bytes are the whole 2065-byte encoding of §4.4.2a:
+  `did:intyga:key:<base64url(SHA-256(dual key bytes))>`, unpadded base64url. Such a DID commits to
+  the pair, so only a dual witness can match it; a witness under its P-256 component hashes to a
+  different identifier and does not.
 
 Delegations (§5a.5) name approver identities in `delegatedTo`, so they need an identity-associating anchor and MUST be refused under a key-set anchor.
 
@@ -863,7 +1021,8 @@ The verification procedure is:
      1) MUST be rejected rather than treated as absent. `allowedAaguids` is outside this comparison;
      a deployment restricting authenticator models expresses that as `requireHardwareKey` here and
      enforces the model list from enrollment records (§4.3.2). `requireEnrolledDevice` absent where
-     the policy sets it is likewise weaker and MUST be rejected.
+     the policy sets it is likewise weaker and MUST be rejected, and so is `requirePostQuantum`
+     absent where the policy sets it.
    - **3e.** Validate `requirement.requireEnrolledDevice` (§4.3.2), reading it from
      `canonicalPayload` as in 3a, in this order: reject a present value other than `true`; reject a
      present value in any payload other than `div-intent-verification`; reject a present value
@@ -871,10 +1030,17 @@ The verification procedure is:
      present, reject the envelope unless the Relying Party supplies a non-empty list of enrolled
      device keys from its own enrollment records. Steps 3e's structural checks precede 3d's
      comparison; the enrolled-device-list check follows it and step 3b.
+   - **3f.** Validate `requirement.requirePostQuantum` (§4.3.2), reading it from `canonicalPayload`
+     as in 3a, in this order: reject a present value other than `true`; reject a present value in any
+     payload other than `div-intent-verification`; reject a present value combined with
+     `requireHardwareKey: true` or a non-empty `allowedAaguids`. These structural checks run
+     immediately after those of 3e and, like them, precede 3d's comparison. No Relying Party input is
+     needed beyond its trusted dual keys: the requirement is checked per witness at step 7.
 4. Construct the expected Intent Payload from local runtime execution parameters.
 5. Serialize the expected payload using RFC8785 JCS.
-6. Verify each witness signature against the canonical bytes.
-7. Validate the approval requirement: count **distinct** approver identities with a valid signature. If `requirement.requesterCannotApprove` is true, a signature whose identity is `requester.did` or, when present, `requester.credentialIssuerDid` MUST NOT be counted toward `requiredApprovals`. Independently of `requesterCannotApprove`, a signature whose identity is any DID in `requirement.excludedSignerDids` MUST NOT be counted, and neither may a witness under a key the anchor maps to any of these excluded identities (§4.4.6). An excluded signature's presence does not by itself invalidate the envelope. (This step is reached only under an identity-associating anchor whenever an exclusion applies — step 3b rejects a key-set anchor outright when `requesterCannotApprove` is set or `excludedSignerDids` is non-empty, because there the comparison is not expressible.) Reject unless the remaining count is at least `requirement.requiredApprovals`. A `requiredApprovals` that is absent, non-integral or below 1 MUST have been rejected before this step (§4.3.2): "at least 0" is true with nothing counted, so an implementation that reaches here with a 0 accepts an envelope carrying no valid witness signature. Under a signed `requireEnrolledDevice`, a witness also MUST NOT be counted unless its `sigAlg` is `ES256` and the trusted key it verified under is one of the Relying Party's enrolled device keys (step 3e), compared by public key, not by encoding.
+6. Verify each witness signature against the canonical bytes. An `ES256+ML-DSA-65` witness is
+   verified as §4.4.2a specifies: both halves over the tagged message, under a trusted dual key.
+7. Validate the approval requirement: count **distinct** approver identities with a valid signature. If `requirement.requesterCannotApprove` is true, a signature whose identity is `requester.did` or, when present, `requester.credentialIssuerDid` MUST NOT be counted toward `requiredApprovals`. Independently of `requesterCannotApprove`, a signature whose identity is any DID in `requirement.excludedSignerDids` MUST NOT be counted, and neither may a witness under a key the anchor maps to any of these excluded identities (§4.4.6). An excluded signature's presence does not by itself invalidate the envelope. (This step is reached only under an identity-associating anchor whenever an exclusion applies — step 3b rejects a key-set anchor outright when `requesterCannotApprove` is set or `excludedSignerDids` is non-empty, because there the comparison is not expressible.) Reject unless the remaining count is at least `requirement.requiredApprovals`. A `requiredApprovals` that is absent, non-integral or below 1 MUST have been rejected before this step (§4.3.2): "at least 0" is true with nothing counted, so an implementation that reaches here with a 0 accepts an envelope carrying no valid witness signature. Under a signed `requireEnrolledDevice`, a witness also MUST NOT be counted unless its `sigAlg` is `ES256` or `ES256+ML-DSA-65` and the trusted key it verified under is one of the Relying Party's enrolled device keys (step 3e), compared by public key, not by encoding, and only against listed keys of the same kind (§4.3.2). Under a signed `requirePostQuantum`, a witness also MUST NOT be counted unless its `sigAlg` is `ES256+ML-DSA-65` and both halves verified (§4.4.2a); with both requirements signed, a witness counts only if it satisfies both. Distinct-key counting treats a dual key and its P-256 component as one key (§4.4.6).
 8. Validate Target binding.
 9. Validate expiration.
 10. Validate nonce freshness.
@@ -967,7 +1133,11 @@ payload with the offline canonicalization, and MUST additionally:
    An offline payload carrying `requireEnrolledDevice` is rejected by §5 step 3e for the same reason:
    the offline signing surface holds an offline key, never an enrolled approver device key, so the
    requirement cannot be met out of band. A producer MUST refuse to create an offline challenge under
-   a rule that sets it (§5a.4).
+   a rule that sets it (§5a.4). An offline payload carrying `requirePostQuantum` is likewise rejected
+   by §5 step 3f, because the field is defined for ordinary intents only in this version; a producer
+   MUST refuse to create an offline challenge under a rule that sets it rather than drop the field.
+   This does not exclude dual witnesses from offline proofs: an offline signing key MAY be a dual key
+   (below, "Offline-only keys"), and its witness then verifies under §4.4.2a.
 5. **Enforce every other invariant unchanged** — Target Isolation (§3 Invariant 5), parameter binding
    (§3 Invariant 1), local payload reconstruction (§3 Invariant 2), the signed approval requirement
    including `requesterCannotApprove` and `excludedSignerDids` (§4.3.2), the §5-step-3d comparison against the Relying
@@ -990,11 +1160,11 @@ A Trust Bundle MUST carry, at minimum:
 | Field | Requirement | Description |
 |---|---|---|
 | `type` | REQUIRED | MUST equal `div-trust-bundle-v1` for the first public exact action policy profile. The internal tenant policy migration number is separate. |
-| `v` | REQUIRED | `1`, or `2` when any `policy` entry carries `requireEnrolledDevice`. Unknown versions MUST be refused. Version 2 differs from version 1 only by admitting that entry field; an issuer MUST emit version 1 when no entry carries it, so a bundle whose policy an older implementation cannot represent is refused by it rather than read as weaker. |
+| `v` | REQUIRED | `1`; `2` when any `policy` entry carries `requireEnrolledDevice` and none carries `requirePostQuantum`; `3` when any `policy` entry carries `requirePostQuantum`. Unknown versions MUST be refused. Version 2 differs from version 1 only by admitting `requireEnrolledDevice`; version 3 admits both `requireEnrolledDevice` and `requirePostQuantum`. An issuer MUST emit the lowest version that represents its policy, and a verifier MUST refuse a bundle whose version is higher than its policy needs (a `2` with no `requireEnrolledDevice` entry, a `3` with no `requirePostQuantum` entry), so a bundle whose policy an older implementation cannot represent is refused by it rather than read as weaker. |
 | `tenantId` | REQUIRED | Nonempty opaque tenant identifier, authenticated by the bundle signature. Used unchanged in every new offline challenge and expected receipt (§4.3.7). |
 | `webauthn` | OPTIONAL | `{ "origin": string, "rpId": string }`, both nonempty. Signed WebAuthn verification pins for ordinary/delegation witnesses; never inferred from a receipt. |
 | `approvers` | REQUIRED | Approver identities and the public keys bound to each. |
-| `policy` | REQUIRED | The tenant baseline and exact action-ID requirements, including eligible Approver identities. An entry MAY carry `excludedSignerDids`, a set of DIDs valid under §4.3.2; a malformed set MUST refuse the bundle. In a version 2 bundle an entry MAY carry `requireEnrolledDevice: true`; any other value, or the field in a version 1 bundle, MUST refuse the bundle. No offline challenge can be created under an entry that sets it (§5a.3 step 4), and a Relying Party deriving its §5-step-3d policy from the bundle carries the field into that comparison. |
+| `policy` | REQUIRED | The tenant baseline and exact action-ID requirements, including eligible Approver identities. An entry MAY carry `excludedSignerDids`, a set of DIDs valid under §4.3.2; a malformed set MUST refuse the bundle. In a version 2 or 3 bundle an entry MAY carry `requireEnrolledDevice: true`; any other value, or the field in a version 1 bundle, MUST refuse the bundle. In a version 3 bundle an entry MAY carry `requirePostQuantum: true`; any other value, the field in a version 1 or 2 bundle, or the field together with `requireHardwareKey: true` or a non-empty `allowedAaguids` in the same entry, MUST refuse the bundle. No offline challenge can be created under an entry that sets either field (§5a.3 step 4), and a Relying Party deriving its §5-step-3d policy from the bundle carries both fields into that comparison. |
 | `unmatchedActionPolicy` | REQUIRED | `DENY` or `BASELINE`, covered by the bundle signature. |
 | `issuedAt` | REQUIRED | RFC3339 UTC timestamp of export. |
 | `expiresAt` | REQUIRED | RFC3339 UTC timestamp after which the bundle MUST be refused. |
@@ -1062,6 +1232,32 @@ from `issuedAt`, so an operator who sets a distant expiry still cannot keep a st
 service indefinitely. Other formats satisfying the normative requirements above are equally
 conformant.
 
+**Post-quantum co-signature (`pqSignature`).** The Trust Bundle is the root of offline trust, so a
+forged bundle defeats every receipt verified under it. An export MAY carry, next to the RS256 JWS,
+`pqSignature`: a second compact JWS whose protected header is `{"alg":"ML-DSA-65","kid":…}` and whose
+signature is pure ML-DSA-65 with the empty context [RFC9964] over the JWS signing input
+(`ASCII(BASE64URL(header) ‖ "." ‖ BASE64URL(payload))`). Its payload segment MUST be byte-identical to
+the RS256 JWS's payload segment, so both signatures cover one bundle. The Relying Party pins the
+gateway's ML-DSA-65 public key at export time exactly as it pins the RSA key, as a JWK with `kty`
+`AKP`, `alg` `ML-DSA-65` and `pub` the unpadded base64url of the raw 1952-byte key [RFC9964].
+
+- A Relying Party that pinned such a key MUST require `pqSignature`, MUST check that its header `alg`
+  is exactly `ML-DSA-65` (never letting the header choose the algorithm), MUST check that its payload
+  segment equals the RS256 JWS's, and MUST verify it under the pinned key, in addition to every RS256
+  check. A missing, malformed or non-verifying `pqSignature` refuses the bundle. The header `kid` is
+  informational and MUST NOT select the key.
+- A Relying Party with no pinned ML-DSA-65 key verifies the RS256 JWS exactly as before and ignores
+  `pqSignature`. Pinning is the switch: an attacker who can strip the co-signature cannot thereby
+  downgrade a Relying Party that pinned the key.
+- An implementation without ML-DSA-65 support that is given a pinned ML-DSA-65 key MUST refuse the
+  bundle, naming the missing support.
+
+**Dual keys in a bundle.** An entry in `publicKeys` or `offlinePublicKeys` MAY be a dual key
+(§4.4.2a), base64 as in §4.4.2a. It is trusted only for `ES256+ML-DSA-65` witnesses (§4.4.6). The
+rule that a bundle listing one key in both `publicKeys` and `offlinePublicKeys` MUST be refused
+compares keys by the §4.4.6 distinctness identity: a dual key in one list and its P-256 component, or
+another dual key sharing that component, in the other list MUST refuse the bundle.
+
 Because an Approver identity may be bound to more than one public key (for example a software key and
 several registered authenticators), a conformant trust anchor MUST be able to associate multiple keys
 with one identity, and quorum MUST count distinct **identities** rather than distinct keys. Counting
@@ -1074,7 +1270,9 @@ only when verifying an Offline Intent Proof: never a Delegation (§5a.6), which 
 ordinary quorum, and never an Intent Proof. A key with no origin binding and no user verification that
 could seal a Delegation would hand its holder the approval authority the Delegation transfers. The
 reference format carries these keys per approver in `offlinePublicKeys`, alongside `publicKeys`; a
-bundle that lists one key in both MUST be refused.
+bundle that lists one key in both MUST be refused. An offline-only key MAY be a dual key (§4.4.2a), a
+software key pair generated for the purpose; its witnesses carry `sigAlg` `ES256+ML-DSA-65` and
+verify under §4.4.2a. Every rule above applies to it unchanged.
 
 ## 5a.5 Delegation of Approval Authority
 
@@ -1123,7 +1321,9 @@ A Relying Party using a Delegation MUST:
    `requesterCannotApprove`, that requester's `requesterControllers` entry; the sealing requirement
    MUST cover that exclusion set (§5a.5), MUST NOT have a lower `requiredApprovals`, MUST NOT drop
    `requireHardwareKey` or `requesterCannotApprove`, and, when the ordinary `allowedAaguids` is
-   non-empty, MUST carry a non-empty `allowedAaguids` that is a subset of it. Counting the sealing
+   non-empty, MUST carry a non-empty `allowedAaguids` that is a subset of it. A Delegation cannot
+   carry `requireEnrolledDevice` or `requirePostQuantum` (§4.3.2), so when the ordinary rule sets
+   either, no Delegation satisfies the comparison and a Delegation MUST NOT be used for it. Counting the sealing
    witnesses applies §5 step 7 and the §4.4.6 excluded-key rule to the same excluded identities —
    under `requesterCannotApprove` including the Delegation's own `requester.did` and signed
    `credentialIssuerDid` — so a controller cannot seal a Delegation for its own machine. When the Offline Intent Proof is then verified under the
@@ -1470,6 +1670,11 @@ DIV does not provide protection against:
   stated.
 * Compromise of the Relying Party execution environment.
 * Incorrect interpretation of valid parameters by the executing application.
+* Forgery of an `ES256`, `WEBAUTHN` or RS256-signed artifact by an adversary able to break ECDSA or
+  RSA, for example with a cryptographically relevant quantum computer. A dual witness (§4.4.2a)
+  resists such forgery only while ML-DSA-65 holds, and only a signed `requirePostQuantum` (§4.3.2)
+  stops a classical witness from counting in its place. Receipts signed with classical witnesses
+  alone keep only their classical assurance.
 
 The Approver interface SHOULD display the exact execution parameters or an equivalent deterministic rendering before signature generation to reduce blind-signing risk.
 
@@ -1575,6 +1780,17 @@ The vectors pin, among other things:
   (§4.4.6) and an agent authority whose signed pattern carries an unpaired-surrogate escape (§4.1).
   The file stays I-JSON: the escape lives inside the `canonicalPayload` text, never as a raw string.
 * The `verificationCode` derivation of §4.4.4 and the payload digest.
+* **Hybrid post-quantum witnesses** (§4.4.2a, §4.3.2 `requirePostQuantum`, §4.4.6), in
+  `verifier-parity-vectors.json` and, for Trust Bundle version 3 and `pqSignature`, in
+  `offline-approval-vectors.json`: an accepted dual approval; each half presented alone, as a plain
+  `ES256` witness under the P-256 component and as an ML-DSA-only witness, refused; a dual witness
+  relabelled `ES256` and an `ES256` witness relabelled `ES256+ML-DSA-65`, both refused; a DER ECDSA
+  half, a wrong length, a wrong prefix and non-canonical base64, each refused; a trusted dual key that
+  does not admit a plain `ES256` witness under its component; a dual key and its P-256 component that
+  cannot fill a 2-of-N quorum between two identities; the self-certifying DID of a dual key; the §5
+  step 3f structural refusals, the step 3d floor, and step 7 counting under `requirePostQuantum`
+  alone and together with `requireEnrolledDevice`; and the canonical bytes of a payload carrying
+  `requirePostQuantum: true`, with every existing payload expectation unchanged.
 
 The signing keys and ECDSA signatures inside the file are regenerated whenever the vectors are —
 they are test fixtures, not trust anchors — but every committed signature remains verifiable
@@ -1598,8 +1814,30 @@ This document requires no IANA actions.
 * RFC 8785 — JSON Canonicalization Scheme (JCS).
 * RFC 7493 — The I-JSON Message Format.
 * RFC 3339 — Date and Time on the Internet: Timestamps.
+* [FIPS204] FIPS 204 — Module-Lattice-Based Digital Signature Standard (ML-DSA), NIST, August 2024.
+  Cited for ML-DSA-65 in its pure form (§4.4.2a, §5a.4).
+* [RFC9964] RFC 9964 — ML-DSA for JOSE and COSE. Cited for the pure, empty-context ML-DSA-65 profile,
+  the JWS `alg` value `ML-DSA-65` and the `AKP` JWK key type (§4.4.2a, §5a.4).
+* FIPS 186-5 — Digital Signature Standard. Cited for ECDSA over P-256, the classical half of a dual
+  witness.
+* NIST Computer Security Objects Register — the object identifier `id-ml-dsa-65`
+  (2.16.840.1.101.3.4.3.18) used in the ML-DSA-65 SPKI of §4.4.2a.
 
 ## 9.2 Informative References
+
+* [RFC10073] RFC 10073 — composite ML-DSA signatures (ML-DSA paired with a classical algorithm) for
+  X.509, and
+  draft-ietf-jose-pq-composite-sigs — its JOSE/COSE counterpart, which assigns no registered values
+  yet. Not used by §4.4.2a: that construction invokes ML-DSA with a non-empty context string, which
+  Android Keystore, the Java platform provider and `aws-lc-rs` cannot pass, so hardware-held Android
+  keys could neither produce it nor could several reference verifiers check it without an additional
+  provider. §4.4.2a gets the same non-separability from its domain tag with an empty context. A later
+  version MAY register the composite as an additional `sigAlg` once those platforms expose a context.
+* BSI TR-02102-1 (January 2026), §5.3.4, and ANSSI, *Mécanismes cryptographiques*, version 3.00,
+  §2.2.3 (rule RègleSécuAsym, under which standalone ML-DSA at any parameter set does not suffice).
+  Cited for the choice to use ML-DSA only in combination with a classical signature (§4.4.2a).
+* NIST IR 8547 — Transition to Post-Quantum Cryptography Standards (final). Cited for the deprecation
+  timeline of ECDSA and RSA signatures that motivates §4.4.2a for long-retained evidence.
 
 * WebAuthn.
 * FIDO2.

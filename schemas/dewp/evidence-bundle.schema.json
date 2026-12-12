@@ -150,7 +150,7 @@
     },
     "algorithmRegistry": {
       "type": "object",
-      "description": "DEWP §12 algorithm registry as emitted. Ed25519 is an ANCHOR algorithm (§14), not an event sigAlg, and is deliberately absent from signatureAlgorithms.",
+      "description": "DEWP §12 algorithm registry as emitted. Event sigAlg values only: ES256, ES256+ML-DSA-65, WEBAUTHN, AUTO_APPROVED. Ed25519 and ML-DSA-65 are ANCHOR algorithms (§5.2, §14), not event sigAlg values, and are deliberately absent from signatureAlgorithms.",
       "properties": {
         "hashAlgorithm": { "const": "SHA-256" },
         "serialization": { "const": "RFC8785-JCS" },
